@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Thừa / Thiếu Giao Nhận Xăng Dầu Xe Xitec</title>
+  <meta name="theme-color" content="#004b8d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Thừa Thiếu XD" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #eff6ff;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --primary: #004b8d;
+      --primary-hover: #003a6e;
+      --accent: #ea580c;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --xang-bg: #eff6ff;
+      --xang-border: #93c5fd;
+      --xang-text: #1d4ed8;
+      --dau-bg: #fff7ed;
+      --dau-border: #fdba74;
+      --dau-text: #c2410c;
+      --surplus-bg: #ecfdf5;
+      --surplus-border: #10b981;
+      --surplus-text: #047857;
+      --shortage-bg: #fef2f2;
+      --shortage-border: #ef4444;
+      --shortage-text: #b91c1c;
+      --exact-bg: #f1f5f9;
+      --exact-border: #94a3b8;
+      --exact-text: #334155;
+      --req-empty-bg: #fee2e2;
+      --req-empty-border: #dc2626;
+      --req-filled-border: #0284c7;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #003a6e 0%, #004b8d 70%, #0b63b0 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 8px 13px;
+      min-height: 38px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-xang { background: #1d4ed8; color: #ffffff; }
+    .btn-xang:hover { background: #1e40af; }
+
+    .btn-dau { background: #ea580c; color: #ffffff; }
+    .btn-dau:hover { background: #c2410c; }
+
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #c2410c; }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-muted); }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      color: var(--shortage-text);
+      border-color: #fecaca;
+    }
+    .btn-danger-outline:hover { background: var(--shortage-bg); }
+
+    .btn-sm { padding: 5px 9px; min-height: 32px; font-size: 0.8rem; }
+    .btn-icon { padding: 5px; min-height: 30px; min-width: 30px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Trip Grid */
+    .trip-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.4fr 1.3fr 2.4fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .static-field {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Red-box callout & toolbar */
+    .guide-callout {
+      margin-top: 12px;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-left: 5px solid #dc2626;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .legend-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--req-empty-bg);
+      border: 2px solid var(--req-empty-border);
+      color: #991b1b;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-left, .action-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Quick 2-line strip */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      background: rgba(239, 246, 255, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 4px 0;
+      border-radius: 10px;
+    }
+
+    .strip-item {
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .strip-item.xang { border-left: 5px solid var(--xang-text); }
+    .strip-item.dau { border-left: 5px solid var(--dau-text); }
+    .strip-status.SURPLUS { color: var(--surplus-text); }
+    .strip-status.SHORTAGE { color: var(--shortage-text); }
+    .strip-status.EXACT { color: var(--exact-text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: visible;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-soft);
+      padding: 6px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    thead th {
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--text);
+      background: #f1f5f9;
+      white-space: normal;
+      line-height: 1.25;
+      padding: 8px 4px;
+    }
+
+    th.col-req-head {
+      background: #fee2e2;
+      color: #991b1b;
+      border-bottom: 2px solid #dc2626;
+    }
+
+    tfoot td {
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+    }
+
+    .tfoot-split {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .tag-xang { color: var(--xang-text); }
+    .tag-dau { color: var(--dau-text); }
+
+    td input, td select {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Required Red Inputs */
+    .req-input {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      background: #ffffff;
+      border: 2px solid var(--req-filled-border);
+      font-weight: 700;
+    }
+
+    .req-input.is-empty-req {
+      background: var(--req-empty-bg);
+      border: 2px solid var(--req-empty-border);
+      font-weight: 600;
+    }
+
+    .req-input.is-empty-req::placeholder {
+      color: #b91c1c;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    .coeff-in {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .label-in {
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .prod-select {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+    }
+
+    .group-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .pill-xang { background: var(--xang-bg); color: var(--xang-text); border: 1px solid var(--xang-border); }
+    .pill-dau { background: var(--dau-bg); color: var(--dau-text); border: 1px solid var(--dau-border); }
+
+    .calc-cell {
+      font-weight: 700;
+      text-align: right;
+      padding-right: 10px;
+      white-space: nowrap;
+      background: #fafafa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-cell.pos, .calc-box.pos { color: var(--surplus-text); }
+    .calc-cell.neg, .calc-box.neg { color: var(--shortage-text); }
+    .calc-box-center { text-align: center; }
+
+    /* Final Summary Cards */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-card.xang { border-top: 5px solid var(--xang-text); }
+    .result-card.dau { border-top: 5px solid var(--dau-text); }
+
+    .result-head {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .result-card.xang .result-head { background: var(--xang-bg); color: var(--xang-text); }
+    .result-card.dau .result-head { background: var(--dau-bg); color: var(--dau-text); }
+
+    .result-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .result-meta {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .verdict-box {
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--exact-border);
+      background: var(--exact-bg);
+      color: var(--exact-text);
+    }
+
+    .verdict-box.SURPLUS {
+      background: var(--surplus-bg);
+      border-color: var(--surplus-border);
+      color: var(--surplus-text);
+    }
+
+    .verdict-box.SHORTAGE {
+      background: var(--shortage-bg);
+      border-color: var(--shortage-border);
+      color: var(--shortage-text);
+    }
+
+    .verdict-label { font-size: 0.95rem; font-weight: 800; }
+    .verdict-value { font-size: 1.45rem; font-weight: 800; }
+
+    .subproduct-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .subproduct-title {
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .subproduct-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .warn-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Guide */
+    details.guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    details.guide-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .guide-content {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .guide-item {
+      background: var(--surface-muted);
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .guide-item strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .print-only { display: none; }
+
+    @media (max-width: 1024px) {
+      .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { padding: 8px; gap: 10px; }
+      .topbar { padding: 12px; gap: 10px; }
+      .brand h1 { font-size: 1rem; }
+      .brand p { font-size: 0.78rem; }
+      .topbar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .topbar-actions button {
+        padding: 6px 4px;
+        font-size: 0.76rem;
+        min-height: 40px;
+      }
+
+      .card { padding: 12px; }
+      .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+      .field input, .field select {
+        font-size: 16px;
+        height: 44px;
+        min-height: 44px;
+      }
+      .static-field {
+        font-size: 0.78rem;
+        line-height: 1.25;
+        min-height: 44px;
+        padding: 6px 10px;
+      }
+
+      .action-left {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .action-left button { min-height: 42px; font-size: 0.84rem; }
+
+      .quick-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        top: 4px;
+      }
+      .strip-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 7px 9px;
+        gap: 2px;
+        font-size: 0.78rem;
+      }
+
+      /* Mobile Card-per-Compartment layout (0% horizontal scroll) */
+      .table-wrap { overflow-x: visible; border: none; }
+      table, tbody, tfoot, tfoot tr, tfoot td { display: block; width: 100%; }
+      thead { display: none; }
+
+      tbody tr[data-row] {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px;
+        margin-bottom: 10px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      }
+
+      tbody tr[data-row] td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border: none;
+        padding: 0;
+        text-align: left;
+        background: transparent;
+      }
+
+      td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.73rem;
+        line-height: 1.25;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      td.td-req[data-label]::before { color: #991b1b; }
+
+      td input {
+        display: block;
+      }
+
+      td input, td select {
+        vertical-align: top;
+        font-size: 16px;
+        height: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 7px;
+      }
+
+      tbody tr[data-row] td.calc-cell {
+        background: transparent;
+        border: none;
+        padding: 0;
+        text-align: left;
+      }
+
+      tbody tr[data-row] .calc-box {
+        height: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 7px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      tbody tr[data-row] td[data-cell="label-static"],
+      tbody tr[data-row] td[data-cell="product-static"] {
+        background: #f8fafc;
+        border: 1px solid var(--border-soft);
+        border-radius: 7px;
+        padding: 6px 10px;
+      }
+
+      /* Table 1 mobile card grid */
+      #tableTemp td[data-cell="label"] { order: 1; grid-column: span 3; }
+      #tableTemp td[data-cell="product"] { order: 2; grid-column: span 7; }
+      #tableTemp td[data-cell="del"] {
+        order: 3;
+        grid-column: span 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: stretch;
+      }
+      #tableTemp td[data-cell="del"] button {
+        width: 100%;
+        height: 44px;
+        min-height: 44px;
+        min-width: 0;
+        padding: 0;
+      }
+      #tableTemp td[data-cell="tempActual"] { order: 4; grid-column: span 6; }
+      #tableTemp td[data-cell="tempInvoice"] { order: 5; grid-column: span 6; }
+      #tableTemp td[data-cell="ltt"] { order: 6; grid-column: span 6; }
+      #tableTemp td[data-cell="kThermal"] { order: 7; grid-column: span 6; }
+      #tableTemp td[data-cell="tempDiff"] { order: 8; grid-column: span 6; }
+      #tableTemp td[data-cell="tempVol"] { order: 9; grid-column: span 6; }
+
+      /* Table 2 mobile card grid */
+      #tableLoss td[data-cell="label-static"] { order: 1; grid-column: span 3; }
+      #tableLoss td[data-cell="product-static"] { order: 2; grid-column: span 9; }
+      #tableLoss td[data-cell="ltt"] { order: 3; grid-column: span 6; }
+      #tableLoss td[data-cell="lossRate"] { order: 4; grid-column: span 6; }
+      #tableLoss td[data-cell="kmDisplay"] { order: 5; grid-column: span 6; }
+      #tableLoss td[data-cell="lossVol"] { order: 6; grid-column: span 6; }
+
+      /* Table 3 mobile card grid */
+      #tableHeight td[data-cell="label-static"] { order: 1; grid-column: span 3; }
+      #tableHeight td[data-cell="product-static"] { order: 2; grid-column: span 9; }
+      #tableHeight td[data-cell="heightSpec"] { order: 3; grid-column: span 6; }
+      #tableHeight td[data-cell="heightActual"] { order: 4; grid-column: span 6; }
+      #tableHeight td[data-cell="barem"] { order: 5; grid-column: span 6; }
+      #tableHeight td[data-cell="heightDiff"] { order: 6; grid-column: span 6; }
+      #tableHeight td[data-cell="heightVol"] { order: 7; grid-column: span 12; }
+
+      tfoot td {
+        border: 1px solid var(--border-soft);
+        border-radius: 8px;
+      }
+      .tfoot-split {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .results-grid { grid-template-columns: 1fr; }
+      .verdict-value { font-size: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .app-shell { max-width: 100%; padding: 0; gap: 10px; }
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+      .card, .result-card { box-shadow: none; border-color: #94a3b8; }
+      .topbar {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000;
+        border-bottom: 3px solid #000000;
+        padding: 10px 14px;
+      }
+      .brand p { color: #334155 !important; }
+      .table-wrap { overflow: visible; border: none; }
+      table { font-size: 0.78rem; }
+      td input, td select, .field input, .field select {
+        border: none !important;
+        background: transparent !important;
+        padding: 2px;
+        min-height: auto;
+        font-size: 0.78rem;
+      }
+      .print-signatures {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 24px;
+        text-align: center;
+        font-size: 0.88rem;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>TÍNH THỪA / THIẾU GIAO NHẬN XĂNG DẦU (XE XITEC)</h1>
+          <p>Chạy offline trên máy tính &amp; điện thoại • Tách riêng kết quả Xăng và Dầu DO</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions no-print">
+        <button type="button" class="btn-light" id="btnCopyZalo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Sao chép Zalo
+        </button>
+        <button type="button" class="btn-light" id="btnExportCsv">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Xuất Excel (CSV)
+        </button>
+        <button type="button" class="btn-accent" id="btnPrint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          In phiếu / PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Trip Info & Guide -->
+    <section class="card" aria-label="Thông tin chuyến hàng">
+      <div class="trip-grid">
+        <div class="field">
+          <label for="distanceKm">Quãng đường ĐMHH (km)</label>
+          <input type="text" inputmode="decimal" id="distanceKm" class="req-input is-empty-req tabular" placeholder="Nhập km (VD: 63)" />
+        </div>
+
+        <div class="field">
+          <label for="truckPlate">Biển số xe xitec</label>
+          <input type="text" id="truckPlate" placeholder="VD: 88C-123.45" />
+        </div>
+
+        <div class="field">
+          <label for="deliveryDate">Ngày giao</label>
+          <input type="date" id="deliveryDate" />
+        </div>
+
+        <div class="field">
+          <label>Cách đo tại cổ téc (cm)</label>
+          <div class="static-field">Khoảng không từ miệng cổ téc (Xitec − TT đo)</div>
+        </div>
+      </div>
+
+      <div class="guide-callout no-print">
+        <div>
+          <strong>Hướng dẫn:</strong> Chỉ cần điền vào các <span class="legend-chip">Ô VIỀN ĐỎ</span> (Quãng đường km, Số lít thực tế LTT, Nhiệt độ, Chiều cao Xitec, TT đo, Barem dung tích cổ téc theo giấy kiểm định xe). Các ô còn lại máy tự tính.
+        </div>
+        <span style="font-size:0.8rem; color:var(--text-muted);">Hỗ trợ gõ dấu phẩy (<code>30,5</code>) hoặc dấu chấm (<code>30.5</code>)</span>
+      </div>
+    </section>
+
+    <!-- Compartment Management Toolbar + Quick Result Strip -->
+    <section class="action-bar no-print">
+      <div class="action-left">
+        <button type="button" class="btn-xang" id="btnAddXang">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Thêm ngăn Xăng
+        </button>
+        <button type="button" class="btn-dau" id="btnAddDau">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Thêm ngăn Dầu DO
+        </button>
+        <button type="button" class="btn-outline" id="btnLoadSample">Nạp ví dụ mẫu</button>
+        <button type="button" class="btn-danger-outline" id="btnClearInputs">Xóa trắng số đo chuyến mới</button>
+      </div>
+      <div class="action-right">
+        <span id="rowCountBadge" style="font-size:0.84rem; font-weight:700; color:var(--primary);"></span>
+      </div>
+    </section>
+
+    <div class="quick-strip" id="quickStrip" aria-label="Tóm tắt nhanh"></div>
+
+    <!-- TABLE 1: TEMPERATURE -->
+    <section class="card" aria-label="Bảng 1 Chênh lệch Nhiệt độ">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-badge">1</span> Chênh lệch Nhiệt độ</h2>
+        <span class="section-note">Công thức: <code>(NĐ hóa đơn − NĐ TT) × Số lít thực tế (LTT) × K giãn nở</code></span>
+      </div>
+      <div class="table-wrap">
+        <table id="tableTemp">
+          <thead>
+            <tr>
+              <th style="width:6%;">Ngăn</th>
+              <th style="width:19%;">Mặt hàng</th>
+              <th style="width:9%;">K giãn nở</th>
+              <th class="col-req-head" style="width:11%;">NĐ thực tế (°C)</th>
+              <th class="col-req-head" style="width:11%;">NĐ hóa đơn (°C)</th>
+              <th style="width:9%;">Chênh lệch</th>
+              <th class="col-req-head" style="width:17%;">Số lít thực tế (LTT)</th>
+              <th style="width:12%;">Thừa/ thiếu NĐ</th>
+              <th class="no-print" style="width:6%;">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTemp"></tbody>
+          <tfoot id="tfootTemp"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- TABLE 2: TRANSPORT LOSS -->
+    <section class="card" aria-label="Bảng 2 Hao hụt vận chuyển">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-badge">2</span> Hao hụt vận chuyển (ĐMHH)</h2>
+        <span class="section-note">Công thức: <code>(LTT × Hệ số HH × Quãng đường km) / 100</code> • Số lít thực tế đồng bộ 2 chiều với Bảng 1</span>
+      </div>
+      <div class="table-wrap">
+        <table id="tableLoss">
+          <thead>
+            <tr>
+              <th style="width:8%;">Ngăn</th>
+              <th style="width:27%;">Mặt hàng</th>
+              <th style="width:16%;">Hệ số HH (/100km)</th>
+              <th class="col-req-head" style="width:22%;">Số lít thực tế (LTT)</th>
+              <th style="width:13%;">Quãng đường</th>
+              <th style="width:14%;">ĐMHH (Lít)</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyLoss"></tbody>
+          <tfoot id="tfootLoss"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- TABLE 3: COMPARTMENT HEIGHT -->
+    <section class="card" aria-label="Bảng 3 Chiều cao cổ téc">
+      <div class="section-head">
+        <h2 class="section-title"><span class="section-badge">3</span> Chiều cao tại cổ téc (cm)</h2>
+        <span class="section-note">Xitec và Barem dung tích cổ téc nhập theo <strong>Giấy kiểm định của từng xe</strong> (mỗi xe mỗi khác)</span>
+      </div>
+      <div class="table-wrap">
+        <table id="tableHeight">
+          <thead>
+            <tr>
+              <th style="width:7%;">Ngăn</th>
+              <th style="width:23%;">Mặt hàng</th>
+              <th class="col-req-head" style="width:14%;">Xitec chuẩn (cm)</th>
+              <th class="col-req-head" style="width:14%;">TT đo (cm)</th>
+              <th style="width:11%;">Chênh lệch</th>
+              <th class="col-req-head" style="width:17%;">Barem dung tích cổ téc</th>
+              <th style="width:14%;">Thừa/ thiếu chiều cao</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHeight"></tbody>
+          <tfoot id="tfootHeight"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- FINAL SUMMARY CARDS: SEPARATE XANG & DAU -->
+    <section aria-label="Tổng hợp kết quả tách riêng Xăng và Dầu">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 class="section-title">KẾT QUẢ CHỐT THỪA / THIẾU HÀNG (TÁCH RIÊNG XĂNG &amp; DẦU)</h2>
+        <span class="section-note"><code>Tổng thừa/thiếu = Chiều cao + ĐMHH + Chênh lệch nhiệt độ</code></span>
+      </div>
+      <div class="results-grid">
+        <article class="result-card xang" id="cardXang"></article>
+        <article class="result-card dau" id="cardDau"></article>
+      </div>
+    </section>
+
+    <!-- Print-only Signature Area -->
+    <section class="print-only print-signatures">
+      <div>
+        <strong>ĐẠI DIỆN BÊN GIAO / LÁI XE</strong>
+        <div style="margin-top:54px;">(Ký, ghi rõ họ tên)</div>
+      </div>
+      <div>
+        <strong>ĐẠI DIỆN BÊN NHẬN HÀNG</strong>
+        <div style="margin-top:54px;">(Ký, ghi rõ họ tên)</div>
+      </div>
+    </section>
+
+    <!-- Quick Guide -->
+    <details class="guide-box no-print">
+      <summary>Giải thích chi tiết công thức &amp; cách nhập liệu</summary>
+      <div class="guide-content">
+        <div class="guide-item">
+          <strong>1. Điền số liệu thực tế (Các ô viền đỏ)</strong>
+          Chỉ cần điền các ô đang viền đỏ: <code>Quãng đường (km)</code>, <code>NĐ TT</code>, <code>NĐ hóa đơn</code>, <code>Số lít thực tế (LTT)</code> (gõ ở Bảng 1 hay Bảng 2 đều tự đồng bộ sang nhau), <code>Xitec chuẩn</code>, <code>TT đo</code> và <code>Barem dung tích cổ téc</code> theo Giấy kiểm định của xe đang giao.
+        </div>
+        <div class="guide-item">
+          <strong>2. Định mức hao hụt (ĐMHH)</strong>
+          <code>(LTT × Hệ số HH × Số km) / 100</code>.<br />
+          Không còn bỏ sót ngăn như file Excel cũ: tất cả các ngăn Xăng và ngăn Dầu trong bảng đều được tự động tính đủ ĐMHH theo số km của chuyến.
+        </div>
+        <div class="guide-item">
+          <strong>3. Chênh lệch chiều cao cổ téc</strong>
+          Đo khoảng không từ miệng cổ téc xuống mặt thoáng hàng hóa: <code>(Xitec − TT đo) × Barem dung tích cổ téc</code>.
+        </div>
+        <div class="guide-item">
+          <strong>4. Quy ước dấu kết luận</strong>
+          Kết quả <strong>dương (+)</strong> là <strong>THỪA HÀNG</strong>; kết quả <strong>âm (−)</strong> là <strong>THIẾU HÀNG</strong>. Xăng và Dầu được tính chốt tách riêng hoàn toàn.
+        </div>
+      </div>
+    </details>
+    <p id="loggingNotice" class="no-print" style="display:none; text-align:center; font-size:0.78rem; color:var(--text-muted); margin:0;">Kết quả tính toán được ghi nhận tự động vào bảng đối chiếu giao nhận.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* === CALC_CORE_START === */
+    const EPS = 0.005;
+
+    const PRODUCTS = [
+      { id: "E10_R95", name: "E10 RON 95-III", shortName: "R95", group: "XANG", kThermal: 0.0013, lossRate100km: 0.0006 },
+      { id: "DO_005S", name: "DO 0.05S-II", shortName: "DO 0.05S", group: "DAU", kThermal: 0.0009, lossRate100km: 0.00035 },
+      { id: "DO_0001S", name: "DO 0.001S-V", shortName: "DO 0.001S", group: "DAU", kThermal: 0.0009, lossRate100km: 0.00035 }
+    ];
+
+    const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+
+    function getProduct(productId) {
+      return PRODUCT_MAP[productId] || PRODUCTS[0];
+    }
+
+    function parseFlexNumber(raw) {
+      if (raw === null || raw === undefined) return null;
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
+      let s = String(raw).trim().replace(/\s+/g, "");
+      if (!s) return null;
+
+      const lastDot = s.lastIndexOf(".");
+      const lastComma = s.lastIndexOf(",");
+      if (lastDot !== -1 && lastComma !== -1) {
+        if (lastComma > lastDot) {
+          s = s.replace(/\./g, "").replace(",", ".");
+        } else {
+          s = s.replace(/,/g, "");
+        }
+      } else if (lastComma !== -1) {
+        s = s.replace(",", ".");
+      }
+
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function verdict(vol) {
+      if (vol > EPS) return "SURPLUS";
+      if (vol < -EPS) return "SHORTAGE";
+      return "EXACT";
+    }
+
+    function cleanZero(val) {
+      return Math.abs(val) < EPS ? 0 : val;
+    }
+
+    function formatSigned(val, decimals = 2) {
+      const cleaned = cleanZero(val);
+      const absStr = Math.abs(cleaned).toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      if (cleaned > 0) return "+" + absStr;
+      if (cleaned < 0) return "-" + absStr;
+      return absStr;
+    }
+
+    function formatVolume(val, decimals = 0) {
+      return Number(val || 0).toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function computeCompartment(row, trip = {}) {
+      const product = getProduct(row.productId);
+      const lttRaw = parseFlexNumber(row.ltt);
+      const ltt = lttRaw ?? 0;
+      const kThermal = parseFlexNumber(row.kThermal) ?? product.kThermal;
+      const lossRate100km = parseFlexNumber(row.lossRate100km) ?? product.lossRate100km;
+      const kmRaw = parseFlexNumber(trip.distanceKm);
+      const km = Math.max(0, kmRaw ?? 0);
+
+      const tempActual = parseFlexNumber(row.tempActual);
+      const tempInvoice = parseFlexNumber(row.tempInvoice);
+      const heightSpec = parseFlexNumber(row.heightSpec);
+      const heightActual = parseFlexNumber(row.heightActual);
+      const barem = parseFlexNumber(row.barem);
+
+      const warnings = [];
+      if (lttRaw !== null && lttRaw < 0) {
+        warnings.push("negative_ltt");
+      }
+      if (ltt > 0 && kmRaw === null) {
+        warnings.push("missing_km");
+      }
+
+      // 1. Nhiet do
+      let tempDiff = null;
+      let tempVol = 0;
+      if (tempActual !== null && tempInvoice !== null) {
+        tempDiff = tempInvoice - tempActual;
+        tempVol = tempDiff * ltt * kThermal;
+      } else if (tempActual !== null || tempInvoice !== null) {
+        warnings.push("incomplete_temp");
+      }
+
+      // 2. Dinh muc hao hut van chuyen
+      const lossVol = (ltt * lossRate100km * km) / 100;
+
+      // 3. Chieu cao co tec (khoang khong tu mieng co tec xuong mat hang: Xitec - TT do)
+      let heightDiff = null;
+      let heightVol = 0;
+      if (heightSpec !== null && heightActual !== null) {
+        heightDiff = heightSpec - heightActual;
+        if (barem === null) {
+          warnings.push("missing_barem");
+        } else {
+          heightVol = heightDiff * barem;
+        }
+      } else if (heightSpec !== null || heightActual !== null) {
+        warnings.push("incomplete_height");
+      }
+
+      const netVol = heightVol + lossVol + tempVol;
+      const hasAnyData =
+        lttRaw !== null ||
+        tempActual !== null ||
+        tempInvoice !== null ||
+        heightSpec !== null ||
+        heightActual !== null ||
+        barem !== null;
+
+      return {
+        label: row.label || "",
+        product,
+        ltt,
+        kThermal,
+        lossRate100km,
+        tempDiff,
+        tempVol,
+        lossVol,
+        heightDiff,
+        heightVol,
+        netVol,
+        status: verdict(netVol),
+        hasAnyData,
+        warnings
+      };
+    }
+
+    function createEmptyGroupSummary(groupKey) {
+      return {
+        group: groupKey,
+        label: groupKey === "XANG" ? "NHÓM XĂNG" : "NHÓM DẦU",
+        compartmentCount: 0,
+        activeCount: 0,
+        ltt: 0,
+        tempVol: 0,
+        lossVol: 0,
+        heightVol: 0,
+        netVol: 0,
+        status: "EXACT",
+        byProduct: [],
+        warnings: []
+      };
+    }
+
+    function computeTripSummary(rows, trip = {}) {
+      const compartments = rows.map((r) => computeCompartment(r, trip));
+      const groups = {
+        XANG: createEmptyGroupSummary("XANG"),
+        DAU: createEmptyGroupSummary("DAU")
+      };
+
+      const productBuckets = { XANG: new Map(), DAU: new Map() };
+
+      for (const comp of compartments) {
+        const gKey = comp.product.group;
+        const g = groups[gKey];
+        g.compartmentCount += 1;
+        if (comp.hasAnyData) g.activeCount += 1;
+        g.ltt += comp.ltt;
+        g.tempVol += comp.tempVol;
+        g.lossVol += comp.lossVol;
+        g.heightVol += comp.heightVol;
+        g.netVol += comp.netVol;
+
+        for (const w of comp.warnings) {
+          g.warnings.push({ label: comp.label, code: w });
+        }
+
+        const bucketMap = productBuckets[gKey];
+        const pId = comp.product.id;
+        if (!bucketMap.has(pId)) {
+          bucketMap.set(pId, {
+            productId: pId,
+            name: comp.product.name,
+            count: 0,
+            ltt: 0,
+            tempVol: 0,
+            lossVol: 0,
+            heightVol: 0,
+            netVol: 0,
+            status: "EXACT"
+          });
+        }
+        const b = bucketMap.get(pId);
+        b.count += 1;
+        b.ltt += comp.ltt;
+        b.tempVol += comp.tempVol;
+        b.lossVol += comp.lossVol;
+        b.heightVol += comp.heightVol;
+        b.netVol += comp.netVol;
+      }
+
+      for (const gKey of ["XANG", "DAU"]) {
+        const g = groups[gKey];
+        g.status = verdict(g.netVol);
+        g.byProduct = Array.from(productBuckets[gKey].values()).map((b) => ({
+          ...b,
+          status: verdict(b.netVol)
+        }));
+      }
+
+      return { compartments, groups };
+    }
+
+    function round2(val) {
+      const cleaned = cleanZero(Number(val) || 0);
+      return Number(cleaned.toFixed(2));
+    }
+
+    function statusTextPure(status) {
+      if (status === "SURPLUS") return "THỪA HÀNG";
+      if (status === "SHORTAGE") return "THIẾU HÀNG";
+      return "ĐỦ HÀNG";
+    }
+
+    function hasLoggableTripData(summary, trip = {}) {
+      if (!summary || !Array.isArray(summary.compartments)) return false;
+      const hasLtt = summary.compartments.some((c) => c.ltt > 0);
+      const hasMeasure = summary.compartments.some((c) => c.tempDiff !== null || c.heightDiff !== null);
+      return hasLtt && hasMeasure;
+    }
+
+    function computeLogFingerprint(rows, trip = {}) {
+      const km = parseFlexNumber(trip.distanceKm);
+      const normTrip = [
+        km === null ? "" : String(km),
+        String(trip.truckPlate || "").trim().toUpperCase(),
+        String(trip.deliveryDate || "").trim()
+      ].join("|");
+      const normRows = rows.map((r) => [
+        String(r.label || "").trim(),
+        String(r.productId || ""),
+        String(parseFlexNumber(r.ltt) ?? ""),
+        String(parseFlexNumber(r.tempActual) ?? ""),
+        String(parseFlexNumber(r.tempInvoice) ?? ""),
+        String(parseFlexNumber(r.kThermal) ?? ""),
+        String(parseFlexNumber(r.lossRate100km) ?? ""),
+        String(parseFlexNumber(r.heightSpec) ?? ""),
+        String(parseFlexNumber(r.heightActual) ?? ""),
+        String(parseFlexNumber(r.barem) ?? "")
+      ].join(",")).join(";");
+      return `${normTrip}::${normRows}`;
+    }
+
+    function buildLogPayload(rows, trip = {}, source = "Tự động", deviceType = "Desktop") {
+      const summary = computeTripSummary(rows, trip);
+      const gx = summary.groups.XANG;
+      const gd = summary.groups.DAU;
+      const km = Math.max(0, parseFlexNumber(trip.distanceKm) ?? 0);
+
+      const details = summary.compartments.map((c, idx) => {
+        const raw = rows[idx] || {};
+        const ndPart = (raw.tempActual || raw.tempInvoice) ? `NĐ:${raw.tempActual || "-"}/${raw.tempInvoice || "-"}` : "";
+        const hPart = (raw.heightSpec || raw.heightActual || raw.barem)
+          ? `Cao:${raw.heightSpec || "-"}/${raw.heightActual || "-"}(B:${raw.barem || "-"})`
+          : "";
+        const extras = [ndPart, hPart].filter(Boolean).join(", ");
+        return `${c.label}(${c.product.shortName}, LTT:${c.ltt}${extras ? ", " + extras : ""} => ${formatSigned(c.netVol)}L)`;
+      }).join(" | ");
+
+      return {
+        source: String(source || "Tự động"),
+        deliveryDate: String(trip.deliveryDate || ""),
+        truckPlate: String(trip.truckPlate || "").trim(),
+        distanceKm: km,
+        compartmentCount: rows.length,
+        xangLtt: round2(gx.ltt),
+        xangTempVol: round2(gx.tempVol),
+        xangLossVol: round2(gx.lossVol),
+        xangHeightVol: round2(gx.heightVol),
+        xangNetVol: round2(gx.netVol),
+        xangStatus: gx.compartmentCount > 0 ? statusTextPure(gx.status) : "",
+        dauLtt: round2(gd.ltt),
+        dauTempVol: round2(gd.tempVol),
+        dauLossVol: round2(gd.lossVol),
+        dauHeightVol: round2(gd.heightVol),
+        dauNetVol: round2(gd.netVol),
+        dauStatus: gd.compartmentCount > 0 ? statusTextPure(gd.status) : "",
+        details,
+        deviceType: String(deviceType || "Desktop"),
+        fingerprint: computeLogFingerprint(rows, trip)
+      };
+    }
+    /* === CALC_CORE_END === */
+
+    // === GOOGLE SHEETS LOGGER CONFIG ===
+    const SHEET_WEBHOOK_URL = "";
+    const STORAGE_KEY_LOG_QUEUE = "plx_xitec_log_queue_v1";
+    const STORAGE_KEY_LAST_FP = "plx_xitec_last_fp_v1";
+
+    // === UI STATE & PERSISTENCE ===
+    const STORAGE_KEY_DRAFT = "plx_xitec_draft_v3";
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function makeRow(label, productId, overrides = {}) {
+      const p = getProduct(productId);
+      return {
+        label,
+        productId: p.id,
+        ltt: "",
+        tempActual: "",
+        tempInvoice: "",
+        kThermal: String(p.kThermal),
+        lossRate100km: String(p.lossRate100km),
+        heightSpec: "",
+        heightActual: "",
+        barem: "",
+        ...overrides
+      };
+    }
+
+    function createDefaultRows() {
+      return [
+        makeRow("N1", "E10_R95"),
+        makeRow("N2", "E10_R95"),
+        makeRow("N3", "DO_005S"),
+        makeRow("N4", "DO_005S")
+      ];
+    }
+
+    function createInitialState() {
+      return {
+        trip: {
+          distanceKm: "",
+          truckPlate: "",
+          deliveryDate: todayISO()
+        },
+        rows: createDefaultRows()
+      };
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.trip || !Array.isArray(parsed.rows) || !parsed.rows.length) {
+          return createInitialState();
+        }
+        parsed.rows = parsed.rows.map((r) => ({ ...r, productId: getProduct(r.productId).id }));
+        return parsed;
+      } catch {
+        return createInitialState();
+      }
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(state));
+      } catch {}
+    }
+
+    let state = loadDraft();
+    let toastTimer = null;
+    let isSampleTrip = false;
+    let autoLogTimer = null;
+    let isFlushingQueue = false;
+    let lastLoggedFingerprint = (() => {
+      try { return localStorage.getItem(STORAGE_KEY_LAST_FP) || ""; } catch { return ""; }
+    })();
+
+    function detectDeviceType() {
+      return window.matchMedia && window.matchMedia("(max-width: 768px)").matches ? "Mobile" : "Desktop";
+    }
+
+    function loadLogQueue() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOG_QUEUE);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLogQueue(queue) {
+      try {
+        localStorage.setItem(STORAGE_KEY_LOG_QUEUE, JSON.stringify(queue.slice(-30)));
+      } catch {}
+    }
+
+    function enqueueLog(payload) {
+      const q = loadLogQueue();
+      if (!q.some((item) => item.fingerprint === payload.fingerprint)) {
+        q.push(payload);
+        saveLogQueue(q);
+      }
+    }
+
+    async function sendLogPayload(payload) {
+      if (!SHEET_WEBHOOK_URL) return false;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      const body = JSON.stringify(payload);
+      try {
+        const res = await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body,
+          keepalive: true
+        });
+        return Boolean(res && (res.ok || res.type === "opaque"));
+      } catch {
+        try {
+          await fetch(SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body,
+            keepalive: true
+          });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    async function flushLogQueue() {
+      if (!SHEET_WEBHOOK_URL || isFlushingQueue) return;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      const q = loadLogQueue();
+      if (!q.length) return;
+      isFlushingQueue = true;
+      try {
+        const remaining = [];
+        for (let i = 0; i < q.length; i += 1) {
+          const ok = await sendLogPayload(q[i]);
+          if (!ok) {
+            remaining.push(...q.slice(i));
+            break;
+          }
+        }
+        saveLogQueue(remaining);
+      } finally {
+        isFlushingQueue = false;
+      }
+    }
+
+    async function logTripNow(source) {
+      if (!SHEET_WEBHOOK_URL || isSampleTrip) return;
+      const summary = computeTripSummary(state.rows, state.trip);
+      if (!hasLoggableTripData(summary, state.trip)) return;
+      const fp = computeLogFingerprint(state.rows, state.trip);
+      if (fp === lastLoggedFingerprint) return;
+
+      lastLoggedFingerprint = fp;
+      try { localStorage.setItem(STORAGE_KEY_LAST_FP, fp); } catch {}
+      const payload = buildLogPayload(state.rows, state.trip, source, detectDeviceType());
+      const ok = await sendLogPayload(payload);
+      if (!ok) {
+        enqueueLog(payload);
+      }
+    }
+
+    function scheduleAutoLog() {
+      clearTimeout(autoLogTimer);
+      if (!SHEET_WEBHOOK_URL || isSampleTrip) return;
+      autoLogTimer = setTimeout(() => {
+        logTripNow("Tự động");
+      }, 6000);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function statusText(status) {
+      if (status === "SURPLUS") return "THỪA HÀNG";
+      if (status === "SHORTAGE") return "THIẾU HÀNG";
+      return "ĐỦ HÀNG";
+    }
+
+    function warningMessage(w) {
+      if (w.code === "missing_km") return `${w.label}: Đã nhập LTT nhưng chưa nhập Quãng đường (km)`;
+      if (w.code === "missing_barem") return `${w.label}: Đã nhập chiều cao nhưng chưa nhập Barem dung tích cổ téc`;
+      if (w.code === "incomplete_height") return `${w.label}: Nhập thiếu 1 trong 2 cột chiều cao (Xitec chuẩn / TT đo)`;
+      if (w.code === "incomplete_temp") return `${w.label}: Nhập thiếu 1 trong 2 cột nhiệt độ (NĐ thực tế / NĐ hóa đơn)`;
+      if (w.code === "negative_ltt") return `${w.label}: Số lít thực tế (LTT) đang là số âm`;
+      return `${w.label}: Kiểm tra lại số liệu`;
+    }
+
+    // === DOM REFERENCES ===
+    const elDistanceKm = document.getElementById("distanceKm");
+    const elTruckPlate = document.getElementById("truckPlate");
+    const elDeliveryDate = document.getElementById("deliveryDate");
+    const elTbodyTemp = document.getElementById("tbodyTemp");
+    const elTbodyLoss = document.getElementById("tbodyLoss");
+    const elTbodyHeight = document.getElementById("tbodyHeight");
+    const elTfootTemp = document.getElementById("tfootTemp");
+    const elTfootLoss = document.getElementById("tfootLoss");
+    const elTfootHeight = document.getElementById("tfootHeight");
+    const elQuickStrip = document.getElementById("quickStrip");
+    const elCardXang = document.getElementById("cardXang");
+    const elCardDau = document.getElementById("cardDau");
+    const elRowCountBadge = document.getElementById("rowCountBadge");
+
+    function reqClass(val) {
+      return String(val ?? "").trim() === "" ? "req-input is-empty-req" : "req-input";
+    }
+
+    function syncTripInputsFromState() {
+      elDistanceKm.value = state.trip.distanceKm || "";
+      elDistanceKm.className = `${reqClass(state.trip.distanceKm)} tabular`;
+      elTruckPlate.value = state.trip.truckPlate || "";
+      elDeliveryDate.value = state.trip.deliveryDate || todayISO();
+    }
+
+    function productOptionsHtml(selectedId) {
+      return PRODUCTS.map(
+        (p) => `<option value="${p.id}" ${p.id === selectedId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
+      ).join("");
+    }
+
+    function productBadgeHtml(product) {
+      const pillClass = product.group === "XANG" ? "pill-xang" : "pill-dau";
+      const pillText = product.group === "XANG" ? "XĂNG" : "DẦU";
+      return `${escapeHtml(product.name)} <span class="group-pill ${pillClass}">${pillText}</span>`;
+    }
+
+    function renderAllTables() {
+      // Table 1: Temperature
+      elTbodyTemp.innerHTML = state.rows
+        .map((row, idx) => `
+          <tr data-row="${idx}">
+            <td data-cell="label" data-label="Ngăn"><input type="text" class="label-in" data-field="label" value="${escapeHtml(row.label)}" aria-label="Ngăn ${idx + 1}" /></td>
+            <td data-cell="product" data-label="Mặt hàng"><select class="prod-select" data-field="productId" aria-label="Mặt hàng ngăn ${idx + 1}">${productOptionsHtml(row.productId)}</select></td>
+            <td data-cell="kThermal" data-label="K giãn nở"><input type="text" inputmode="decimal" class="coeff-in" data-field="kThermal" value="${escapeHtml(row.kThermal)}" aria-label="K giãn nở ngăn ${idx + 1}" /></td>
+            <td data-cell="tempActual" data-label="NĐ thực tế (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempActual)}" data-field="tempActual" value="${escapeHtml(row.tempActual)}" placeholder="Nhập °C" aria-label="NĐ thực tế ngăn ${idx + 1}" /></td>
+            <td data-cell="tempInvoice" data-label="NĐ hóa đơn (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempInvoice)}" data-field="tempInvoice" value="${escapeHtml(row.tempInvoice)}" placeholder="Nhập °C" aria-label="NĐ hóa đơn ngăn ${idx + 1}" /></td>
+            <td data-cell="tempDiff" data-label="Chênh lệch (°C)" class="calc-cell"><div class="calc-box" data-out="tempDiff">--</div></td>
+            <td data-cell="ltt" data-label="Số lít thực tế (LTT)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.ltt)}" data-field="ltt" value="${escapeHtml(row.ltt)}" placeholder="Nhập Lít" aria-label="Số lít thực tế ngăn ${idx + 1}" /></td>
+            <td data-cell="tempVol" data-label="Thừa/ thiếu NĐ (Lít)" class="calc-cell"><div class="calc-box" data-out="tempVol">0.00</div></td>
+            <td data-cell="del" class="no-print">
+              <button type="button" class="btn-danger-outline btn-icon" data-action="del" title="Xóa ngăn này">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </button>
+            </td>
+          </tr>
+        `)
+        .join("");
+
+      // Table 2: Transport Loss
+      elTbodyLoss.innerHTML = state.rows
+        .map((row, idx) => {
+          const p = getProduct(row.productId);
+          return `
+            <tr data-row="${idx}">
+              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
+              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
+              <td data-cell="lossRate" data-label="Hệ số HH (/100km)"><input type="text" inputmode="decimal" class="coeff-in" data-field="lossRate100km" value="${escapeHtml(row.lossRate100km)}" aria-label="Hệ số HH ngăn ${idx + 1}" /></td>
+              <td data-cell="ltt" data-label="Số lít thực tế (LTT)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.ltt)}" data-field="ltt" value="${escapeHtml(row.ltt)}" placeholder="Nhập Lít" aria-label="Số lít thực tế ĐMHH ngăn ${idx + 1}" /></td>
+              <td data-cell="kmDisplay" data-label="Quãng đường" class="calc-cell"><div class="calc-box calc-box-center" data-out="kmDisplay"></div></td>
+              <td data-cell="lossVol" data-label="ĐMHH (Lít)" class="calc-cell"><div class="calc-box" data-out="lossVol">0.00</div></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      // Table 3: Height
+      elTbodyHeight.innerHTML = state.rows
+        .map((row, idx) => {
+          const p = getProduct(row.productId);
+          return `
+            <tr data-row="${idx}">
+              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
+              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
+              <td data-cell="heightSpec" data-label="Xitec chuẩn (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightSpec)}" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="Nhập cm" aria-label="Xitec chuẩn ngăn ${idx + 1}" /></td>
+              <td data-cell="heightActual" data-label="TT đo (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightActual)}" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="Nhập cm" aria-label="TT đo ngăn ${idx + 1}" /></td>
+              <td data-cell="heightDiff" data-label="Chênh lệch (cm)" class="calc-cell"><div class="calc-box" data-out="heightDiff">--</div></td>
+              <td data-cell="barem" data-label="Barem dung tích cổ téc" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.barem)}" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Nhập Barem" aria-label="Barem dung tích cổ téc ngăn ${idx + 1}" /></td>
+              <td data-cell="heightVol" data-label="Thừa/ thiếu chiều cao (Lít)" class="calc-cell"><div class="calc-box" data-out="heightVol">0.00</div></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      elRowCountBadge.textContent = `Đang có ${state.rows.length} ngăn hàng`;
+      recalculateAndUpdateDisplay();
+    }
+
+    function setSignedCell(el, value, decimals = 2) {
+      el.textContent = formatSigned(value, decimals);
+      el.classList.remove("pos", "neg");
+      const c = cleanZero(value);
+      if (c > 0) el.classList.add("pos");
+      else if (c < 0) el.classList.add("neg");
+    }
+
+    function renderGroupCard(el, group, kmText) {
+      if (group.compartmentCount === 0) {
+        el.innerHTML = `
+          <div class="result-head">
+            <h2>${group.label}</h2>
+            <span class="result-meta">0 ngăn</span>
+          </div>
+          <div class="result-body">
+            <div style="color:var(--text-muted); font-size:0.9rem; padding:12px 0;">
+              Chuyến này không có ngăn ${group.group === "XANG" ? "Xăng" : "Dầu"} nào trong bảng.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const verdictLabel = statusText(group.status);
+      const kmDisplay = kmText || "0";
+
+      const subProductsHtml =
+        group.byProduct.length > 1
+          ? `
+          <div class="subproduct-box">
+            <div class="subproduct-title">Chi tiết từng mặt hàng trong nhóm:</div>
+            ${group.byProduct
+              .map(
+                (bp) => `
+              <div class="subproduct-row tabular">
+                <span>${escapeHtml(bp.name)} (${bp.count} ngăn • ${formatVolume(bp.ltt)} L)</span>
+                <strong>${statusText(bp.status)}: ${formatSigned(bp.netVol)} L</strong>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `
+          : "";
+
+      const warningsHtml =
+        group.warnings.length > 0
+          ? `
+          <div class="warn-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div>${group.warnings.map((w) => escapeHtml(warningMessage(w))).join("<br>")}</div>
+          </div>
+        `
+          : "";
+
+      el.innerHTML = `
+        <div class="result-head">
+          <h2>${group.label}</h2>
+          <span class="result-meta tabular">Tổng LTT: ${formatVolume(group.ltt)} Lít (${group.compartmentCount} ngăn)</span>
+        </div>
+        <div class="result-body">
+          <div class="breakdown-list tabular">
+            <div class="breakdown-row">
+              <span>1. Bù trừ chênh lệch nhiệt độ</span>
+              <strong>${formatSigned(group.tempVol)} Lít</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>2. ĐMHH vận chuyển (${escapeHtml(kmDisplay)} km)</span>
+              <strong>${formatSigned(group.lossVol)} Lít</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>3. Thừa / thiếu đo chiều cao cổ téc</span>
+              <strong>${formatSigned(group.heightVol)} Lít</strong>
+            </div>
+          </div>
+
+          <div class="verdict-box ${group.status}">
+            <span class="verdict-label">${verdictLabel}</span>
+            <span class="verdict-value tabular">${formatSigned(group.netVol)} Lít</span>
+          </div>
+
+          ${subProductsHtml}
+          ${warningsHtml}
+        </div>
+      `;
+    }
+
+    function recalculateAndUpdateDisplay() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const kmVal = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+
+      summary.compartments.forEach((comp, idx) => {
+        const tr1 = elTbodyTemp.querySelector(`tr[data-row="${idx}"]`);
+        const tr2 = elTbodyLoss.querySelector(`tr[data-row="${idx}"]`);
+        const tr3 = elTbodyHeight.querySelector(`tr[data-row="${idx}"]`);
+
+        if (tr1) {
+          const outDiff1 = tr1.querySelector('[data-out="tempDiff"]');
+          outDiff1.textContent = comp.tempDiff === null ? "--" : formatSigned(comp.tempDiff, 2);
+          setSignedCell(tr1.querySelector('[data-out="tempVol"]'), comp.tempVol, 2);
+        }
+
+        if (tr2) {
+          tr2.querySelector('[data-sync="label"]').textContent = comp.label;
+          tr2.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(comp.product);
+          tr2.querySelector('[data-out="kmDisplay"]').textContent = `${kmVal} km`;
+          setSignedCell(tr2.querySelector('[data-out="lossVol"]'), comp.lossVol, 2);
+        }
+
+        if (tr3) {
+          tr3.querySelector('[data-sync="label"]').textContent = comp.label;
+          tr3.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(comp.product);
+          const outDiff3 = tr3.querySelector('[data-out="heightDiff"]');
+          outDiff3.textContent = comp.heightDiff === null ? "--" : formatSigned(comp.heightDiff, 2);
+          setSignedCell(tr3.querySelector('[data-out="heightVol"]'), comp.heightVol, 2);
+        }
+      });
+
+      const gx = summary.groups.XANG;
+      const gd = summary.groups.DAU;
+
+      // Update table footers (XANG & DAU separate)
+      elTfootTemp.innerHTML = `
+        <tr>
+          <td colspan="9">
+            <div class="tfoot-split tabular">
+              <span class="tag-xang">Cộng CL Nhiệt độ XĂNG: ${formatSigned(gx.tempVol)} Lít</span>
+              <span class="tag-dau">Cộng CL Nhiệt độ DẦU: ${formatSigned(gd.tempVol)} Lít</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      elTfootLoss.innerHTML = `
+        <tr>
+          <td colspan="6">
+            <div class="tfoot-split tabular">
+              <span class="tag-xang">Cộng ĐMHH XĂNG: ${formatSigned(gx.lossVol)} Lít</span>
+              <span class="tag-dau">Cộng ĐMHH DẦU: ${formatSigned(gd.lossVol)} Lít</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      elTfootHeight.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="tfoot-split tabular">
+              <span class="tag-xang">Cộng chiều cao XĂNG: ${formatSigned(gx.heightVol)} Lít</span>
+              <span class="tag-dau">Cộng chiều cao DẦU: ${formatSigned(gd.heightVol)} Lít</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      // Quick summary strip
+      elQuickStrip.innerHTML = `
+        <div class="strip-item xang tabular">
+          <span>XĂNG (${gx.compartmentCount} ngăn • ${formatVolume(gx.ltt)} L)</span>
+          <span class="strip-status ${gx.status}">${statusText(gx.status)}: ${formatSigned(gx.netVol)} Lít</span>
+        </div>
+        <div class="strip-item dau tabular">
+          <span>DẦU (${gd.compartmentCount} ngăn • ${formatVolume(gd.ltt)} L)</span>
+          <span class="strip-status ${gd.status}">${statusText(gd.status)}: ${formatSigned(gd.netVol)} Lít</span>
+        </div>
+      `;
+
+      renderGroupCard(elCardXang, gx, String(kmVal));
+      renderGroupCard(elCardDau, gd, String(kmVal));
+      saveDraft();
+      scheduleAutoLog();
+    }
+
+    // === EVENT HANDLERS ===
+    function bindTripEvents() {
+      elDistanceKm.addEventListener("input", () => {
+        isSampleTrip = false;
+        state.trip.distanceKm = elDistanceKm.value;
+        elDistanceKm.classList.toggle("is-empty-req", elDistanceKm.value.trim() === "");
+        recalculateAndUpdateDisplay();
+      });
+
+      elTruckPlate.addEventListener("input", () => {
+        isSampleTrip = false;
+        state.trip.truckPlate = elTruckPlate.value;
+        saveDraft();
+        scheduleAutoLog();
+      });
+
+      elDeliveryDate.addEventListener("change", () => {
+        isSampleTrip = false;
+        state.trip.deliveryDate = elDeliveryDate.value;
+        saveDraft();
+        scheduleAutoLog();
+      });
+    }
+
+    function nextLabelName() {
+      const used = new Set(state.rows.map((r) => r.label.trim().toUpperCase()));
+      let n = state.rows.length + 1;
+      while (used.has(`N${n}`)) n += 1;
+      return `N${n}`;
+    }
+
+    function syncInputAcrossTables(rowIdx, field, value, sourceEl) {
+      if (sourceEl.classList.contains("req-input")) {
+        sourceEl.classList.toggle("is-empty-req", value.trim() === "");
+      }
+      if (field === "ltt") {
+        document.querySelectorAll(`tr[data-row="${rowIdx}"] input[data-field="ltt"]`).forEach((el) => {
+          if (el !== sourceEl && el !== document.activeElement) {
+            el.value = value;
+          }
+          el.classList.toggle("is-empty-req", value.trim() === "");
+        });
+      }
+    }
+
+    function bindTableContainer(tbodyEl) {
+      tbodyEl.addEventListener("input", (e) => {
+        const target = e.target;
+        const tr = target.closest("tr[data-row]");
+        if (!tr) return;
+        const idx = Number(tr.dataset.row);
+        const field = target.dataset.field;
+        if (!field || !state.rows[idx]) return;
+
+        isSampleTrip = false;
+        state.rows[idx][field] = target.value;
+        syncInputAcrossTables(idx, field, target.value, target);
+        recalculateAndUpdateDisplay();
+      });
+
+      tbodyEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const target = e.target;
+        if (!target.matches("input, select")) return;
+        e.preventDefault();
+        const inputs = Array.from(tbodyEl.querySelectorAll("input, select"));
+        const pos = inputs.indexOf(target);
+        if (pos >= 0 && pos + 1 < inputs.length) {
+          inputs[pos + 1].focus();
+          if (inputs[pos + 1].select) inputs[pos + 1].select();
+        }
+      });
+    }
+
+    function bindTableEvents() {
+      bindTableContainer(elTbodyTemp);
+      bindTableContainer(elTbodyLoss);
+      bindTableContainer(elTbodyHeight);
+
+      elTbodyTemp.addEventListener("change", (e) => {
+        const target = e.target;
+        const tr = target.closest("tr[data-row]");
+        if (!tr) return;
+        const idx = Number(tr.dataset.row);
+        if (target.dataset.field !== "productId" || !state.rows[idx]) return;
+
+        isSampleTrip = false;
+        const p = getProduct(target.value);
+        state.rows[idx].productId = p.id;
+        state.rows[idx].kThermal = String(p.kThermal);
+        state.rows[idx].lossRate100km = String(p.lossRate100km);
+
+        tr.querySelector('input[data-field="kThermal"]').value = state.rows[idx].kThermal;
+        const tr2 = elTbodyLoss.querySelector(`tr[data-row="${idx}"]`);
+        if (tr2) {
+          tr2.querySelector('input[data-field="lossRate100km"]').value = state.rows[idx].lossRate100km;
+        }
+        recalculateAndUpdateDisplay();
+      });
+
+      elTbodyTemp.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-action="del"]');
+        if (!btn) return;
+        const tr = btn.closest("tr[data-row]");
+        const idx = Number(tr.dataset.row);
+        if (state.rows.length <= 1) {
+          showToast("Cần giữ lại ít nhất 1 ngăn hàng");
+          return;
+        }
+        const removed = state.rows.splice(idx, 1)[0];
+        renderAllTables();
+        showToast(`Đã xóa ngăn ${removed.label}`);
+      });
+
+      document.getElementById("btnAddXang").addEventListener("click", () => {
+        isSampleTrip = false;
+        state.rows.push(makeRow(nextLabelName(), "E10_R95"));
+        renderAllTables();
+      });
+
+      document.getElementById("btnAddDau").addEventListener("click", () => {
+        isSampleTrip = false;
+        state.rows.push(makeRow(nextLabelName(), "DO_005S"));
+        renderAllTables();
+      });
+
+      document.getElementById("btnLoadSample").addEventListener("click", () => {
+        isSampleTrip = true;
+        clearTimeout(autoLogTimer);
+        state.trip.distanceKm = "63";
+        state.rows = [
+          makeRow("N1", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "18.5", heightActual: "19.2", barem: "12.5" }),
+          makeRow("N2", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "17.0", heightActual: "17.4", barem: "12.5" }),
+          makeRow("N3", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "16.0", heightActual: "16.3", barem: "11.0" }),
+          makeRow("N4", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "15.5", heightActual: "15.5", barem: "11.0" })
+        ];
+        syncTripInputsFromState();
+        renderAllTables();
+        showToast("Đã nạp ví dụ mẫu (63 km)");
+      });
+
+      document.getElementById("btnClearInputs").addEventListener("click", () => {
+        isSampleTrip = false;
+        clearTimeout(autoLogTimer);
+        state.rows = state.rows.map((r) => ({
+          ...r,
+          ltt: "",
+          tempActual: "",
+          tempInvoice: "",
+          heightSpec: "",
+          heightActual: "",
+          barem: ""
+        }));
+        renderAllTables();
+        showToast("Đã xóa trắng số đo các ngăn để nhập chuyến mới");
+      });
+    }
+
+    // === SHARE / EXPORT ===
+    function buildZaloReport() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+      const lines = [];
+      lines.push(`BÁO CÁO THỪA / THIẾU GIAO NHẬN XĂNG DẦU`);
+      lines.push(`Cự ly vận chuyển: ${km} km | Xe: ${state.trip.truckPlate || "---"} | Ngày: ${state.trip.deliveryDate || "---"}`);
+      lines.push("");
+
+      for (const gKey of ["XANG", "DAU"]) {
+        const g = summary.groups[gKey];
+        if (g.compartmentCount === 0) continue;
+        lines.push(`* ${g.label} (Tổng LTT: ${formatVolume(g.ltt)} Lít)`);
+        lines.push(`  - CL Nhiệt độ: ${formatSigned(g.tempVol)} L`);
+        lines.push(`  - ĐMHH (${km} km): ${formatSigned(g.lossVol)} L`);
+        lines.push(`  - CL Chiều cao: ${formatSigned(g.heightVol)} L`);
+        lines.push(`  => KẾT LUẬN: ${statusText(g.status)} ${formatSigned(g.netVol)} Lít`);
+        if (g.byProduct.length > 1) {
+          g.byProduct.forEach((bp) => {
+            lines.push(`     • ${bp.name}: ${statusText(bp.status)} ${formatSigned(bp.netVol)} L`);
+          });
+        }
+        lines.push("");
+      }
+
+      lines.push("Chi tiết từng ngăn:");
+      summary.compartments.forEach((c) => {
+        lines.push(
+          `- ${c.label} (${c.product.name}, ${formatVolume(c.ltt)} L): NĐ ${formatSigned(c.tempVol)} | HH ${formatSigned(c.lossVol)} | Cao ${formatSigned(c.heightVol)} => ${formatSigned(c.netVol)} L`
+        );
+      });
+
+      return lines.join("\n");
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function buildCsvContent() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+      const out = [];
+
+      out.push(["BẢNG TÍNH THỪA / THIẾU GIAO NHẬN XĂNG DẦU XE XITEC"]);
+      out.push(["Quãng đường (km)", km, "Biển số xe", state.trip.truckPlate || "", "Ngày giao", state.trip.deliveryDate || ""]);
+      out.push(["Cách đo cổ téc", "Khoảng không từ miệng cổ téc (Xitec - TT đo)"]);
+      out.push([]);
+
+      out.push([
+        "Ngăn", "Nhóm", "Mặt hàng", "Số lít thực tế (LTT)",
+        "NĐ TT", "NĐ Hóa đơn", "K giãn nở", "Chênh lệch NĐ", "CL Nhiệt độ (Lít)",
+        "Hệ số HH", "ĐMHH (Lít)",
+        "Xitec (cm)", "TT đo (cm)", "Chênh lệch cao (cm)", "Barem dung tích cổ téc", "CL Chiều cao (Lít)",
+        "Thừa/Thiếu ngăn (Lít)", "Kết luận ngăn"
+      ]);
+
+      state.rows.forEach((row, idx) => {
+        const c = summary.compartments[idx];
+        out.push([
+          c.label,
+          c.product.group === "XANG" ? "Xăng" : "Dầu",
+          c.product.name,
+          c.ltt,
+          row.tempActual,
+          row.tempInvoice,
+          c.kThermal,
+          c.tempDiff === null ? "" : c.tempDiff.toFixed(2),
+          c.tempVol.toFixed(2),
+          c.lossRate100km,
+          c.lossVol.toFixed(2),
+          row.heightSpec,
+          row.heightActual,
+          c.heightDiff === null ? "" : c.heightDiff.toFixed(2),
+          row.barem,
+          c.heightVol.toFixed(2),
+          c.netVol.toFixed(2),
+          statusText(c.status)
+        ]);
+      });
+
+      out.push([]);
+      out.push(["TỔNG HỢP TÁCH RIÊNG XĂNG & DẦU", "Số ngăn", "Tổng LTT", "CL Nhiệt độ", "ĐMHH", "CL Chiều cao", "Thừa/Thiếu (Lít)", "Kết luận"]);
+      for (const gKey of ["XANG", "DAU"]) {
+        const g = summary.groups[gKey];
+        if (g.compartmentCount === 0) continue;
+        out.push([
+          g.label,
+          g.compartmentCount,
+          g.ltt,
+          g.tempVol.toFixed(2),
+          g.lossVol.toFixed(2),
+          g.heightVol.toFixed(2),
+          g.netVol.toFixed(2),
+          statusText(g.status)
+        ]);
+      }
+
+      return "\uFEFF" + out.map((r) => r.map(csvEscape).join(",")).join("\r\n");
+    }
+
+    function bindExportEvents() {
+      document.getElementById("btnCopyZalo").addEventListener("click", async () => {
+        logTripNow("Sao chép Zalo");
+        const text = buildZaloReport();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Đã sao chép kết quả — dán trực tiếp vào Zalo!");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Đã sao chép kết quả!");
+        }
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        logTripNow("Xuất CSV");
+        const csv = buildCsvContent();
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safePlate = (state.trip.truckPlate || "ChuyenHang").replace(/[^a-zA-Z0-9\u00C0-\u1EF9_-]+/g, "_");
+        a.href = url;
+        a.download = `ThuaThieu_${safePlate}_${state.trip.deliveryDate || todayISO()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Đã tải file CSV mở bằng Excel");
+      });
+
+      document.getElementById("btnPrint").addEventListener("click", () => {
+        logTripNow("In phiếu");
+        window.print();
+      });
+    }
+
+    // === BOOT ===
+    syncTripInputsFromState();
+    bindTripEvents();
+    bindTableEvents();
+    bindExportEvents();
+    renderAllTables();
+
+    const elLoggingNotice = document.getElementById("loggingNotice");
+    if (elLoggingNotice && SHEET_WEBHOOK_URL) {
+      elLoggingNotice.style.display = "block";
+    }
+    window.addEventListener("online", flushLogQueue);
+    flushLogQueue();
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Tính Thừa Thiếu Giao Nhận Xăng Dầu",
+  "short_name": "Thừa Thiếu XD",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff6ff",
+  "theme_color": "#004b8d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
