@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tính Thừa / Thiếu Giao Nhận Xăng Dầu Xe Xitec</title>
-  <meta name="theme-color" content="#004b8d" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tính Thừa / Thiếu Giao Nhận Xăng Dầu</title>
+  <meta name="theme-color" content="#0f3d6e" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -14,92 +14,89 @@
   <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     :root {
-      --bg: #eff6ff;
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-muted: #f8fafc;
-      --primary: #004b8d;
-      --primary-hover: #003a6e;
+      --surface-subtle: #f8fafc;
+      --navy: #0f3d6e;
+      --navy-hover: #0a2d52;
       --accent: #ea580c;
       --text: #0f172a;
       --text-muted: #475569;
+      --text-soft: #64748b;
       --border: #cbd5e1;
-      --border-soft: #e2e8f0;
+      --border-light: #e2e8f0;
+      --focus: #0284c7;
+      --xang: #1d4ed8;
       --xang-bg: #eff6ff;
-      --xang-border: #93c5fd;
-      --xang-text: #1d4ed8;
+      --xang-border: #bfdbfe;
+      --dau: #c2410c;
       --dau-bg: #fff7ed;
-      --dau-border: #fdba74;
-      --dau-text: #c2410c;
-      --surplus-bg: #ecfdf5;
-      --surplus-border: #10b981;
+      --dau-border: #fed7aa;
+      --surplus: #059669;
       --surplus-text: #047857;
-      --shortage-bg: #fef2f2;
-      --shortage-border: #ef4444;
+      --surplus-bg: #ecfdf5;
+      --surplus-border: #a7f3d0;
+      --shortage: #dc2626;
       --shortage-text: #b91c1c;
-      --exact-bg: #f1f5f9;
-      --exact-border: #94a3b8;
-      --exact-text: #334155;
-      --req-empty-bg: #fee2e2;
-      --req-empty-border: #dc2626;
-      --req-filled-border: #0284c7;
+      --shortage-bg: #fef2f2;
+      --shortage-border: #fecaca;
+      --warn-text: #92400e;
       --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --warn-text: #b45309;
-      --radius: 10px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --warn-border: #fcd34d;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
     .app-shell {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 14px 16px 32px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* Header */
+    /* Top Header */
     .topbar {
-      background: linear-gradient(135deg, #003a6e 0%, #004b8d 70%, #0b63b0 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #0a2d52 0%, #0f3d6e 72%, #155293 100%);
+      color: #fff;
       border-radius: var(--radius);
-      padding: 14px 18px;
-      box-shadow: var(--shadow);
+      border-bottom: 3px solid var(--accent);
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 4px solid var(--accent);
+      box-shadow: var(--shadow);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
@@ -109,133 +106,103 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand p {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
+      margin: 1px 0 0;
+      font-size: 0.78rem;
       color: #dbeafe;
     }
 
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Buttons */
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 600;
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 8px;
-      border: 1px solid transparent;
-      padding: 8px 13px;
-      min-height: 38px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      gap: 5px;
+      white-space: nowrap;
+      font-family: inherit;
     }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
 
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-xang { background: #1d4ed8; color: #ffffff; }
-    .btn-xang:hover { background: #1e40af; }
-
-    .btn-dau { background: #ea580c; color: #ffffff; }
-    .btn-dau:hover { background: #c2410c; }
-
-    .btn-accent { background: var(--accent); color: #ffffff; }
-    .btn-accent:hover { background: #c2410c; }
-
-    .btn-light {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.25); }
-
-    .btn-outline {
+    /* Guide Drawer */
+    .guide-drawer {
+      display: none;
       background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover { background: var(--surface-muted); }
-
-    .btn-danger-outline {
-      background: var(--surface);
-      color: var(--shortage-text);
-      border-color: #fecaca;
-    }
-    .btn-danger-outline:hover { background: var(--shortage-bg); }
-
-    .btn-sm { padding: 5px 9px; min-height: 32px; font-size: 0.8rem; }
-    .btn-icon { padding: 5px; min-height: 30px; min-width: 30px; }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
       padding: 14px 16px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .section-note {
-      font-size: 0.82rem;
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
       color: var(--text-muted);
-      font-weight: 500;
+    }
+    .guide-drawer.open { display: block; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .guide-box-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .guide-box-item strong { color: var(--text); display: block; margin-bottom: 3px; }
+
+    /* Segmented Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
     }
 
-    /* Trip Grid */
-    .trip-grid {
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      min-height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Trip Strip */
+    .trip-strip {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 1.4fr 1.4fr 1.3fr 2.4fr;
+      grid-template-columns: 1.25fr 1.15fr 1fr;
       gap: 10px;
       align-items: end;
     }
@@ -244,758 +211,631 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
 
     .field label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .field input, .field select {
-      width: 100%;
-      min-height: 38px;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    .static-field {
-      width: 100%;
-      min-height: 38px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.88rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      background: var(--surface-muted);
-      color: var(--text);
-      display: flex;
-      align-items: center;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Red-box callout & toolbar */
-    .guide-callout {
-      margin-top: 12px;
-      background: #fef2f2;
-      border: 1.5px solid #fca5a5;
-      border-left: 5px solid #dc2626;
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    .legend-chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: var(--req-empty-bg);
-      border: 2px solid var(--req-empty-border);
-      color: #991b1b;
-      font-weight: 800;
-      font-size: 0.8rem;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .action-left, .action-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Quick 2-line strip */
-    .quick-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      background: rgba(239, 246, 255, 0.94);
-      backdrop-filter: blur(6px);
-      padding: 4px 0;
-      border-radius: 10px;
-    }
-
-    .strip-item {
-      border-radius: 8px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border: 1.5px solid var(--border-soft);
-      font-size: 0.88rem;
-      font-weight: 700;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .strip-item.xang { border-left: 5px solid var(--xang-text); }
-    .strip-item.dau { border-left: 5px solid var(--dau-text); }
-    .strip-status.SURPLUS { color: var(--surplus-text); }
-    .strip-status.SHORTAGE { color: var(--shortage-text); }
-    .strip-status.EXACT { color: var(--exact-text); }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: visible;
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border-soft);
-      padding: 6px 4px;
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    tbody tr:hover {
-      background: #f8fafc;
-    }
-
-    thead th {
-      font-weight: 700;
-      font-size: 0.78rem;
-      color: var(--text);
-      background: #f1f5f9;
-      white-space: normal;
-      line-height: 1.25;
-      padding: 8px 4px;
-    }
-
-    th.col-req-head {
-      background: #fee2e2;
-      color: #991b1b;
-      border-bottom: 2px solid #dc2626;
-    }
-
-    tfoot td {
-      background: #f8fafc;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 8px 10px;
-    }
-
-    .tfoot-split {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 18px;
-    }
-
-    .tag-xang { color: var(--xang-text); }
-    .tag-dau { color: var(--dau-text); }
-
-    td input, td select {
+    input[type="text"], input[type="date"], select {
       width: 100%;
       min-width: 0;
-      min-height: 38px;
-      padding: 5px 7px;
-      border-radius: 6px;
+      height: 40px;
+      padding: 0 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    /* Required Red Inputs */
-    .req-input {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      background: #ffffff;
-      border: 2px solid var(--req-filled-border);
-      font-weight: 700;
-    }
-
-    .req-input.is-empty-req {
-      background: var(--req-empty-bg);
-      border: 2px solid var(--req-empty-border);
+      font-size: 0.94rem;
       font-weight: 600;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .req-input.is-empty-req::placeholder {
-      color: #b91c1c;
-      opacity: 0.78;
-      font-weight: 500;
+    input[type="text"]:focus, input[type="date"]:focus, select:focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
     }
 
-    .coeff-in {
+    input.num {
       text-align: right;
       font-variant-numeric: tabular-nums;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.82rem;
     }
 
-    .label-in {
-      text-align: center;
-      font-weight: 800;
-      color: var(--primary);
-      border: 1px solid var(--border);
-      background: #ffffff;
+    input.num::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
     }
 
-    .prod-select {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-weight: 600;
-    }
-
-    .group-pill {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+    input.km-highlight {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      color: var(--navy);
       font-weight: 700;
-      margin-left: 4px;
-    }
-    .pill-xang { background: var(--xang-bg); color: var(--xang-text); border: 1px solid var(--xang-border); }
-    .pill-dau { background: var(--dau-bg); color: var(--dau-text); border: 1px solid var(--dau-border); }
-
-    .calc-cell {
-      font-weight: 700;
-      text-align: right;
-      padding-right: 10px;
-      white-space: nowrap;
-      background: #fafafa;
-      font-variant-numeric: tabular-nums;
     }
 
-    .calc-cell.pos, .calc-box.pos { color: var(--surplus-text); }
-    .calc-cell.neg, .calc-box.neg { color: var(--shortage-text); }
-    .calc-box-center { text-align: center; }
+    input.is-warn, select.is-warn {
+      border-color: #f59e0b !important;
+      background: #fffbeb !important;
+    }
 
-    /* Final Summary Cards */
-    .results-grid {
+    /* Main 2-Column Workspace */
+    .workspace {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) 370px;
       gap: 16px;
+      align-items: start;
     }
 
-    .result-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      border: 2px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .result-card.xang { border-top: 5px solid var(--xang-text); }
-    .result-card.dau { border-top: 5px solid var(--dau-text); }
-
-    .result-head {
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .result-card.xang .result-head { background: var(--xang-bg); color: var(--xang-text); }
-    .result-card.dau .result-head { background: var(--dau-bg); color: var(--dau-text); }
-
-    .result-head h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .result-meta {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .result-body {
-      padding: 14px 16px;
+    .col-input {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      flex: 1;
+      min-width: 0;
     }
 
-    .breakdown-list {
+    .col-results {
+      position: sticky;
+      top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.9rem;
+      gap: 12px;
+      min-width: 0;
     }
 
+    .tab-panel { display: none; flex-direction: column; gap: 12px; }
+    .tab-panel.active { display: flex; }
+
+    /* Action Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      height: 36px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-subtle); }
+
+    .btn-xang {
+      background: var(--xang-bg);
+      color: var(--xang);
+      border-color: var(--xang-border);
+    }
+    .btn-xang:hover { background: #dbeafe; }
+
+    .btn-dau {
+      background: var(--dau-bg);
+      color: var(--dau);
+      border-color: var(--dau-border);
+    }
+    .btn-dau:hover { background: #ffedd5; }
+
+    .btn-clear {
+      color: var(--shortage-text);
+      border-color: var(--shortage-border);
+      background: #fff;
+    }
+    .btn-clear:hover { background: var(--shortage-bg); }
+
+    .btn-primary-full {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+    .btn-primary-full:hover { background: var(--navy-hover); }
+
+    .btn-export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-export-row .btn {
+      height: 40px;
+      font-size: 0.84rem;
+    }
+
+    .row-count-note {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .method-note {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Compartment Cards (1 Compartment = 1 Card) */
+    .comp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--xang);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .comp-card.is-dau { border-left-color: var(--dau); }
+
+    .comp-head {
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-label-input {
+      width: 58px !important;
+      flex-shrink: 0;
+      height: 36px !important;
+      text-align: center;
+      font-weight: 800 !important;
+      color: var(--navy) !important;
+      padding: 0 4px !important;
+      font-size: 0.88rem !important;
+    }
+
+    .comp-prod-select {
+      flex: 1;
+      height: 36px !important;
+      font-size: 0.88rem !important;
+      padding: 0 8px !important;
+    }
+
+    .comp-chip {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .comp-chip.SURPLUS { background: var(--surplus-bg); color: var(--surplus-text); border: 1px solid var(--surplus-border); }
+    .comp-chip.SHORTAGE { background: var(--shortage-bg); color: var(--shortage-text); border: 1px solid var(--shortage-border); }
+
+    .comp-del-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .comp-del-btn:hover {
+      background: var(--shortage-bg);
+      color: var(--shortage-text);
+      border-color: var(--shortage-border);
+    }
+
+    .comp-body {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 10px;
+    }
+
+    .comp-body.den-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .comp-foot {
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .comp-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .comp-stats strong { color: var(--text); }
+    .comp-stats .pos { color: var(--surplus-text); }
+    .comp-stats .neg { color: var(--shortage-text); }
+
+    .coeff-toggle {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .coeff-toggle:hover { color: var(--navy); border-color: #94a3b8; }
+
+    .coeff-drawer {
+      display: none;
+      padding: 10px 12px;
+      background: #f1f5f9;
+      border-top: 1px dashed var(--border);
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .coeff-drawer.open { display: grid; }
+    .coeff-drawer input { height: 34px; font-size: 0.85rem; }
+
+    .inline-alert {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .inline-alert.err {
+      background: var(--shortage-bg);
+      color: var(--shortage-text);
+      border-color: var(--shortage-border);
+    }
+    .inline-alert.ok {
+      background: var(--surplus-bg);
+      color: var(--surplus-text);
+      border-color: var(--surplus-border);
+    }
+
+    /* Right Sidebar Result Cards */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .result-card.xang { border-top: 4px solid var(--xang); }
+    .result-card.dau { border-top: 4px solid var(--dau); }
+
+    .result-head {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .result-card.xang .result-head { background: var(--xang-bg); color: var(--xang); }
+    .result-card.dau .result-head { background: var(--dau-bg); color: var(--dau); }
+
+    .result-head h2 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+    .result-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .result-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.85rem;
+    }
     .breakdown-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border-soft);
+      gap: 8px;
+      color: var(--text-muted);
+    }
+    .breakdown-row strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .breakdown-row:last-child { border-bottom: none; }
-
-    .verdict-box {
-      border-radius: 8px;
-      padding: 12px 14px;
+    .verdict {
+      border-radius: 9px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      border: 1.5px solid var(--exact-border);
-      background: var(--exact-bg);
-      color: var(--exact-text);
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: #334155;
     }
-
-    .verdict-box.SURPLUS {
+    .verdict.SURPLUS {
       background: var(--surplus-bg);
       border-color: var(--surplus-border);
       color: var(--surplus-text);
     }
-
-    .verdict-box.SHORTAGE {
+    .verdict.SHORTAGE {
       background: var(--shortage-bg);
       border-color: var(--shortage-border);
       color: var(--shortage-text);
     }
+    .verdict-label { font-size: 0.86rem; font-weight: 800; }
+    .verdict-val { font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .verdict-label { font-size: 0.95rem; font-weight: 800; }
-    .verdict-value { font-size: 1.45rem; font-weight: 800; }
-
-    .subproduct-box {
-      background: var(--surface-muted);
-      border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
+    .equiv-line {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      text-align: right;
+      margin-top: -5px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .subproduct-title {
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    .subprod-list {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.79rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
-
-    .subproduct-row {
+    .subprod-row {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      padding: 2px 0;
+      color: var(--text-muted);
     }
+    .subprod-row strong { color: var(--text); }
 
-    .warn-banner {
+    .warn-box {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-text);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    /* Guide */
-    details.guide-box {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    details.guide-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 0.92rem;
-    }
-
-    .guide-content {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 10px;
-    }
-
-    .guide-item {
-      background: var(--surface-muted);
       border-radius: 8px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .ok-box {
+      background: var(--surplus-bg);
+      border: 1px solid var(--surplus-border);
+      color: var(--surplus-text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.79rem;
+      font-weight: 600;
     }
 
-    .guide-item strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .export-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .logging-note {
+      display: none;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin: 2px 0 0;
+    }
+
+    /* Mobile Fixed Bottom Summary Bar */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mbb-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mbb-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mbb-tag { font-weight: 800; }
+    .mbb-tag.xang { color: var(--xang); }
+    .mbb-tag.dau { color: var(--dau); }
+    .mbb-val.SURPLUS { color: var(--surplus-text); }
+    .mbb-val.SHORTAGE { color: var(--shortage-text); }
+    .mbb-val.EXACT { color: var(--text-muted); }
+
+    .mbb-btn {
+      flex-shrink: 0;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 0 13px;
+      height: 40px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -14px);
       background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px);
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
+      z-index: 120;
+      white-space: nowrap;
     }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     .print-only { display: none; }
 
-    @media (max-width: 1024px) {
-      .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 768px) {
-      .app-shell { padding: 8px; gap: 10px; }
-      .topbar { padding: 12px; gap: 10px; }
-      .brand h1 { font-size: 1rem; }
-      .brand p { font-size: 0.78rem; }
-      .topbar-actions {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-      }
-      .topbar-actions button {
-        padding: 6px 4px;
-        font-size: 0.76rem;
-        min-height: 40px;
+    /* Responsive Mobile (< 960px) */
+    @media (max-width: 959px) {
+      .app-shell {
+        padding: 10px 10px calc(86px + env(safe-area-inset-bottom));
+        gap: 10px;
       }
 
-      .card { padding: 12px; }
-      .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
-      .field input, .field select {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .col-results {
+        position: static;
+      }
+
+      .mobile-bottom-bar { display: flex; }
+
+      .topbar { padding: 10px 12px; }
+      .brand h1 { font-size: 0.98rem; }
+      .brand p { font-size: 0.74rem; }
+
+      .tab-btn { font-size: 0.84rem; min-height: 42px; padding: 8px 6px; }
+
+      .trip-strip {
+        grid-template-columns: 1fr 1fr;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .trip-strip .field:first-child { grid-column: 1 / -1; }
+
+      input[type="text"], input[type="date"], select {
         font-size: 16px;
         height: 44px;
-        min-height: 44px;
       }
-      .static-field {
-        font-size: 0.78rem;
-        line-height: 1.25;
-        min-height: 44px;
-        padding: 6px 10px;
-      }
+      .comp-label-input { width: 54px !important; height: 40px !important; font-size: 16px !important; }
+      .comp-prod-select { height: 40px !important; font-size: 15px !important; }
+      .comp-del-btn { width: 38px; height: 38px; }
 
-      .action-left {
+      .toolbar-group {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .action-left button { min-height: 42px; font-size: 0.84rem; }
-
-      .quick-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
         gap: 6px;
-        top: 4px;
       }
-      .strip-item {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 7px 9px;
-        gap: 2px;
-        font-size: 0.78rem;
+      .btn { height: 40px; font-size: 0.83rem; }
+      .row-count-note { display: none; }
+
+      .comp-head { padding: 9px 10px; gap: 6px; }
+      .comp-body, .comp-body.den-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 10px;
+        gap: 9px;
       }
+      .comp-foot { padding: 8px 10px; }
+      .coeff-drawer input { height: 40px; font-size: 16px; }
 
-      /* Mobile Card-per-Compartment layout (0% horizontal scroll) */
-      .table-wrap { overflow-x: visible; border: none; }
-      table, tbody, tfoot, tfoot tr, tfoot td { display: block; width: 100%; }
-      thead { display: none; }
-
-      tbody tr[data-row] {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 8px;
-        padding: 12px;
-        margin-bottom: 10px;
-        border: 1.5px solid var(--border);
-        border-radius: 10px;
-        background: #ffffff;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      }
-
-      tbody tr[data-row] td {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        border: none;
-        padding: 0;
-        text-align: left;
-        background: transparent;
-      }
-
-      td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        font-size: 0.73rem;
-        line-height: 1.25;
-        font-weight: 700;
-        color: var(--text-muted);
-        margin-bottom: 4px;
-        text-align: left;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      td.td-req[data-label]::before { color: #991b1b; }
-
-      td input {
-        display: block;
-      }
-
-      td input, td select {
-        vertical-align: top;
-        font-size: 16px;
-        height: 44px;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: 7px;
-      }
-
-      tbody tr[data-row] td.calc-cell {
-        background: transparent;
-        border: none;
-        padding: 0;
-        text-align: left;
-      }
-
-      tbody tr[data-row] .calc-box {
-        height: 44px;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: 7px;
-        background: var(--surface-muted);
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        font-size: 0.95rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-      }
-
-      tbody tr[data-row] td[data-cell="label-static"],
-      tbody tr[data-row] td[data-cell="product-static"] {
-        background: #f8fafc;
-        border: 1px solid var(--border-soft);
-        border-radius: 7px;
-        padding: 6px 10px;
-      }
-
-      /* Table 1 mobile card grid */
-      #tableTemp td[data-cell="label"] { order: 1; grid-column: span 3; }
-      #tableTemp td[data-cell="product"] { order: 2; grid-column: span 7; }
-      #tableTemp td[data-cell="del"] {
-        order: 3;
-        grid-column: span 2;
-        display: flex;
-        align-items: flex-end;
-        justify-content: stretch;
-      }
-      #tableTemp td[data-cell="del"] button {
-        width: 100%;
-        height: 44px;
-        min-height: 44px;
-        min-width: 0;
-        padding: 0;
-      }
-      #tableTemp td[data-cell="tempActual"] { order: 4; grid-column: span 6; }
-      #tableTemp td[data-cell="tempInvoice"] { order: 5; grid-column: span 6; }
-      #tableTemp td[data-cell="ltt"] { order: 6; grid-column: span 6; }
-      #tableTemp td[data-cell="kThermal"] { order: 7; grid-column: span 6; }
-      #tableTemp td[data-cell="tempDiff"] { order: 8; grid-column: span 6; }
-      #tableTemp td[data-cell="tempVol"] { order: 9; grid-column: span 6; }
-
-      /* Table 2 mobile card grid */
-      #tableLoss td[data-cell="label-static"] { order: 1; grid-column: span 3; }
-      #tableLoss td[data-cell="product-static"] { order: 2; grid-column: span 9; }
-      #tableLoss td[data-cell="ltt"] { order: 3; grid-column: span 6; }
-      #tableLoss td[data-cell="lossRate"] { order: 4; grid-column: span 6; }
-      #tableLoss td[data-cell="kmDisplay"] { order: 5; grid-column: span 6; }
-      #tableLoss td[data-cell="lossVol"] { order: 6; grid-column: span 6; }
-
-      /* Table 3 mobile card grid */
-      #tableHeight td[data-cell="label-static"] { order: 1; grid-column: span 3; }
-      #tableHeight td[data-cell="product-static"] { order: 2; grid-column: span 9; }
-      #tableHeight td[data-cell="heightSpec"] { order: 3; grid-column: span 6; }
-      #tableHeight td[data-cell="heightActual"] { order: 4; grid-column: span 6; }
-      #tableHeight td[data-cell="barem"] { order: 5; grid-column: span 6; }
-      #tableHeight td[data-cell="heightDiff"] { order: 6; grid-column: span 6; }
-      #tableHeight td[data-cell="heightVol"] { order: 7; grid-column: span 12; }
-
-      tfoot td {
-        border: 1px solid var(--border-soft);
-        border-radius: 8px;
-      }
-      .tfoot-split {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-
-      /* Tab 2 mobile card grids */
-      #tableDenMeasure td[data-cell="label"] { order: 1; grid-column: span 3; }
-      #tableDenMeasure td[data-cell="product"] { order: 2; grid-column: span 7; }
-      #tableDenMeasure td[data-cell="del"] {
-        order: 3;
-        grid-column: span 2;
-        display: flex;
-        align-items: flex-end;
-        justify-content: stretch;
-      }
-      #tableDenMeasure td[data-cell="del"] button {
-        width: 100%;
-        height: 44px;
-        min-height: 44px;
-        min-width: 0;
-        padding: 0;
-      }
-      #tableDenMeasure td[data-cell="lttInvoice"] { order: 4; grid-column: span 6; }
-      #tableDenMeasure td[data-cell="tempInvoice"] { order: 5; grid-column: span 6; }
-      #tableDenMeasure td[data-cell="d15Invoice"] { order: 6; grid-column: span 6; }
-      #tableDenMeasure td[data-cell="tempActual"] { order: 7; grid-column: span 6; }
-      #tableDenMeasure td[data-cell="dObsActual"] { order: 8; grid-column: span 6; }
-      #tableDenMeasure td[data-cell="d15Out"] { order: 9; grid-column: span 6; }
-
-      #tableDenVolume td[data-cell="label-static"] { order: 1; grid-column: span 3; }
-      #tableDenVolume td[data-cell="product-static"] { order: 2; grid-column: span 9; }
-      #tableDenVolume td[data-cell="heightSpec"] { order: 3; grid-column: span 6; }
-      #tableDenVolume td[data-cell="heightActual"] { order: 4; grid-column: span 6; }
-      #tableDenVolume td[data-cell="barem"] { order: 5; grid-column: span 6; }
-      #tableDenVolume td[data-cell="l15Invoice"] { order: 6; grid-column: span 6; }
-      #tableDenVolume td[data-cell="l15Actual"] { order: 7; grid-column: span 6; }
-      #tableDenVolume td[data-cell="lossL15"] { order: 8; grid-column: span 6; }
-      #tableDenVolume td[data-cell="netL15"] { order: 9; grid-column: span 12; }
-
-      tbody tr[data-den-row] {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 8px;
-        padding: 12px;
-        margin-bottom: 10px;
-        border: 1.5px solid var(--border);
-        border-radius: 10px;
-        background: #ffffff;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      }
-      tbody tr[data-den-row] td {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        border: none;
-        padding: 0;
-        text-align: left;
-        background: transparent;
-      }
-      tbody tr[data-den-row] td.calc-cell {
-        background: var(--surface-muted);
-        border: 1px solid var(--border-soft);
-        border-radius: 7px;
-        padding: 6px 10px;
-        text-align: left !important;
-        font-size: 0.92rem;
-      }
-      tbody tr[data-den-row] td[data-cell="label-static"],
-      tbody tr[data-den-row] td[data-cell="product-static"] {
-        background: #f8fafc;
-        border: 1px solid var(--border-soft);
-        border-radius: 7px;
-        padding: 6px 10px;
-      }
-
-      .tab-bar { grid-template-columns: 1fr 1fr; gap: 6px; }
-      .tab-btn { font-size: 0.82rem; padding: 10px 8px; min-height: 44px; }
-
-      .results-grid { grid-template-columns: 1fr; }
-      .verdict-value { font-size: 1.25rem; }
-    }
-
-    /* Tab Navigation & Density Mode Switch */
-    .tab-bar {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      color: var(--text-muted);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 14px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
-    .tab-btn:hover { background: var(--surface-muted); color: var(--primary); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .tab-panel { display: none; flex-direction: column; gap: 14px; }
-    .tab-panel.active { display: flex; }
-
-    .opt-input {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      font-weight: 600;
-    }
-    .quality-pill {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .quality-ok { background: var(--surplus-bg); color: var(--surplus-text); border: 1px solid var(--surplus-border); }
-    .quality-warn { background: var(--shortage-bg); color: var(--shortage-text); border: 1px solid var(--shortage-border); }
-    .equiv-note {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: -6px;
-      text-align: right;
+      .verdict-val { font-size: 1.2rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1003,30 +843,23 @@
     }
 
     @media print {
-      body { background: #ffffff; }
+      body { background: #fff; }
       .app-shell { max-width: 100%; padding: 0; gap: 10px; }
-      .no-print { display: none !important; }
+      .no-print, .mobile-bottom-bar { display: none !important; }
       .print-only { display: block; }
-      .tab-panel { display: none !important; }
-      .tab-panel.active { display: flex !important; }
-      .card, .result-card { box-shadow: none; border-color: #94a3b8; }
+      .workspace { grid-template-columns: 1fr; }
+      .col-results { position: static; }
       .topbar {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: 1px solid #000000;
-        border-bottom: 3px solid #000000;
-        padding: 10px 14px;
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #000;
+        border-bottom: 2px solid #000;
       }
       .brand p { color: #334155 !important; }
-      .table-wrap { overflow: visible; border: none; }
-      table { font-size: 0.78rem; }
-      td input, td select, .field input, .field select {
-        border: none !important;
-        background: transparent !important;
-        padding: 2px;
-        min-height: auto;
-        font-size: 0.78rem;
-      }
+      .comp-card, .result-card, .trip-strip { box-shadow: none; border-color: #94a3b8; break-inside: avoid; }
+      .comp-body { grid-template-columns: repeat(3, 1fr) !important; }
+      .comp-body.den-grid { grid-template-columns: repeat(4, 1fr) !important; }
+      input, select { border: none !important; background: transparent !important; padding: 0 !important; height: auto !important; }
       .print-signatures {
         display: grid !important;
         grid-template-columns: 1fr 1fr;
@@ -1034,7 +867,7 @@
         margin-top: 24px;
         text-align: center;
         font-size: 0.88rem;
-        page-break-inside: avoid;
+        break-inside: avoid;
       }
     }
   </style>
@@ -1045,263 +878,121 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
           </svg>
         </div>
-        <div>
-          <h1>TÍNH THỪA / THIẾU GIAO NHẬN XĂNG DẦU (XE XITEC)</h1>
-          <p>Chạy offline trên máy tính &amp; điện thoại • Tách riêng kết quả Xăng và Dầu DO</p>
+        <div style="min-width:0;">
+          <h1>Tính Thừa / Thiếu Xăng Dầu</h1>
+          <p>Đo xe xitec • Tách riêng Xăng và Dầu DO</p>
         </div>
       </div>
-
-      <div class="topbar-actions no-print">
-        <button type="button" class="btn-light" id="btnCopyZalo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Sao chép Zalo
-        </button>
-        <button type="button" class="btn-light" id="btnExportCsv">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Xuất Excel (CSV)
-        </button>
-        <button type="button" class="btn-accent" id="btnPrint">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          In phiếu / PDF
-        </button>
-      </div>
+      <button type="button" class="btn-ghost-light no-print" id="btnToggleGuide" aria-expanded="false">
+        Hướng dẫn
+      </button>
     </header>
 
-    <!-- Trip Info & Guide -->
-    <section class="card" aria-label="Thông tin chuyến hàng">
-      <div class="trip-grid">
-        <div class="field">
-          <label for="distanceKm">Quãng đường ĐMHH (km)</label>
-          <input type="text" inputmode="decimal" id="distanceKm" class="req-input is-empty-req tabular" placeholder="Nhập km (VD: 63)" />
+    <!-- Collapsible Guide -->
+    <section class="guide-drawer no-print" id="guideDrawer" aria-label="Hướng dẫn nhanh">
+      <strong style="color:var(--navy);">Hướng dẫn nhanh &amp; Quy ước tính</strong>
+      <div class="guide-grid">
+        <div class="guide-box-item">
+          <strong>Tab 1 – Hệ số K (LTT)</strong>
+          Nhập <code>LTT</code>, <code>NĐ thực tế</code>, <code>NĐ hóa đơn</code>, <code>Xitec chuẩn</code>, <code>TT đo</code>, <code>Barem dung tích cổ téc</code> ngay trên 1 thẻ cho mỗi ngăn. Hệ số mặc định: Xăng <code>K=0.0013</code>, <code>HH=0.0006</code>; Dầu <code>K=0.0009</code>, <code>HH=0.00035</code>.
         </div>
-
-        <div class="field">
-          <label for="truckPlate">Biển số xe xitec</label>
-          <input type="text" id="truckPlate" placeholder="VD: 88C-123.45" />
+        <div class="guide-box-item">
+          <strong>Tab 2 – Tỷ trọng (Chuẩn L15)</strong>
+          Đo Xitec + Tỷ trọng kế theo <strong>ASTM D1250 (Bảng 53B/54B)</strong>. Nhập tỷ trọng dạng <code>0.7425</code> (kg/L) hay <code>742.5</code> (kg/m³) đều tự hiểu; tự cảnh báo nếu lệch <code>|ΔD15| &gt; 0.0020 kg/L</code>.
         </div>
-
-        <div class="field">
-          <label for="deliveryDate">Ngày giao</label>
-          <input type="date" id="deliveryDate" />
+        <div class="guide-box-item">
+          <strong>Cách đo &amp; dấu kết luận</strong>
+          Đo khoảng không từ miệng cổ téc xuống mặt hàng: <code>Xitec − TT đo</code>. Kết quả <strong>dương (+)</strong> là <strong>THỪA HÀNG</strong>, <strong>âm (−)</strong> là <strong>THIẾU HÀNG</strong>. Hỗ trợ gõ dấu phẩy (<code>30,5</code>) hoặc dấu chấm (<code>30.5</code>).
         </div>
-
-        <div class="field">
-          <label>Cách đo tại cổ téc (cm)</label>
-          <div class="static-field">Khoảng không từ miệng cổ téc (Xitec − TT đo)</div>
-        </div>
-      </div>
-
-      <div class="guide-callout no-print">
-        <div>
-          <strong>Hướng dẫn:</strong> Chỉ cần điền vào các <span class="legend-chip">Ô VIỀN ĐỎ</span> (Quãng đường km, Số lít thực tế LTT, Nhiệt độ, Chiều cao Xitec, TT đo, Barem dung tích cổ téc theo giấy kiểm định xe). Các ô còn lại máy tự tính.
-        </div>
-        <span style="font-size:0.8rem; color:var(--text-muted);">Hỗ trợ gõ dấu phẩy (<code>30,5</code>) hoặc dấu chấm (<code>30.5</code>)</span>
       </div>
     </section>
 
-    <!-- Tab Switcher -->
+    <!-- Segmented Tab Bar -->
     <nav class="tab-bar no-print" role="tablist" aria-label="Chọn phương pháp tính">
-      <button type="button" class="tab-btn active" id="tabBtnK" role="tab" aria-selected="true" aria-controls="panelTabK">
-        1. Tính theo Hệ số K (LTT)
-      </button>
-      <button type="button" class="tab-btn" id="tabBtnDensity" role="tab" aria-selected="false" aria-controls="panelTabDensity">
-        2. Đo bằng Tỷ trọng (Chuẩn L15)
-      </button>
+      <button type="button" class="tab-btn active" id="tabBtnK" role="tab" aria-selected="true" aria-controls="panelTabK">1. Hệ số K (LTT)</button>
+      <button type="button" class="tab-btn" id="tabBtnDensity" role="tab" aria-selected="false" aria-controls="panelTabDensity">2. Tỷ trọng (Chuẩn L15)</button>
     </nav>
 
-    <div class="tab-panel active" id="panelTabK" role="tabpanel" aria-labelledby="tabBtnK">
-    <!-- Compartment Management Toolbar + Quick Result Strip -->
-    <section class="action-bar no-print">
-      <div class="action-left">
-        <button type="button" class="btn-xang" id="btnAddXang">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          Thêm ngăn Xăng
-        </button>
-        <button type="button" class="btn-dau" id="btnAddDau">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          Thêm ngăn Dầu DO
-        </button>
-        <button type="button" class="btn-outline" id="btnLoadSample">Nạp ví dụ mẫu</button>
-        <button type="button" class="btn-danger-outline" id="btnClearInputs">Xóa trắng số đo chuyến mới</button>
+    <!-- Shared Trip Info Strip -->
+    <section class="trip-strip" aria-label="Thông tin chung chuyến hàng">
+      <div class="field">
+        <label for="distanceKm">Quãng đường ĐMHH (km)</label>
+        <input type="text" inputmode="decimal" id="distanceKm" class="num km-highlight" placeholder="VD: 63" />
       </div>
-      <div class="action-right">
-        <span id="rowCountBadge" style="font-size:0.84rem; font-weight:700; color:var(--primary);"></span>
+      <div class="field">
+        <label for="truckPlate">Biển số xe xitec</label>
+        <input type="text" id="truckPlate" placeholder="VD: 29E-106.52" />
+      </div>
+      <div class="field">
+        <label for="deliveryDate">Ngày giao</label>
+        <input type="date" id="deliveryDate" />
       </div>
     </section>
 
-    <div class="quick-strip" id="quickStrip" aria-label="Tóm tắt nhanh"></div>
-
-    <!-- TABLE 1: TEMPERATURE -->
-    <section class="card" aria-label="Bảng 1 Chênh lệch Nhiệt độ">
-      <div class="section-head">
-        <h2 class="section-title"><span class="section-badge">1</span> Chênh lệch Nhiệt độ</h2>
-        <span class="section-note">Công thức: <code>(NĐ hóa đơn − NĐ TT) × Số lít thực tế (LTT) × K giãn nở</code></span>
-      </div>
-      <div class="table-wrap">
-        <table id="tableTemp">
-          <thead>
-            <tr>
-              <th style="width:6%;">Ngăn</th>
-              <th style="width:19%;">Mặt hàng</th>
-              <th style="width:9%;">K giãn nở</th>
-              <th class="col-req-head" style="width:11%;">NĐ thực tế (°C)</th>
-              <th class="col-req-head" style="width:11%;">NĐ hóa đơn (°C)</th>
-              <th style="width:9%;">Chênh lệch</th>
-              <th class="col-req-head" style="width:17%;">Số lít thực tế (LTT)</th>
-              <th style="width:12%;">Thừa/ thiếu NĐ</th>
-              <th class="no-print" style="width:6%;">Xóa</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyTemp"></tbody>
-          <tfoot id="tfootTemp"></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- TABLE 2: TRANSPORT LOSS -->
-    <section class="card" aria-label="Bảng 2 Hao hụt vận chuyển">
-      <div class="section-head">
-        <h2 class="section-title"><span class="section-badge">2</span> Hao hụt vận chuyển (ĐMHH)</h2>
-        <span class="section-note">Công thức: <code>(LTT × Hệ số HH × Quãng đường km) / 100</code> • Số lít thực tế đồng bộ 2 chiều với Bảng 1</span>
-      </div>
-      <div class="table-wrap">
-        <table id="tableLoss">
-          <thead>
-            <tr>
-              <th style="width:8%;">Ngăn</th>
-              <th style="width:27%;">Mặt hàng</th>
-              <th style="width:16%;">Hệ số HH (/100km)</th>
-              <th class="col-req-head" style="width:22%;">Số lít thực tế (LTT)</th>
-              <th style="width:13%;">Quãng đường</th>
-              <th style="width:14%;">ĐMHH (Lít)</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyLoss"></tbody>
-          <tfoot id="tfootLoss"></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- TABLE 3: COMPARTMENT HEIGHT -->
-    <section class="card" aria-label="Bảng 3 Chiều cao cổ téc">
-      <div class="section-head">
-        <h2 class="section-title"><span class="section-badge">3</span> Chiều cao tại cổ téc (cm)</h2>
-        <span class="section-note">Xitec và Barem dung tích cổ téc nhập theo <strong>Giấy kiểm định của từng xe</strong> (mỗi xe mỗi khác)</span>
-      </div>
-      <div class="table-wrap">
-        <table id="tableHeight">
-          <thead>
-            <tr>
-              <th style="width:7%;">Ngăn</th>
-              <th style="width:23%;">Mặt hàng</th>
-              <th class="col-req-head" style="width:14%;">Xitec chuẩn (cm)</th>
-              <th class="col-req-head" style="width:14%;">TT đo (cm)</th>
-              <th style="width:11%;">Chênh lệch</th>
-              <th class="col-req-head" style="width:17%;">Barem dung tích cổ téc</th>
-              <th style="width:14%;">Thừa/ thiếu chiều cao</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyHeight"></tbody>
-          <tfoot id="tfootHeight"></tfoot>
-        </table>
-      </div>
-    </section>
-
-    <!-- FINAL SUMMARY CARDS: SEPARATE XANG & DAU -->
-    <section aria-label="Tổng hợp kết quả tách riêng Xăng và Dầu">
-      <div class="section-head" style="margin-bottom:8px;">
-        <h2 class="section-title">KẾT QUẢ CHỐT THỪA / THIẾU HÀNG (TÁCH RIÊNG XĂNG &amp; DẦU)</h2>
-        <span class="section-note"><code>Tổng thừa/thiếu = Chiều cao + ĐMHH + Chênh lệch nhiệt độ</code></span>
-      </div>
-      <div class="results-grid">
-        <article class="result-card xang" id="cardXang"></article>
-        <article class="result-card dau" id="cardDau"></article>
-      </div>
-    </section>
-    </div>
-
-    <!-- TAB 2: DENSITY (ASTM D1250 L15) -->
-    <div class="tab-panel" id="panelTabDensity" role="tabpanel" aria-labelledby="tabBtnDensity">
-      <section class="card" style="padding:10px 14px;">
-        <span class="section-note"><strong>Đo Xitec + Tỷ trọng kế</strong> • Quy đổi chuẩn <strong>L15 (ASTM D1250 / Bảng 53B, 54B)</strong> • Nhập tỷ trọng dạng <code>0.7425</code> (kg/L) hoặc <code>742.5</code> (kg/m³) đều tự hiểu</span>
-      </section>
-
-      <section class="action-bar no-print">
-        <div class="action-left">
-          <button type="button" class="btn-xang" id="btnDenAddXang">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Thêm ngăn Xăng
-          </button>
-          <button type="button" class="btn-dau" id="btnDenAddDau">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Thêm ngăn Dầu DO
-          </button>
-          <button type="button" class="btn-outline" id="btnDenLoadSample">Nạp ví dụ mẫu (Tỷ trọng)</button>
-          <button type="button" class="btn-danger-outline" id="btnDenClearInputs">Xóa trắng số đo</button>
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace">
+      <!-- LEFT: Compartment Cards -->
+      <main class="col-input">
+        <!-- TAB 1 PANEL -->
+        <div class="tab-panel active" id="panelTabK" role="tabpanel" aria-labelledby="tabBtnK">
+          <div class="toolbar no-print">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-xang" id="btnAddXang">+ Ngăn Xăng</button>
+              <button type="button" class="btn btn-dau" id="btnAddDau">+ Ngăn Dầu DO</button>
+              <button type="button" class="btn" id="btnLoadSample">Ví dụ mẫu</button>
+              <button type="button" class="btn btn-clear" id="btnClearInputs">Xóa số đo</button>
+            </div>
+            <span class="row-count-note" id="rowCountBadge"></span>
+          </div>
+          <div class="comp-list" id="listTabK"></div>
         </div>
-        <div class="action-right">
-          <span id="denRowCountBadge" style="font-size:0.84rem; font-weight:700; color:var(--primary);"></span>
-        </div>
-      </section>
 
-      <div class="quick-strip" id="quickStripDensity" aria-label="Tóm tắt nhanh L15"></div>
+        <!-- TAB 2 PANEL -->
+        <div class="tab-panel" id="panelTabDensity" role="tabpanel" aria-labelledby="tabBtnDensity">
+          <div class="method-note">
+            <strong>Đo Xitec + Tỷ trọng kế</strong> • Quy đổi chuẩn <strong>L15 (ASTM D1250 / Bảng 53B, 54B)</strong> • Nhập tỷ trọng <code>0.7425</code> hoặc <code>742.5</code> đều tự hiểu.
+          </div>
+          <div class="toolbar no-print">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-xang" id="btnDenAddXang">+ Ngăn Xăng</button>
+              <button type="button" class="btn btn-dau" id="btnDenAddDau">+ Ngăn Dầu DO</button>
+              <button type="button" class="btn" id="btnDenLoadSample">Ví dụ mẫu</button>
+              <button type="button" class="btn btn-clear" id="btnDenClearInputs">Xóa số đo</button>
+            </div>
+            <span class="row-count-note" id="denRowCountBadge"></span>
+          </div>
+          <div class="comp-list" id="listTabDensity"></div>
+        </div>
+      </main>
 
-      <!-- Table A: Invoice & Hydrometer Density Measurement -->
-      <section class="card" aria-label="Bảng A Nhập Hóa đơn và Đo tỷ trọng">
-        <div class="section-head">
-          <h2 class="section-title"><span class="section-badge">A</span> Hóa đơn &amp; Đo Tỷ trọng (Bảng 53B / 54B)</h2>
-          <span class="section-note">Tự tính <code>D15</code> thực đo từ tỷ trọng kế thủy tinh <code>Dt</code> &amp; kiểm tra lệch chất lượng (<code>|ΔD15| ≤ 0.0020 kg/L</code>)</span>
+      <!-- RIGHT: Live Sticky Summary & Export Actions -->
+      <aside class="col-results" id="resultsSidebar" aria-label="Kết quả tổng hợp">
+        <div id="resultsGroupK" style="display:flex; flex-direction:column; gap:10px;">
+          <article class="result-card xang" id="cardXang"></article>
+          <article class="result-card dau" id="cardDau"></article>
         </div>
-        <div class="table-wrap">
-          <table id="tableDenMeasure">
-            <thead>
-              <tr>
-                <th style="width:6%;">Ngăn</th>
-                <th style="width:16%;">Mặt hàng</th>
-                <th class="col-req-head" style="width:13%;">LTT Hóa đơn</th>
-                <th class="col-req-head" style="width:10%;">NĐ Hóa đơn (°C)</th>
-                <th style="width:12%;">D15 Hóa đơn (tùy chọn)</th>
-                <th class="col-req-head" style="width:10%;">NĐ thực tế (°C)</th>
-                <th class="col-req-head" style="width:12%;">Tỷ trọng đo Dt</th>
-                <th style="width:15%;">D15 thực đo / VCF</th>
-                <th class="no-print" style="width:6%;">Xóa</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyDenMeasure"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Table B: Volume / Weight & L15 Settlement -->
-      <section class="card" aria-label="Bảng B Chốt thừa thiếu chuẩn L15">
-        <div class="section-head">
-          <h2 class="section-title"><span class="section-badge">B</span> <span id="denTableBTitle">Đo Cổ téc &amp; Chốt Thừa/Thiếu Chuẩn L15</span></h2>
-          <span class="section-note" id="denTableBNote">Công thức: <code>Thừa/Thiếu (L15) = L15 Thực nhận − L15 Hóa đơn + ĐMHH (L15)</code></span>
-        </div>
-        <div class="table-wrap">
-          <table id="tableDenVolume">
-            <thead id="theadDenVolume"></thead>
-            <tbody id="tbodyDenVolume"></tbody>
-            <tfoot id="tfootDenVolume"></tfoot>
-          </table>
-        </div>
-      </section>
-
-      <!-- Final Separate L15 Summary Cards -->
-      <section aria-label="Tổng hợp kết quả L15 tách riêng Xăng và Dầu">
-        <div class="section-head" style="margin-bottom:8px;">
-          <h2 class="section-title">KẾT QUẢ CHỐT THỪA / THIẾU CHUẨN L15 (TÁCH RIÊNG XĂNG &amp; DẦU)</h2>
-          <span class="section-note"><code>Kết luận theo Lít ở 15°C (L15) kèm quy đổi tương đương LTT tại nhiệt độ đo</code></span>
-        </div>
-        <div class="results-grid">
+        <div id="resultsGroupDen" style="display:none; flex-direction:column; gap:10px;">
           <article class="result-card xang" id="cardDenXang"></article>
           <article class="result-card dau" id="cardDenDau"></article>
         </div>
-      </section>
+
+        <div class="export-card no-print">
+          <button type="button" class="btn-primary-full" id="btnCopyZalo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Sao chép kết quả (Zalo)
+          </button>
+          <div class="btn-export-row">
+            <button type="button" class="btn" id="btnExportCsv">Xuất Excel (CSV)</button>
+            <button type="button" class="btn" id="btnPrint">In phiếu / PDF</button>
+          </div>
+        </div>
+
+        <p id="loggingNotice" class="logging-note no-print">Kết quả tính toán được ghi nhận tự động vào bảng đối chiếu giao nhận.</p>
+      </aside>
     </div>
 
     <!-- Print-only Signature Area -->
@@ -1315,31 +1006,12 @@
         <div style="margin-top:54px;">(Ký, ghi rõ họ tên)</div>
       </div>
     </section>
+  </div>
 
-    <!-- Quick Guide -->
-    <details class="guide-box no-print">
-      <summary>Giải thích chi tiết công thức &amp; cách nhập liệu</summary>
-      <div class="guide-content">
-        <div class="guide-item">
-          <strong>1. Điền số liệu thực tế (Các ô viền đỏ)</strong>
-          Chỉ cần điền các ô đang viền đỏ: <code>Quãng đường (km)</code>, <code>NĐ TT</code>, <code>NĐ hóa đơn</code>, <code>Số lít thực tế (LTT)</code> (gõ ở Bảng 1 hay Bảng 2 đều tự đồng bộ sang nhau), <code>Xitec chuẩn</code>, <code>TT đo</code> và <code>Barem dung tích cổ téc</code> theo Giấy kiểm định của xe đang giao.
-        </div>
-        <div class="guide-item">
-          <strong>2. Định mức hao hụt (ĐMHH)</strong>
-          <code>(LTT × Hệ số HH × Số km) / 100</code>.<br />
-          Không còn bỏ sót ngăn như file Excel cũ: tất cả các ngăn Xăng và ngăn Dầu trong bảng đều được tự động tính đủ ĐMHH theo số km của chuyến.
-        </div>
-        <div class="guide-item">
-          <strong>3. Chênh lệch chiều cao cổ téc</strong>
-          Đo khoảng không từ miệng cổ téc xuống mặt thoáng hàng hóa: <code>(Xitec − TT đo) × Barem dung tích cổ téc</code>.
-        </div>
-        <div class="guide-item">
-          <strong>4. Quy ước dấu kết luận</strong>
-          Kết quả <strong>dương (+)</strong> là <strong>THỪA HÀNG</strong>; kết quả <strong>âm (−)</strong> là <strong>THIẾU HÀNG</strong>. Xăng và Dầu được tính chốt tách riêng hoàn toàn.
-        </div>
-      </div>
-    </details>
-    <p id="loggingNotice" class="no-print" style="display:none; text-align:center; font-size:0.78rem; color:var(--text-muted); margin:0;">Kết quả tính toán được ghi nhận tự động vào bảng đối chiếu giao nhận.</p>
+  <!-- Mobile Fixed Bottom Summary Bar -->
+  <div class="mobile-bottom-bar no-print" id="mobileBottomBar" aria-label="Tóm tắt nhanh">
+    <div class="mbb-stats" id="mbbStats"></div>
+    <button type="button" class="mbb-btn" id="btnScrollResults">Xem kết quả</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1944,15 +1616,19 @@
     const STORAGE_KEY_DRAFT = "plx_xitec_draft_v3";
     const STORAGE_KEY_DEN_DRAFT = "plx_xitec_density_draft_v1";
     let activeTab = "k";
+    let isSampleTrip = false;
     let isDenSampleTrip = false;
+    let autoLogTimer = null;
     let denAutoLogTimer = null;
+    let isFlushingQueue = false;
+    let toastTimer = null;
+    let lastLoggedFingerprint = (() => {
+      try { return localStorage.getItem(STORAGE_KEY_LAST_FP) || ""; } catch { return ""; }
+    })();
 
     function todayISO() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function makeRow(label, productId, overrides = {}) {
@@ -1972,23 +1648,15 @@
       };
     }
 
-    function createDefaultRows() {
-      return [
-        makeRow("N1", "E10_R95"),
-        makeRow("N2", "E10_R95"),
-        makeRow("N3", "DO_005S"),
-        makeRow("N4", "DO_005S")
-      ];
-    }
-
     function createInitialState() {
       return {
-        trip: {
-          distanceKm: "",
-          truckPlate: "",
-          deliveryDate: todayISO()
-        },
-        rows: createDefaultRows()
+        trip: { distanceKm: "", truckPlate: "", deliveryDate: todayISO() },
+        rows: [
+          makeRow("N1", "E10_R95"),
+          makeRow("N2", "E10_R95"),
+          makeRow("N3", "DO_005S"),
+          makeRow("N4", "DO_005S")
+        ]
       };
     }
 
@@ -2000,7 +1668,7 @@
         if (!parsed || !parsed.trip || !Array.isArray(parsed.rows) || !parsed.rows.length) {
           return createInitialState();
         }
-        parsed.rows = parsed.rows.map((r) => ({ ...r, productId: getProduct(r.productId).id }));
+        parsed.rows = parsed.rows.map((r) => ({ ...makeRow(r.label || "N1", r.productId), ...r, productId: getProduct(r.productId).id }));
         return parsed;
       } catch {
         return createInitialState();
@@ -2008,22 +1676,56 @@
     }
 
     function saveDraft() {
+      try { localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(state)); } catch {}
+    }
+
+    function makeDenRow(label, productId, overrides = {}) {
+      const p = getProduct(productId);
+      return {
+        label,
+        productId: p.id,
+        lttInvoice: "",
+        tempInvoice: "",
+        d15Invoice: "",
+        tempActual: "",
+        dObsActual: "",
+        lossRate100km: String(p.lossRate100km),
+        heightSpec: "",
+        heightActual: "",
+        barem: "",
+        ...overrides
+      };
+    }
+
+    function createDefaultDenState() {
+      return { rows: [makeDenRow("N1", "E10_R95"), makeDenRow("N2", "DO_005S")] };
+    }
+
+    function loadDenDraft() {
       try {
-        localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(state));
-      } catch {}
+        const raw = localStorage.getItem(STORAGE_KEY_DEN_DRAFT);
+        if (!raw) return createDefaultDenState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.rows) || !parsed.rows.length) {
+          return createDefaultDenState();
+        }
+        parsed.rows = parsed.rows.map((r) => ({ ...makeDenRow(r.label || "N1", r.productId), ...r, productId: getProduct(r.productId).id }));
+        return parsed;
+      } catch {
+        return createDefaultDenState();
+      }
+    }
+
+    function saveDenDraft() {
+      try { localStorage.setItem(STORAGE_KEY_DEN_DRAFT, JSON.stringify(denState)); } catch {}
     }
 
     let state = loadDraft();
-    let toastTimer = null;
-    let isSampleTrip = false;
-    let autoLogTimer = null;
-    let isFlushingQueue = false;
-    let lastLoggedFingerprint = (() => {
-      try { return localStorage.getItem(STORAGE_KEY_LAST_FP) || ""; } catch { return ""; }
-    })();
+    let denState = loadDenDraft();
 
+    // === GOOGLE SHEETS LOGGING & QUEUE ===
     function detectDeviceType() {
-      return window.matchMedia && window.matchMedia("(max-width: 768px)").matches ? "Mobile" : "Desktop";
+      return window.matchMedia && window.matchMedia("(max-width: 959px)").matches ? "Mobile" : "Desktop";
     }
 
     function loadLogQueue() {
@@ -2031,15 +1733,11 @@
         const raw = localStorage.getItem(STORAGE_KEY_LOG_QUEUE);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function saveLogQueue(queue) {
-      try {
-        localStorage.setItem(STORAGE_KEY_LOG_QUEUE, JSON.stringify(queue.slice(-30)));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY_LOG_QUEUE, JSON.stringify(queue.slice(-30))); } catch {}
     }
 
     function enqueueLog(payload) {
@@ -2072,9 +1770,7 @@
             keepalive: true
           });
           return true;
-        } catch {
-          return false;
-        }
+        } catch { return false; }
       }
     }
 
@@ -2088,15 +1784,10 @@
         const remaining = [];
         for (let i = 0; i < q.length; i += 1) {
           const ok = await sendLogPayload(q[i]);
-          if (!ok) {
-            remaining.push(...q.slice(i));
-            break;
-          }
+          if (!ok) { remaining.push(...q.slice(i)); break; }
         }
         saveLogQueue(remaining);
-      } finally {
-        isFlushingQueue = false;
-      }
+      } finally { isFlushingQueue = false; }
     }
 
     async function logTripNow(source) {
@@ -2105,34 +1796,48 @@
       if (!hasLoggableTripData(summary, state.trip)) return;
       const fp = computeLogFingerprint(state.rows, state.trip);
       if (fp === lastLoggedFingerprint) return;
-
       lastLoggedFingerprint = fp;
       try { localStorage.setItem(STORAGE_KEY_LAST_FP, fp); } catch {}
       const payload = buildLogPayload(state.rows, state.trip, source, detectDeviceType());
-      const ok = await sendLogPayload(payload);
-      if (!ok) {
-        enqueueLog(payload);
-      }
+      if (!(await sendLogPayload(payload))) enqueueLog(payload);
     }
 
     function scheduleAutoLog() {
       clearTimeout(autoLogTimer);
       if (!SHEET_WEBHOOK_URL || isSampleTrip) return;
-      autoLogTimer = setTimeout(() => {
-        logTripNow("Tự động");
-      }, 6000);
+      autoLogTimer = setTimeout(() => logTripNow("Tự động"), 6000);
     }
 
+    async function logDenTripNow(source) {
+      if (!SHEET_WEBHOOK_URL || isDenSampleTrip) return;
+      const trip = getDenTrip();
+      const summary = computeDensityTripSummary(denState.rows, trip);
+      if (!hasLoggableDensityTripData(summary)) return;
+      const fp = computeDensityLogFingerprint(denState.rows, trip);
+      if (fp === lastLoggedFingerprint) return;
+      lastLoggedFingerprint = fp;
+      try { localStorage.setItem(STORAGE_KEY_LAST_FP, fp); } catch {}
+      const payload = buildDensityLogPayload(denState.rows, trip, source, detectDeviceType());
+      if (!(await sendLogPayload(payload))) enqueueLog(payload);
+    }
+
+    function scheduleDenAutoLog() {
+      clearTimeout(denAutoLogTimer);
+      if (!SHEET_WEBHOOK_URL || isDenSampleTrip) return;
+      denAutoLogTimer = setTimeout(() => logDenTripNow("Tỷ trọng (L15)"), 6000);
+    }
+
+    // === HELPERS ===
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -2146,734 +1851,25 @@
     }
 
     function warningMessage(w) {
-      if (w.code === "missing_km") return `${w.label}: Đã nhập LTT nhưng chưa nhập Quãng đường (km)`;
-      if (w.code === "missing_barem") return `${w.label}: Đã nhập chiều cao nhưng chưa nhập Barem dung tích cổ téc`;
-      if (w.code === "incomplete_height") return `${w.label}: Nhập thiếu 1 trong 2 cột chiều cao (Xitec chuẩn / TT đo)`;
-      if (w.code === "incomplete_temp") return `${w.label}: Nhập thiếu 1 trong 2 cột nhiệt độ (NĐ thực tế / NĐ hóa đơn)`;
-      if (w.code === "negative_ltt") return `${w.label}: Số lít thực tế (LTT) đang là số âm`;
+      if (w.code === "missing_km") return `${w.label}: Chưa nhập Quãng đường (km)`;
+      if (w.code === "missing_barem") return `${w.label}: Thiếu Barem dung tích cổ téc`;
+      if (w.code === "incomplete_height") return `${w.label}: Nhập thiếu 1 ô chiều cao (Xitec / TT đo)`;
+      if (w.code === "incomplete_temp") return `${w.label}: Nhập thiếu 1 ô nhiệt độ (NĐ TT / NĐ HĐ)`;
+      if (w.code === "negative_ltt") return `${w.label}: LTT đang là số âm`;
+      if (w.code === "invalid_density") return `${w.label}: Tỷ trọng sai định dạng (0.500–1.200 kg/L hoặc 500–1200 kg/m³)`;
+      if (w.code === "density_mismatch") return `${w.label}: Lệch |ΔD15| > 0.0020 kg/L — nghi ngờ lẫn hàng!`;
       return `${w.label}: Kiểm tra lại số liệu`;
-    }
-
-    // === DOM REFERENCES ===
-    const elDistanceKm = document.getElementById("distanceKm");
-    const elTruckPlate = document.getElementById("truckPlate");
-    const elDeliveryDate = document.getElementById("deliveryDate");
-    const elTbodyTemp = document.getElementById("tbodyTemp");
-    const elTbodyLoss = document.getElementById("tbodyLoss");
-    const elTbodyHeight = document.getElementById("tbodyHeight");
-    const elTfootTemp = document.getElementById("tfootTemp");
-    const elTfootLoss = document.getElementById("tfootLoss");
-    const elTfootHeight = document.getElementById("tfootHeight");
-    const elQuickStrip = document.getElementById("quickStrip");
-    const elCardXang = document.getElementById("cardXang");
-    const elCardDau = document.getElementById("cardDau");
-    const elRowCountBadge = document.getElementById("rowCountBadge");
-
-    function reqClass(val) {
-      return String(val ?? "").trim() === "" ? "req-input is-empty-req" : "req-input";
-    }
-
-    function syncTripInputsFromState() {
-      elDistanceKm.value = state.trip.distanceKm || "";
-      elDistanceKm.className = `${reqClass(state.trip.distanceKm)} tabular`;
-      elTruckPlate.value = state.trip.truckPlate || "";
-      elDeliveryDate.value = state.trip.deliveryDate || todayISO();
     }
 
     function productOptionsHtml(selectedId) {
-      return PRODUCTS.map(
-        (p) => `<option value="${p.id}" ${p.id === selectedId ? "selected" : ""}>${escapeHtml(p.name)}</option>`
-      ).join("");
+      return PRODUCTS.map((p) => `<option value="${p.id}" ${p.id === selectedId ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
     }
 
-    function productBadgeHtml(product) {
-      const pillClass = product.group === "XANG" ? "pill-xang" : "pill-dau";
-      const pillText = product.group === "XANG" ? "XĂNG" : "DẦU";
-      return `${escapeHtml(product.name)} <span class="group-pill ${pillClass}">${pillText}</span>`;
-    }
-
-    function renderAllTables() {
-      // Table 1: Temperature
-      elTbodyTemp.innerHTML = state.rows
-        .map((row, idx) => `
-          <tr data-row="${idx}">
-            <td data-cell="label" data-label="Ngăn"><input type="text" class="label-in" data-field="label" value="${escapeHtml(row.label)}" aria-label="Ngăn ${idx + 1}" /></td>
-            <td data-cell="product" data-label="Mặt hàng"><select class="prod-select" data-field="productId" aria-label="Mặt hàng ngăn ${idx + 1}">${productOptionsHtml(row.productId)}</select></td>
-            <td data-cell="kThermal" data-label="K giãn nở"><input type="text" inputmode="decimal" class="coeff-in" data-field="kThermal" value="${escapeHtml(row.kThermal)}" aria-label="K giãn nở ngăn ${idx + 1}" /></td>
-            <td data-cell="tempActual" data-label="NĐ thực tế (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempActual)}" data-field="tempActual" value="${escapeHtml(row.tempActual)}" placeholder="Nhập °C" aria-label="NĐ thực tế ngăn ${idx + 1}" /></td>
-            <td data-cell="tempInvoice" data-label="NĐ hóa đơn (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempInvoice)}" data-field="tempInvoice" value="${escapeHtml(row.tempInvoice)}" placeholder="Nhập °C" aria-label="NĐ hóa đơn ngăn ${idx + 1}" /></td>
-            <td data-cell="tempDiff" data-label="Chênh lệch (°C)" class="calc-cell"><div class="calc-box" data-out="tempDiff">--</div></td>
-            <td data-cell="ltt" data-label="Số lít thực tế (LTT)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.ltt)}" data-field="ltt" value="${escapeHtml(row.ltt)}" placeholder="Nhập Lít" aria-label="Số lít thực tế ngăn ${idx + 1}" /></td>
-            <td data-cell="tempVol" data-label="Thừa/ thiếu NĐ (Lít)" class="calc-cell"><div class="calc-box" data-out="tempVol">0.00</div></td>
-            <td data-cell="del" class="no-print">
-              <button type="button" class="btn-danger-outline btn-icon" data-action="del" title="Xóa ngăn này">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-              </button>
-            </td>
-          </tr>
-        `)
-        .join("");
-
-      // Table 2: Transport Loss
-      elTbodyLoss.innerHTML = state.rows
-        .map((row, idx) => {
-          const p = getProduct(row.productId);
-          return `
-            <tr data-row="${idx}">
-              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
-              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
-              <td data-cell="lossRate" data-label="Hệ số HH (/100km)"><input type="text" inputmode="decimal" class="coeff-in" data-field="lossRate100km" value="${escapeHtml(row.lossRate100km)}" aria-label="Hệ số HH ngăn ${idx + 1}" /></td>
-              <td data-cell="ltt" data-label="Số lít thực tế (LTT)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.ltt)}" data-field="ltt" value="${escapeHtml(row.ltt)}" placeholder="Nhập Lít" aria-label="Số lít thực tế ĐMHH ngăn ${idx + 1}" /></td>
-              <td data-cell="kmDisplay" data-label="Quãng đường" class="calc-cell"><div class="calc-box calc-box-center" data-out="kmDisplay"></div></td>
-              <td data-cell="lossVol" data-label="ĐMHH (Lít)" class="calc-cell"><div class="calc-box" data-out="lossVol">0.00</div></td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      // Table 3: Height
-      elTbodyHeight.innerHTML = state.rows
-        .map((row, idx) => {
-          const p = getProduct(row.productId);
-          return `
-            <tr data-row="${idx}">
-              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
-              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
-              <td data-cell="heightSpec" data-label="Xitec chuẩn (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightSpec)}" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="Nhập cm" aria-label="Xitec chuẩn ngăn ${idx + 1}" /></td>
-              <td data-cell="heightActual" data-label="TT đo (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightActual)}" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="Nhập cm" aria-label="TT đo ngăn ${idx + 1}" /></td>
-              <td data-cell="heightDiff" data-label="Chênh lệch (cm)" class="calc-cell"><div class="calc-box" data-out="heightDiff">--</div></td>
-              <td data-cell="barem" data-label="Barem dung tích cổ téc" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.barem)}" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Nhập Barem" aria-label="Barem dung tích cổ téc ngăn ${idx + 1}" /></td>
-              <td data-cell="heightVol" data-label="Thừa/ thiếu chiều cao (Lít)" class="calc-cell"><div class="calc-box" data-out="heightVol">0.00</div></td>
-            </tr>
-          `;
-        })
-        .join("");
-
-      elRowCountBadge.textContent = `Đang có ${state.rows.length} ngăn hàng`;
-      recalculateAndUpdateDisplay();
-    }
-
-    function setSignedCell(el, value, decimals = 2) {
-      el.textContent = formatSigned(value, decimals);
-      el.classList.remove("pos", "neg");
-      const c = cleanZero(value);
-      if (c > 0) el.classList.add("pos");
-      else if (c < 0) el.classList.add("neg");
-    }
-
-    function renderGroupCard(el, group, kmText) {
-      if (group.compartmentCount === 0) {
-        el.innerHTML = `
-          <div class="result-head">
-            <h2>${group.label}</h2>
-            <span class="result-meta">0 ngăn</span>
-          </div>
-          <div class="result-body">
-            <div style="color:var(--text-muted); font-size:0.9rem; padding:12px 0;">
-              Chuyến này không có ngăn ${group.group === "XANG" ? "Xăng" : "Dầu"} nào trong bảng.
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const verdictLabel = statusText(group.status);
-      const kmDisplay = kmText || "0";
-
-      const subProductsHtml =
-        group.byProduct.length > 1
-          ? `
-          <div class="subproduct-box">
-            <div class="subproduct-title">Chi tiết từng mặt hàng trong nhóm:</div>
-            ${group.byProduct
-              .map(
-                (bp) => `
-              <div class="subproduct-row tabular">
-                <span>${escapeHtml(bp.name)} (${bp.count} ngăn • ${formatVolume(bp.ltt)} L)</span>
-                <strong>${statusText(bp.status)}: ${formatSigned(bp.netVol)} L</strong>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        `
-          : "";
-
-      const warningsHtml =
-        group.warnings.length > 0
-          ? `
-          <div class="warn-banner">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            <div>${group.warnings.map((w) => escapeHtml(warningMessage(w))).join("<br>")}</div>
-          </div>
-        `
-          : "";
-
-      el.innerHTML = `
-        <div class="result-head">
-          <h2>${group.label}</h2>
-          <span class="result-meta tabular">Tổng LTT: ${formatVolume(group.ltt)} Lít (${group.compartmentCount} ngăn)</span>
-        </div>
-        <div class="result-body">
-          <div class="breakdown-list tabular">
-            <div class="breakdown-row">
-              <span>1. Bù trừ chênh lệch nhiệt độ</span>
-              <strong>${formatSigned(group.tempVol)} Lít</strong>
-            </div>
-            <div class="breakdown-row">
-              <span>2. ĐMHH vận chuyển (${escapeHtml(kmDisplay)} km)</span>
-              <strong>${formatSigned(group.lossVol)} Lít</strong>
-            </div>
-            <div class="breakdown-row">
-              <span>3. Thừa / thiếu đo chiều cao cổ téc</span>
-              <strong>${formatSigned(group.heightVol)} Lít</strong>
-            </div>
-          </div>
-
-          <div class="verdict-box ${group.status}">
-            <span class="verdict-label">${verdictLabel}</span>
-            <span class="verdict-value tabular">${formatSigned(group.netVol)} Lít</span>
-          </div>
-
-          ${subProductsHtml}
-          ${warningsHtml}
-        </div>
-      `;
-    }
-
-    function recalculateAndUpdateDisplay() {
-      const summary = computeTripSummary(state.rows, state.trip);
-      const kmVal = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
-
-      summary.compartments.forEach((comp, idx) => {
-        const tr1 = elTbodyTemp.querySelector(`tr[data-row="${idx}"]`);
-        const tr2 = elTbodyLoss.querySelector(`tr[data-row="${idx}"]`);
-        const tr3 = elTbodyHeight.querySelector(`tr[data-row="${idx}"]`);
-
-        if (tr1) {
-          const outDiff1 = tr1.querySelector('[data-out="tempDiff"]');
-          outDiff1.textContent = comp.tempDiff === null ? "--" : formatSigned(comp.tempDiff, 2);
-          setSignedCell(tr1.querySelector('[data-out="tempVol"]'), comp.tempVol, 2);
-        }
-
-        if (tr2) {
-          tr2.querySelector('[data-sync="label"]').textContent = comp.label;
-          tr2.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(comp.product);
-          tr2.querySelector('[data-out="kmDisplay"]').textContent = `${kmVal} km`;
-          setSignedCell(tr2.querySelector('[data-out="lossVol"]'), comp.lossVol, 2);
-        }
-
-        if (tr3) {
-          tr3.querySelector('[data-sync="label"]').textContent = comp.label;
-          tr3.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(comp.product);
-          const outDiff3 = tr3.querySelector('[data-out="heightDiff"]');
-          outDiff3.textContent = comp.heightDiff === null ? "--" : formatSigned(comp.heightDiff, 2);
-          setSignedCell(tr3.querySelector('[data-out="heightVol"]'), comp.heightVol, 2);
-        }
-      });
-
-      const gx = summary.groups.XANG;
-      const gd = summary.groups.DAU;
-
-      // Update table footers (XANG & DAU separate)
-      elTfootTemp.innerHTML = `
-        <tr>
-          <td colspan="9">
-            <div class="tfoot-split tabular">
-              <span class="tag-xang">Cộng CL Nhiệt độ XĂNG: ${formatSigned(gx.tempVol)} Lít</span>
-              <span class="tag-dau">Cộng CL Nhiệt độ DẦU: ${formatSigned(gd.tempVol)} Lít</span>
-            </div>
-          </td>
-        </tr>
-      `;
-
-      elTfootLoss.innerHTML = `
-        <tr>
-          <td colspan="6">
-            <div class="tfoot-split tabular">
-              <span class="tag-xang">Cộng ĐMHH XĂNG: ${formatSigned(gx.lossVol)} Lít</span>
-              <span class="tag-dau">Cộng ĐMHH DẦU: ${formatSigned(gd.lossVol)} Lít</span>
-            </div>
-          </td>
-        </tr>
-      `;
-
-      elTfootHeight.innerHTML = `
-        <tr>
-          <td colspan="7">
-            <div class="tfoot-split tabular">
-              <span class="tag-xang">Cộng chiều cao XĂNG: ${formatSigned(gx.heightVol)} Lít</span>
-              <span class="tag-dau">Cộng chiều cao DẦU: ${formatSigned(gd.heightVol)} Lít</span>
-            </div>
-          </td>
-        </tr>
-      `;
-
-      // Quick summary strip
-      elQuickStrip.innerHTML = `
-        <div class="strip-item xang tabular">
-          <span>XĂNG (${gx.compartmentCount} ngăn • ${formatVolume(gx.ltt)} L)</span>
-          <span class="strip-status ${gx.status}">${statusText(gx.status)}: ${formatSigned(gx.netVol)} Lít</span>
-        </div>
-        <div class="strip-item dau tabular">
-          <span>DẦU (${gd.compartmentCount} ngăn • ${formatVolume(gd.ltt)} L)</span>
-          <span class="strip-status ${gd.status}">${statusText(gd.status)}: ${formatSigned(gd.netVol)} Lít</span>
-        </div>
-      `;
-
-      renderGroupCard(elCardXang, gx, String(kmVal));
-      renderGroupCard(elCardDau, gd, String(kmVal));
-      saveDraft();
-      scheduleAutoLog();
-    }
-
-    // === EVENT HANDLERS ===
-    function bindTripEvents() {
-      elDistanceKm.addEventListener("input", () => {
-        isSampleTrip = false;
-        isDenSampleTrip = false;
-        state.trip.distanceKm = elDistanceKm.value;
-        elDistanceKm.classList.toggle("is-empty-req", elDistanceKm.value.trim() === "");
-        recalculateAndUpdateDisplay();
-        recalculateDensityDisplay();
-      });
-
-      elTruckPlate.addEventListener("input", () => {
-        isSampleTrip = false;
-        isDenSampleTrip = false;
-        state.trip.truckPlate = elTruckPlate.value;
-        saveDraft();
-        scheduleAutoLog();
-        scheduleDenAutoLog();
-      });
-
-      elDeliveryDate.addEventListener("change", () => {
-        isSampleTrip = false;
-        isDenSampleTrip = false;
-        state.trip.deliveryDate = elDeliveryDate.value;
-        saveDraft();
-        scheduleAutoLog();
-        scheduleDenAutoLog();
-      });
-    }
-
-    function nextLabelName() {
-      const used = new Set(state.rows.map((r) => r.label.trim().toUpperCase()));
-      let n = state.rows.length + 1;
+    function nextLabel(rows) {
+      const used = new Set(rows.map((r) => String(r.label || "").trim().toUpperCase()));
+      let n = rows.length + 1;
       while (used.has(`N${n}`)) n += 1;
       return `N${n}`;
-    }
-
-    function syncInputAcrossTables(rowIdx, field, value, sourceEl) {
-      if (sourceEl.classList.contains("req-input")) {
-        sourceEl.classList.toggle("is-empty-req", value.trim() === "");
-      }
-      if (field === "ltt") {
-        document.querySelectorAll(`tr[data-row="${rowIdx}"] input[data-field="ltt"]`).forEach((el) => {
-          if (el !== sourceEl && el !== document.activeElement) {
-            el.value = value;
-          }
-          el.classList.toggle("is-empty-req", value.trim() === "");
-        });
-      }
-    }
-
-    function bindTableContainer(tbodyEl) {
-      tbodyEl.addEventListener("input", (e) => {
-        const target = e.target;
-        const tr = target.closest("tr[data-row]");
-        if (!tr) return;
-        const idx = Number(tr.dataset.row);
-        const field = target.dataset.field;
-        if (!field || !state.rows[idx]) return;
-
-        isSampleTrip = false;
-        state.rows[idx][field] = target.value;
-        syncInputAcrossTables(idx, field, target.value, target);
-        recalculateAndUpdateDisplay();
-      });
-
-      tbodyEl.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter") return;
-        const target = e.target;
-        if (!target.matches("input, select")) return;
-        e.preventDefault();
-        const inputs = Array.from(tbodyEl.querySelectorAll("input, select"));
-        const pos = inputs.indexOf(target);
-        if (pos >= 0 && pos + 1 < inputs.length) {
-          inputs[pos + 1].focus();
-          if (inputs[pos + 1].select) inputs[pos + 1].select();
-        }
-      });
-    }
-
-    function bindTableEvents() {
-      bindTableContainer(elTbodyTemp);
-      bindTableContainer(elTbodyLoss);
-      bindTableContainer(elTbodyHeight);
-
-      elTbodyTemp.addEventListener("change", (e) => {
-        const target = e.target;
-        const tr = target.closest("tr[data-row]");
-        if (!tr) return;
-        const idx = Number(tr.dataset.row);
-        if (target.dataset.field !== "productId" || !state.rows[idx]) return;
-
-        isSampleTrip = false;
-        const p = getProduct(target.value);
-        state.rows[idx].productId = p.id;
-        state.rows[idx].kThermal = String(p.kThermal);
-        state.rows[idx].lossRate100km = String(p.lossRate100km);
-
-        tr.querySelector('input[data-field="kThermal"]').value = state.rows[idx].kThermal;
-        const tr2 = elTbodyLoss.querySelector(`tr[data-row="${idx}"]`);
-        if (tr2) {
-          tr2.querySelector('input[data-field="lossRate100km"]').value = state.rows[idx].lossRate100km;
-        }
-        recalculateAndUpdateDisplay();
-      });
-
-      elTbodyTemp.addEventListener("click", (e) => {
-        const btn = e.target.closest('button[data-action="del"]');
-        if (!btn) return;
-        const tr = btn.closest("tr[data-row]");
-        const idx = Number(tr.dataset.row);
-        if (state.rows.length <= 1) {
-          showToast("Cần giữ lại ít nhất 1 ngăn hàng");
-          return;
-        }
-        const removed = state.rows.splice(idx, 1)[0];
-        renderAllTables();
-        showToast(`Đã xóa ngăn ${removed.label}`);
-      });
-
-      document.getElementById("btnAddXang").addEventListener("click", () => {
-        isSampleTrip = false;
-        state.rows.push(makeRow(nextLabelName(), "E10_R95"));
-        renderAllTables();
-      });
-
-      document.getElementById("btnAddDau").addEventListener("click", () => {
-        isSampleTrip = false;
-        state.rows.push(makeRow(nextLabelName(), "DO_005S"));
-        renderAllTables();
-      });
-
-      document.getElementById("btnLoadSample").addEventListener("click", () => {
-        isSampleTrip = true;
-        clearTimeout(autoLogTimer);
-        state.trip.distanceKm = "63";
-        state.rows = [
-          makeRow("N1", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "18.5", heightActual: "19.2", barem: "12.5" }),
-          makeRow("N2", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "17.0", heightActual: "17.4", barem: "12.5" }),
-          makeRow("N3", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "16.0", heightActual: "16.3", barem: "11.0" }),
-          makeRow("N4", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "15.5", heightActual: "15.5", barem: "11.0" })
-        ];
-        syncTripInputsFromState();
-        renderAllTables();
-        showToast("Đã nạp ví dụ mẫu (63 km)");
-      });
-
-      document.getElementById("btnClearInputs").addEventListener("click", () => {
-        isSampleTrip = false;
-        clearTimeout(autoLogTimer);
-        state.rows = state.rows.map((r) => ({
-          ...r,
-          ltt: "",
-          tempActual: "",
-          tempInvoice: "",
-          heightSpec: "",
-          heightActual: "",
-          barem: ""
-        }));
-        renderAllTables();
-        showToast("Đã xóa trắng số đo các ngăn để nhập chuyến mới");
-      });
-    }
-
-    // === SHARE / EXPORT ===
-    function buildZaloReport() {
-      const summary = computeTripSummary(state.rows, state.trip);
-      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
-      const lines = [];
-      lines.push(`BÁO CÁO THỪA / THIẾU GIAO NHẬN XĂNG DẦU`);
-      lines.push(`Cự ly vận chuyển: ${km} km | Xe: ${state.trip.truckPlate || "---"} | Ngày: ${state.trip.deliveryDate || "---"}`);
-      lines.push("");
-
-      for (const gKey of ["XANG", "DAU"]) {
-        const g = summary.groups[gKey];
-        if (g.compartmentCount === 0) continue;
-        lines.push(`* ${g.label} (Tổng LTT: ${formatVolume(g.ltt)} Lít)`);
-        lines.push(`  - CL Nhiệt độ: ${formatSigned(g.tempVol)} L`);
-        lines.push(`  - ĐMHH (${km} km): ${formatSigned(g.lossVol)} L`);
-        lines.push(`  - CL Chiều cao: ${formatSigned(g.heightVol)} L`);
-        lines.push(`  => KẾT LUẬN: ${statusText(g.status)} ${formatSigned(g.netVol)} Lít`);
-        if (g.byProduct.length > 1) {
-          g.byProduct.forEach((bp) => {
-            lines.push(`     • ${bp.name}: ${statusText(bp.status)} ${formatSigned(bp.netVol)} L`);
-          });
-        }
-        lines.push("");
-      }
-
-      lines.push("Chi tiết từng ngăn:");
-      summary.compartments.forEach((c) => {
-        lines.push(
-          `- ${c.label} (${c.product.name}, ${formatVolume(c.ltt)} L): NĐ ${formatSigned(c.tempVol)} | HH ${formatSigned(c.lossVol)} | Cao ${formatSigned(c.heightVol)} => ${formatSigned(c.netVol)} L`
-        );
-      });
-
-      return lines.join("\n");
-    }
-
-    function csvEscape(val) {
-      const s = String(val ?? "");
-      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    }
-
-    function buildCsvContent() {
-      const summary = computeTripSummary(state.rows, state.trip);
-      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
-      const out = [];
-
-      out.push(["BẢNG TÍNH THỪA / THIẾU GIAO NHẬN XĂNG DẦU XE XITEC"]);
-      out.push(["Quãng đường (km)", km, "Biển số xe", state.trip.truckPlate || "", "Ngày giao", state.trip.deliveryDate || ""]);
-      out.push(["Cách đo cổ téc", "Khoảng không từ miệng cổ téc (Xitec - TT đo)"]);
-      out.push([]);
-
-      out.push([
-        "Ngăn", "Nhóm", "Mặt hàng", "Số lít thực tế (LTT)",
-        "NĐ TT", "NĐ Hóa đơn", "K giãn nở", "Chênh lệch NĐ", "CL Nhiệt độ (Lít)",
-        "Hệ số HH", "ĐMHH (Lít)",
-        "Xitec (cm)", "TT đo (cm)", "Chênh lệch cao (cm)", "Barem dung tích cổ téc", "CL Chiều cao (Lít)",
-        "Thừa/Thiếu ngăn (Lít)", "Kết luận ngăn"
-      ]);
-
-      state.rows.forEach((row, idx) => {
-        const c = summary.compartments[idx];
-        out.push([
-          c.label,
-          c.product.group === "XANG" ? "Xăng" : "Dầu",
-          c.product.name,
-          c.ltt,
-          row.tempActual,
-          row.tempInvoice,
-          c.kThermal,
-          c.tempDiff === null ? "" : c.tempDiff.toFixed(2),
-          c.tempVol.toFixed(2),
-          c.lossRate100km,
-          c.lossVol.toFixed(2),
-          row.heightSpec,
-          row.heightActual,
-          c.heightDiff === null ? "" : c.heightDiff.toFixed(2),
-          row.barem,
-          c.heightVol.toFixed(2),
-          c.netVol.toFixed(2),
-          statusText(c.status)
-        ]);
-      });
-
-      out.push([]);
-      out.push(["TỔNG HỢP TÁCH RIÊNG XĂNG & DẦU", "Số ngăn", "Tổng LTT", "CL Nhiệt độ", "ĐMHH", "CL Chiều cao", "Thừa/Thiếu (Lít)", "Kết luận"]);
-      for (const gKey of ["XANG", "DAU"]) {
-        const g = summary.groups[gKey];
-        if (g.compartmentCount === 0) continue;
-        out.push([
-          g.label,
-          g.compartmentCount,
-          g.ltt,
-          g.tempVol.toFixed(2),
-          g.lossVol.toFixed(2),
-          g.heightVol.toFixed(2),
-          g.netVol.toFixed(2),
-          statusText(g.status)
-        ]);
-      }
-
-      return "\uFEFF" + out.map((r) => r.map(csvEscape).join(",")).join("\r\n");
-    }
-
-    // === TAB 2: DENSITY (ASTM D1250 L15) UI ===
-    function makeDenRow(label, productId, overrides = {}) {
-      const p = getProduct(productId);
-      return {
-        label,
-        productId: p.id,
-        lttInvoice: "",
-        tempInvoice: "",
-        d15Invoice: "",
-        tempActual: "",
-        dObsActual: "",
-        lossRate100km: String(p.lossRate100km),
-        heightSpec: "",
-        heightActual: "",
-        barem: "",
-        ...overrides
-      };
-    }
-
-    function createDefaultDenState() {
-      return {
-        rows: [
-          makeDenRow("N1", "E10_R95"),
-          makeDenRow("N2", "DO_005S")
-        ]
-      };
-    }
-
-    function loadDenDraft() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_DEN_DRAFT);
-        if (!raw) return createDefaultDenState();
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.rows) || !parsed.rows.length) {
-          return createDefaultDenState();
-        }
-        parsed.rows = parsed.rows.map((r) => ({ ...makeDenRow(r.label || "N1", r.productId), ...r }));
-        return parsed;
-      } catch {
-        return createDefaultDenState();
-      }
-    }
-
-    function saveDenDraft() {
-      try {
-        localStorage.setItem(STORAGE_KEY_DEN_DRAFT, JSON.stringify(denState));
-      } catch {}
-    }
-
-    let denState = loadDenDraft();
-
-    const elTabBtnK = document.getElementById("tabBtnK");
-    const elTabBtnDensity = document.getElementById("tabBtnDensity");
-    const elPanelTabK = document.getElementById("panelTabK");
-    const elPanelTabDensity = document.getElementById("panelTabDensity");
-    const elTbodyDenMeasure = document.getElementById("tbodyDenMeasure");
-    const elTheadDenVolume = document.getElementById("theadDenVolume");
-    const elTbodyDenVolume = document.getElementById("tbodyDenVolume");
-    const elTfootDenVolume = document.getElementById("tfootDenVolume");
-    const elQuickStripDensity = document.getElementById("quickStripDensity");
-    const elCardDenXang = document.getElementById("cardDenXang");
-    const elCardDenDau = document.getElementById("cardDenDau");
-    const elDenRowCountBadge = document.getElementById("denRowCountBadge");
-
-    function switchTab(tabKey) {
-      activeTab = tabKey === "density" ? "density" : "k";
-      const isDen = activeTab === "density";
-      elTabBtnK.classList.toggle("active", !isDen);
-      elTabBtnK.setAttribute("aria-selected", String(!isDen));
-      elTabBtnDensity.classList.toggle("active", isDen);
-      elTabBtnDensity.setAttribute("aria-selected", String(isDen));
-      elPanelTabK.classList.toggle("active", !isDen);
-      elPanelTabDensity.classList.toggle("active", isDen);
-    }
-
-    function denWarningMessage(w) {
-      if (w.code === "invalid_density") return `${w.label}: Tỷ trọng không hợp lệ (nhập 0.500–1.200 kg/L hoặc 500–1200 kg/m³)`;
-      if (w.code === "density_mismatch") return `${w.label}: Lệch tỷ trọng D15 vượt 0.0020 kg/L — nghi ngờ lẫn hàng hoặc sai chất lượng`;
-      if (w.code === "missing_km") return `${w.label}: Đã nhập LTT nhưng chưa nhập Quãng đường (km)`;
-      if (w.code === "missing_barem") return `${w.label}: Đã nhập chiều cao nhưng chưa nhập Barem dung tích cổ téc`;
-      if (w.code === "incomplete_height") return `${w.label}: Nhập thiếu 1 trong 2 cột chiều cao (Xitec chuẩn / TT đo)`;
-      return `${w.label}: Kiểm tra lại số liệu`;
-    }
-
-    function nextDenLabelName() {
-      const used = new Set(denState.rows.map((r) => String(r.label || "").trim().toUpperCase()));
-      let n = denState.rows.length + 1;
-      while (used.has(`N${n}`)) n += 1;
-      return `N${n}`;
-    }
-
-    function renderDenTables() {
-      elTbodyDenMeasure.innerHTML = denState.rows.map((row, idx) => `
-        <tr data-den-row="${idx}">
-          <td data-cell="label" data-label="Ngăn"><input type="text" class="label-in" data-field="label" value="${escapeHtml(row.label)}" aria-label="Ngăn ${idx + 1}" /></td>
-          <td data-cell="product" data-label="Mặt hàng"><select class="prod-select" data-field="productId" aria-label="Mặt hàng ngăn ${idx + 1}">${productOptionsHtml(row.productId)}</select></td>
-          <td data-cell="lttInvoice" data-label="LTT Hóa đơn" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.lttInvoice)}" data-field="lttInvoice" value="${escapeHtml(row.lttInvoice)}" placeholder="Nhập Lít" /></td>
-          <td data-cell="tempInvoice" data-label="NĐ Hóa đơn (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempInvoice)}" data-field="tempInvoice" value="${escapeHtml(row.tempInvoice)}" placeholder="Nhập °C" /></td>
-          <td data-cell="d15Invoice" data-label="D15 Hóa đơn (tùy chọn)"><input type="text" inputmode="decimal" class="opt-input" data-field="d15Invoice" value="${escapeHtml(row.d15Invoice)}" placeholder="VD: 0.742" /></td>
-          <td data-cell="tempActual" data-label="NĐ thực tế (°C)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.tempActual)}" data-field="tempActual" value="${escapeHtml(row.tempActual)}" placeholder="Nhập °C" /></td>
-          <td data-cell="dObsActual" data-label="Tỷ trọng đo Dt" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.dObsActual)}" data-field="dObsActual" value="${escapeHtml(row.dObsActual)}" placeholder="0.73 / 730" /></td>
-          <td data-cell="d15Out" data-label="D15 thực đo / VCF" class="calc-cell" data-out="d15Out">--</td>
-          <td data-cell="del" class="no-print">
-            <button type="button" class="btn-danger-outline btn-icon" data-action="del-den" title="Xóa ngăn này">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-            </button>
-          </td>
-        </tr>
-      `).join("");
-
-      elTheadDenVolume.innerHTML = `
-        <tr>
-          <th style="width:6%;">Ngăn</th>
-          <th style="width:16%;">Mặt hàng</th>
-          <th class="col-req-head" style="width:11%;">Xitec chuẩn (cm)</th>
-          <th class="col-req-head" style="width:11%;">TT đo (cm)</th>
-          <th class="col-req-head" style="width:13%;">Barem dung tích cổ téc</th>
-          <th style="width:11%;">L15 Hóa đơn</th>
-          <th style="width:11%;">L15 Thực nhận</th>
-          <th style="width:9%;">ĐMHH (L15)</th>
-          <th style="width:12%;">Thừa/Thiếu (L15)</th>
-        </tr>`;
-      elTbodyDenVolume.innerHTML = denState.rows.map((row, idx) => {
-        const p = getProduct(row.productId);
-        return `
-          <tr data-den-row="${idx}">
-            <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
-            <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
-            <td data-cell="heightSpec" data-label="Xitec chuẩn (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightSpec)}" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="Nhập cm" /></td>
-            <td data-cell="heightActual" data-label="TT đo (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightActual)}" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="Nhập cm" /></td>
-            <td data-cell="barem" data-label="Barem dung tích cổ téc" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.barem)}" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Nhập Barem" /></td>
-            <td data-cell="l15Invoice" data-label="L15 Hóa đơn" class="calc-cell" data-out="l15Invoice">--</td>
-            <td data-cell="l15Actual" data-label="L15 Thực nhận" class="calc-cell" data-out="l15Actual">--</td>
-            <td data-cell="lossL15" data-label="ĐMHH (L15)" class="calc-cell" data-out="lossL15">--</td>
-            <td data-cell="netL15" data-label="Thừa/Thiếu (L15)" class="calc-cell" data-out="netL15">--</td>
-          </tr>`;
-      }).join("");
-
-      elDenRowCountBadge.textContent = `Đang có ${denState.rows.length} ngăn hàng`;
-      recalculateDensityDisplay();
-    }
-
-    function renderDenGroupCard(el, g, kmText) {
-      if (g.compartmentCount === 0) {
-        el.innerHTML = `
-          <div class="result-head"><h2>${g.label} (L15)</h2><span class="result-meta">0 ngăn</span></div>
-          <div class="result-body"><div style="color:var(--text-muted); font-size:0.9rem; padding:12px 0;">Chuyến này không có ngăn ${g.group === "XANG" ? "Xăng" : "Dầu"} nào.</div></div>`;
-        return;
-      }
-
-      const deltaVol = g.settledCount > 0 ? g.l15Actual - g.l15Invoice : 0;
-      const qualityHtml = g.maxD15AbsDelta !== null
-        ? (g.hasDensityMismatch
-          ? `<div class="warn-banner">Cảnh báo chất lượng: Lệch |ΔD15| tối đa <strong>${g.maxD15AbsDelta.toFixed(4)} kg/L</strong> (&gt; 0.0020) — kiểm tra lẫn hàng!</div>`
-          : `<div class="subproduct-box" style="color:var(--surplus-text); background:var(--surplus-bg); border-color:var(--surplus-border);">Kiểm tra tỷ trọng: Đạt (|ΔD15| max = <strong>${g.maxD15AbsDelta.toFixed(4)} kg/L</strong>)</div>`)
-        : "";
-
-      const warningsHtml = g.warnings.length > 0
-        ? `<div class="warn-banner"><div>${g.warnings.map((w) => escapeHtml(denWarningMessage(w))).join("<br>")}</div></div>`
-        : "";
-
-      el.innerHTML = `
-        <div class="result-head">
-          <h2>${g.label} (CHUẨN L15)</h2>
-          <span class="result-meta tabular">LTT HĐ: ${formatVolume(g.lttInvoice)} L (${g.compartmentCount} ngăn)</span>
-        </div>
-        <div class="result-body">
-          <div class="breakdown-list tabular">
-            <div class="breakdown-row"><span>1. L15 Hóa đơn (quy về 15°C)</span><strong>${formatVolume(g.l15Invoice, 2)} L15</strong></div>
-            <div class="breakdown-row"><span>2. L15 Thực nhận (Đo xitec)</span><strong>${formatVolume(g.l15Actual, 2)} L15</strong></div>
-            <div class="breakdown-row"><span>3. Chênh lệch thực (TT − HĐ)</span><strong>${formatSigned(deltaVol)} L15</strong></div>
-            <div class="breakdown-row"><span>4. ĐMHH vận chuyển (${escapeHtml(kmText)} km)</span><strong>${formatSigned(g.lossL15)} L15</strong></div>
-          </div>
-          <div class="verdict-box ${g.status}">
-            <span class="verdict-label">${g.settledCount > 0 ? statusText(g.status) : "CHỜ NHẬP ĐỦ SỐ"}</span>
-            <span class="verdict-value tabular">${formatSigned(g.netL15)} L15</span>
-          </div>
-          ${g.settledCount > 0 ? `<div class="equiv-note tabular">Quy đổi tương đương ≈ <strong>${formatSigned(g.netLttEquiv)} Lít thực tế</strong> ở nhiệt độ đo</div>` : ""}
-          ${qualityHtml}
-          ${warningsHtml}
-        </div>`;
     }
 
     function getDenTrip() {
@@ -2884,189 +1880,381 @@
       };
     }
 
-    function recalculateDensityDisplay() {
+    // === DOM REFS ===
+    const elDistanceKm = document.getElementById("distanceKm");
+    const elTruckPlate = document.getElementById("truckPlate");
+    const elDeliveryDate = document.getElementById("deliveryDate");
+    const elTabBtnK = document.getElementById("tabBtnK");
+    const elTabBtnDensity = document.getElementById("tabBtnDensity");
+    const elPanelTabK = document.getElementById("panelTabK");
+    const elPanelTabDensity = document.getElementById("panelTabDensity");
+    const elListTabK = document.getElementById("listTabK");
+    const elListTabDensity = document.getElementById("listTabDensity");
+    const elRowCountBadge = document.getElementById("rowCountBadge");
+    const elDenRowCountBadge = document.getElementById("denRowCountBadge");
+    const elResultsGroupK = document.getElementById("resultsGroupK");
+    const elResultsGroupDen = document.getElementById("resultsGroupDen");
+    const elCardXang = document.getElementById("cardXang");
+    const elCardDau = document.getElementById("cardDau");
+    const elCardDenXang = document.getElementById("cardDenXang");
+    const elCardDenDau = document.getElementById("cardDenDau");
+    const elMbbStats = document.getElementById("mbbStats");
+
+    function syncTripInputs() {
+      elDistanceKm.value = state.trip.distanceKm || "";
+      elTruckPlate.value = state.trip.truckPlate || "";
+      elDeliveryDate.value = state.trip.deliveryDate || todayISO();
+    }
+
+    function updateMobileBottomBar(gx, gd, unit, isDen = false) {
+      const xText = isDen ? (gx.settledCount > 0 ? `${statusText(gx.status)} ${formatSigned(gx.netL15)} ${unit}` : "Chờ số") : `${statusText(gx.status)} ${formatSigned(gx.netVol)} ${unit}`;
+      const dText = isDen ? (gd.settledCount > 0 ? `${statusText(gd.status)} ${formatSigned(gd.netL15)} ${unit}` : "Chờ số") : `${statusText(gd.status)} ${formatSigned(gd.netVol)} ${unit}`;
+      const xStatus = isDen ? (gx.settledCount > 0 ? gx.status : "EXACT") : gx.status;
+      const dStatus = isDen ? (gd.settledCount > 0 ? gd.status : "EXACT") : gd.status;
+      elMbbStats.innerHTML = `
+        <div class="mbb-row"><span class="mbb-tag xang">XĂNG:</span><span class="mbb-val ${xStatus}">${gx.compartmentCount ? xText : "Không có"}</span></div>
+        <div class="mbb-row"><span class="mbb-tag dau">DẦU:</span><span class="mbb-val ${dStatus}">${gd.compartmentCount ? dText : "Không có"}</span></div>`;
+    }
+
+    function switchTab(tabKey) {
+      activeTab = tabKey === "density" ? "density" : "k";
+      const isDen = activeTab === "density";
+      elTabBtnK.classList.toggle("active", !isDen);
+      elTabBtnK.setAttribute("aria-selected", String(!isDen));
+      elTabBtnDensity.classList.toggle("active", isDen);
+      elTabBtnDensity.setAttribute("aria-selected", String(isDen));
+      elPanelTabK.classList.toggle("active", !isDen);
+      elPanelTabDensity.classList.toggle("active", isDen);
+      elResultsGroupK.style.display = isDen ? "none" : "flex";
+      elResultsGroupDen.style.display = isDen ? "flex" : "none";
+      if (isDen) updateDensityCalc();
+      else updateTabKCalc();
+    }
+
+    // === TAB 1 RENDER & UPDATE ===
+    function renderTabKCards() {
+      elListTabK.innerHTML = state.rows.map((row, idx) => {
+        const p = getProduct(row.productId);
+        return `
+          <article class="comp-card ${p.group === "DAU" ? "is-dau" : ""}" data-row="${idx}">
+            <div class="comp-head">
+              <input type="text" class="comp-label-input" data-field="label" value="${escapeHtml(row.label)}" aria-label="Tên ngăn ${idx + 1}" />
+              <select class="comp-prod-select" data-field="productId" aria-label="Mặt hàng ngăn ${idx + 1}">${productOptionsHtml(row.productId)}</select>
+              <span class="comp-chip" data-chip="net">0.00 L</span>
+              <button type="button" class="comp-del-btn no-print" data-action="del" title="Xóa ngăn" aria-label="Xóa ngăn ${escapeHtml(row.label)}">&times;</button>
+            </div>
+            <div class="comp-body">
+              <div class="field">
+                <label>Số lít thực tế (LTT)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="ltt" value="${escapeHtml(row.ltt)}" placeholder="VD: 5000" />
+              </div>
+              <div class="field">
+                <label>NĐ thực tế (°C)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="tempActual" value="${escapeHtml(row.tempActual)}" placeholder="VD: 29.5" />
+              </div>
+              <div class="field">
+                <label>NĐ hóa đơn (°C)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="tempInvoice" value="${escapeHtml(row.tempInvoice)}" placeholder="VD: 31.0" />
+              </div>
+              <div class="field">
+                <label>Xitec chuẩn (cm)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="VD: 18.5" />
+              </div>
+              <div class="field">
+                <label>TT đo (cm)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="VD: 19.2" />
+              </div>
+              <div class="field">
+                <label>Barem dung tích cổ téc</label>
+                <input type="text" inputmode="decimal" class="num" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Theo giấy xe" />
+              </div>
+            </div>
+            <div class="comp-foot">
+              <div class="comp-stats" data-out="stats"></div>
+              <button type="button" class="coeff-toggle no-print" data-action="toggle-coeff">Sửa K / HH</button>
+            </div>
+            <div class="coeff-drawer no-print" data-drawer="coeff">
+              <div class="field">
+                <label>K giãn nở (/°C)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="kThermal" value="${escapeHtml(row.kThermal)}" />
+              </div>
+              <div class="field">
+                <label>Hệ số HH (/100km)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="lossRate100km" value="${escapeHtml(row.lossRate100km)}" />
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      elRowCountBadge.textContent = `${state.rows.length} ngăn`;
+      updateTabKCalc();
+    }
+
+    function renderGroupCardK(el, g, kmText) {
+      if (g.compartmentCount === 0) {
+        el.innerHTML = `<div class="result-head"><h2>${g.label}</h2><span class="result-meta">0 ngăn</span></div><div class="result-body" style="color:var(--text-soft); font-size:0.84rem;">Chuyến này không có ngăn ${g.group === "XANG" ? "Xăng" : "Dầu"}.</div>`;
+        return;
+      }
+      const subHtml = g.byProduct.length > 1
+        ? `<div class="subprod-list">${g.byProduct.map((bp) => `<div class="subprod-row tabular"><span>${escapeHtml(bp.name)} (${bp.count} ngăn)</span><strong>${formatSigned(bp.netVol)} L</strong></div>`).join("")}</div>`
+        : "";
+      const warnHtml = g.warnings.length > 0
+        ? `<div class="warn-box">${g.warnings.map((w) => escapeHtml(warningMessage(w))).join("<br>")}</div>`
+        : "";
+      el.innerHTML = `
+        <div class="result-head">
+          <h2>${g.label}</h2>
+          <span class="result-meta tabular">${formatVolume(g.ltt)} L (${g.compartmentCount} ngăn)</span>
+        </div>
+        <div class="result-body">
+          <div class="breakdown">
+            <div class="breakdown-row"><span>Bù trừ nhiệt độ</span><strong>${formatSigned(g.tempVol)} L</strong></div>
+            <div class="breakdown-row"><span>ĐMHH (${escapeHtml(kmText)} km)</span><strong>${formatSigned(g.lossVol)} L</strong></div>
+            <div class="breakdown-row"><span>Chiều cao cổ téc</span><strong>${formatSigned(g.heightVol)} L</strong></div>
+          </div>
+          <div class="verdict ${g.status}">
+            <span class="verdict-label">${statusText(g.status)}</span>
+            <span class="verdict-val">${formatSigned(g.netVol)} Lít</span>
+          </div>
+          ${subHtml}
+          ${warnHtml}
+        </div>`;
+    }
+
+    function signedCls(v) {
+      const c = cleanZero(v);
+      return c > 0 ? "pos" : c < 0 ? "neg" : "";
+    }
+
+    function updateTabKCalc() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const kmVal = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+
+      summary.compartments.forEach((c, idx) => {
+        const card = elListTabK.querySelector(`.comp-card[data-row="${idx}"]`);
+        if (!card) return;
+        card.classList.toggle("is-dau", c.product.group === "DAU");
+        const chip = card.querySelector('[data-chip="net"]');
+        chip.className = `comp-chip ${c.status}`;
+        chip.textContent = `${formatSigned(c.netVol)} L`;
+
+        const baremIn = card.querySelector('input[data-field="barem"]');
+        const tActIn = card.querySelector('input[data-field="tempActual"]');
+        const tInvIn = card.querySelector('input[data-field="tempInvoice"]');
+        const hSpecIn = card.querySelector('input[data-field="heightSpec"]');
+        const hActIn = card.querySelector('input[data-field="heightActual"]');
+
+        baremIn.classList.toggle("is-warn", c.warnings.includes("missing_barem"));
+        const warnT = c.warnings.includes("incomplete_temp");
+        tActIn.classList.toggle("is-warn", warnT && !tActIn.value.trim());
+        tInvIn.classList.toggle("is-warn", warnT && !tInvIn.value.trim());
+        const warnH = c.warnings.includes("incomplete_height");
+        hSpecIn.classList.toggle("is-warn", warnH && !hSpecIn.value.trim());
+        hActIn.classList.toggle("is-warn", warnH && !hActIn.value.trim());
+
+        const badges = c.warnings.map((w) => {
+          const msg = w === "missing_barem" ? "Thiếu Barem" : w === "missing_km" ? "Thiếu km" : w === "incomplete_temp" ? "Thiếu NĐ" : w === "incomplete_height" ? "Thiếu cao" : "Kiểm tra";
+          return `<span class="inline-alert">${msg}</span>`;
+        }).join("");
+
+        card.querySelector('[data-out="stats"]').innerHTML =
+          `<span>NĐ: <strong class="${signedCls(c.tempVol)}">${formatSigned(c.tempVol)}</strong></span>` +
+          `<span>ĐMHH: <strong class="${signedCls(c.lossVol)}">${formatSigned(c.lossVol)}</strong></span>` +
+          `<span>Cao: <strong class="${signedCls(c.heightVol)}">${formatSigned(c.heightVol)}</strong></span>${badges}`;
+      });
+
+      const gx = summary.groups.XANG;
+      const gd = summary.groups.DAU;
+      elDistanceKm.classList.toggle("is-warn", (gx.warnings.some((w) => w.code === "missing_km") || gd.warnings.some((w) => w.code === "missing_km")));
+      renderGroupCardK(elCardXang, gx, String(kmVal));
+      renderGroupCardK(elCardDau, gd, String(kmVal));
+      if (activeTab === "k") updateMobileBottomBar(gx, gd, "L", false);
+      saveDraft();
+      scheduleAutoLog();
+    }
+
+    // === TAB 2 (DENSITY L15) RENDER & UPDATE ===
+    function renderTabDenCards() {
+      elListTabDensity.innerHTML = denState.rows.map((row, idx) => {
+        const p = getProduct(row.productId);
+        return `
+          <article class="comp-card ${p.group === "DAU" ? "is-dau" : ""}" data-den-row="${idx}">
+            <div class="comp-head">
+              <input type="text" class="comp-label-input" data-field="label" value="${escapeHtml(row.label)}" aria-label="Tên ngăn ${idx + 1}" />
+              <select class="comp-prod-select" data-field="productId" aria-label="Mặt hàng ngăn ${idx + 1}">${productOptionsHtml(row.productId)}</select>
+              <span class="comp-chip" data-chip="net">--</span>
+              <button type="button" class="comp-del-btn no-print" data-action="del-den" title="Xóa ngăn" aria-label="Xóa ngăn ${escapeHtml(row.label)}">&times;</button>
+            </div>
+            <div class="comp-body den-grid">
+              <div class="field">
+                <label>LTT Hóa đơn</label>
+                <input type="text" inputmode="decimal" class="num" data-field="lttInvoice" value="${escapeHtml(row.lttInvoice)}" placeholder="VD: 5000" />
+              </div>
+              <div class="field">
+                <label>NĐ Hóa đơn (°C)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="tempInvoice" value="${escapeHtml(row.tempInvoice)}" placeholder="VD: 26.16" />
+              </div>
+              <div class="field">
+                <label>NĐ thực tế (°C)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="tempActual" value="${escapeHtml(row.tempActual)}" placeholder="VD: 29.5" />
+              </div>
+              <div class="field">
+                <label>Tỷ trọng đo Dt</label>
+                <input type="text" inputmode="decimal" class="num" data-field="dObsActual" value="${escapeHtml(row.dObsActual)}" placeholder="0.73 / 730" />
+              </div>
+              <div class="field">
+                <label>Xitec chuẩn (cm)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="VD: 18.5" />
+              </div>
+              <div class="field">
+                <label>TT đo (cm)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="VD: 19.2" />
+              </div>
+              <div class="field">
+                <label>Barem dung tích cổ téc</label>
+                <input type="text" inputmode="decimal" class="num" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Theo giấy xe" />
+              </div>
+              <div class="field">
+                <label>D15 HĐ (tùy chọn)</label>
+                <input type="text" inputmode="decimal" class="num" data-field="d15Invoice" value="${escapeHtml(row.d15Invoice)}" placeholder="VD: 0.8425" />
+              </div>
+            </div>
+            <div class="comp-foot">
+              <div class="comp-stats" data-out="stats"></div>
+            </div>
+          </article>`;
+      }).join("");
+      elDenRowCountBadge.textContent = `${denState.rows.length} ngăn`;
+      updateDensityCalc();
+    }
+
+    function renderGroupCardDen(el, g, kmText) {
+      if (g.compartmentCount === 0) {
+        el.innerHTML = `<div class="result-head"><h2>${g.label} (L15)</h2><span class="result-meta">0 ngăn</span></div><div class="result-body" style="color:var(--text-soft); font-size:0.84rem;">Chuyến này không có ngăn ${g.group === "XANG" ? "Xăng" : "Dầu"}.</div>`;
+        return;
+      }
+      const deltaVol = g.settledCount > 0 ? g.l15Actual - g.l15Invoice : 0;
+      const qualityHtml = g.maxD15AbsDelta !== null
+        ? (g.hasDensityMismatch
+          ? `<div class="warn-box" style="background:var(--shortage-bg); border-color:var(--shortage-border); color:var(--shortage-text);">Lệch |ΔD15| tối đa <strong>${g.maxD15AbsDelta.toFixed(4)} kg/L</strong> (&gt; 0.0020) — kiểm tra lẫn hàng!</div>`
+          : `<div class="ok-box">Tỷ trọng Đạt (|ΔD15| max: <strong>${g.maxD15AbsDelta.toFixed(4)} kg/L</strong>)</div>`)
+        : "";
+      const warnHtml = g.warnings.length > 0
+        ? `<div class="warn-box">${g.warnings.map((w) => escapeHtml(warningMessage(w))).join("<br>")}</div>`
+        : "";
+      el.innerHTML = `
+        <div class="result-head">
+          <h2>${g.label} (L15)</h2>
+          <span class="result-meta tabular">${formatVolume(g.lttInvoice)} L HĐ (${g.compartmentCount} ngăn)</span>
+        </div>
+        <div class="result-body">
+          <div class="breakdown">
+            <div class="breakdown-row"><span>L15 Hóa đơn (15°C)</span><strong>${formatVolume(g.l15Invoice, 2)} L15</strong></div>
+            <div class="breakdown-row"><span>L15 Thực nhận (Xitec)</span><strong>${formatVolume(g.l15Actual, 2)} L15</strong></div>
+            <div class="breakdown-row"><span>Chênh lệch (TT − HĐ)</span><strong>${formatSigned(deltaVol)} L15</strong></div>
+            <div class="breakdown-row"><span>ĐMHH (${escapeHtml(kmText)} km)</span><strong>${formatSigned(g.lossL15)} L15</strong></div>
+          </div>
+          <div class="verdict ${g.settledCount > 0 ? g.status : ""}">
+            <span class="verdict-label">${g.settledCount > 0 ? statusText(g.status) : "CHỜ NHẬP ĐỦ"}</span>
+            <span class="verdict-val">${g.settledCount > 0 ? formatSigned(g.netL15) + " L15" : "--"}</span>
+          </div>
+          ${g.settledCount > 0 ? `<div class="equiv-line">≈ <strong>${formatSigned(g.netLttEquiv)} Lít thực tế</strong> ở nhiệt độ đo</div>` : ""}
+          ${qualityHtml}
+          ${warnHtml}
+        </div>`;
+    }
+
+    function updateDensityCalc() {
       const trip = getDenTrip();
       const summary = computeDensityTripSummary(denState.rows, trip);
       const kmVal = Math.max(0, parseFlexNumber(trip.distanceKm) ?? 0);
 
       summary.compartments.forEach((c, idx) => {
-        const trA = elTbodyDenMeasure.querySelector(`tr[data-den-row="${idx}"]`);
-        const trB = elTbodyDenVolume.querySelector(`tr[data-den-row="${idx}"]`);
-
-        if (trA) {
-          const outD15 = trA.querySelector('[data-out="d15Out"]');
-          if (c.d15Actual !== null && c.vcfActual !== null) {
-            let badge = "";
-            if (c.d15Delta !== null) {
-              const cls = c.hasDensityMismatch ? "quality-warn" : "quality-ok";
-              const txt = c.hasDensityMismatch ? `Lệch ${formatSigned(c.d15Delta, 4)}` : `Đạt ${formatSigned(c.d15Delta, 4)}`;
-              badge = `<br><span class="quality-pill ${cls}">${txt}</span>`;
-            }
-            outD15.innerHTML = `${c.d15Actual.toFixed(4)}<br><span style="font-size:0.76rem; color:var(--text-muted);">VCF: ${c.vcfActual.toFixed(4)}</span>${badge}`;
-          } else {
-            outD15.textContent = c.warnings.includes("invalid_density") ? "Sai số!" : "--";
-          }
+        const card = elListTabDensity.querySelector(`.comp-card[data-den-row="${idx}"]`);
+        if (!card) return;
+        card.classList.toggle("is-dau", c.product.group === "DAU");
+        const chip = card.querySelector('[data-chip="net"]');
+        if (c.canSettle) {
+          chip.className = `comp-chip ${c.status}`;
+          chip.textContent = `${formatSigned(c.netL15)} L15`;
+        } else {
+          chip.className = "comp-chip";
+          chip.textContent = "--";
         }
 
-        if (trB) {
-          trB.querySelector('[data-sync="label"]').textContent = c.label;
-          trB.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(c.product);
-          trB.querySelector('[data-out="l15Invoice"]').textContent = c.l15Invoice > 0 ? formatVolume(c.l15Invoice, 2) : "--";
-          trB.querySelector('[data-out="l15Actual"]').textContent = c.l15Actual > 0 ? formatVolume(c.l15Actual, 2) : "--";
-          const outLoss = trB.querySelector('[data-out="lossL15"]');
-          const outNet = trB.querySelector('[data-out="netL15"]');
-          if (c.canSettle) {
-            setSignedCell(outLoss, c.lossL15, 2);
-            setSignedCell(outNet, c.netL15, 2);
-          } else {
-            outLoss.textContent = "--";
-            outLoss.classList.remove("pos", "neg");
-            outNet.textContent = "--";
-            outNet.classList.remove("pos", "neg");
+        const baremIn = card.querySelector('input[data-field="barem"]');
+        const dObsIn = card.querySelector('input[data-field="dObsActual"]');
+        baremIn.classList.toggle("is-warn", c.warnings.includes("missing_barem"));
+        dObsIn.classList.toggle("is-warn", c.warnings.includes("invalid_density"));
+
+        const parts = [];
+        if (c.d15Actual !== null && c.vcfActual !== null) {
+          parts.push(`<span>D15: <strong>${c.d15Actual.toFixed(4)}</strong></span>`);
+          parts.push(`<span>VCF: <strong>${c.vcfActual.toFixed(4)}</strong></span>`);
+          if (c.d15Delta !== null) {
+            parts.push(`<span class="inline-alert ${c.hasDensityMismatch ? "err" : "ok"}">${c.hasDensityMismatch ? "Lệch" : "Đạt"} ${formatSigned(c.d15Delta, 4)}</span>`);
           }
         }
+        if (c.l15Invoice > 0) parts.push(`<span>L15 HĐ: <strong>${formatVolume(c.l15Invoice, 1)}</strong></span>`);
+        if (c.l15Actual > 0) parts.push(`<span>L15 TT: <strong>${formatVolume(c.l15Actual, 1)}</strong></span>`);
+        if (c.canSettle) parts.push(`<span>ĐMHH: <strong class="pos">${formatSigned(c.lossL15)}</strong></span>`);
+        if (c.warnings.includes("missing_barem")) parts.push(`<span class="inline-alert">Thiếu Barem</span>`);
+        if (c.warnings.includes("missing_km")) parts.push(`<span class="inline-alert">Thiếu km</span>`);
+        if (c.warnings.includes("invalid_density")) parts.push(`<span class="inline-alert err">Tỷ trọng lỗi</span>`);
+        card.querySelector('[data-out="stats"]').innerHTML = parts.length ? parts.join("") : `<span>Nhập LTT, NĐ và tỷ trọng Dt để tính L15</span>`;
       });
 
       const gx = summary.groups.XANG;
       const gd = summary.groups.DAU;
-      elTfootDenVolume.innerHTML = `
-        <tr><td colspan="9">
-          <div class="tfoot-split tabular">
-            <span class="tag-xang">Chốt L15 XĂNG: ${gx.settledCount > 0 ? `${statusText(gx.status)} ${formatSigned(gx.netL15)} L15` : "--"}</span>
-            <span class="tag-dau">Chốt L15 DẦU: ${gd.settledCount > 0 ? `${statusText(gd.status)} ${formatSigned(gd.netL15)} L15` : "--"}</span>
-          </div>
-        </td></tr>`;
-
-      elQuickStripDensity.innerHTML = `
-        <div class="strip-item xang tabular">
-          <span>XĂNG L15 (${gx.compartmentCount} ngăn • ${formatVolume(gx.l15Invoice, 1)} L15)</span>
-          <span class="strip-status ${gx.status}">${gx.settledCount > 0 ? `${statusText(gx.status)}: ${formatSigned(gx.netL15)} L15` : "Chờ nhập số"}</span>
-        </div>
-        <div class="strip-item dau tabular">
-          <span>DẦU L15 (${gd.compartmentCount} ngăn • ${formatVolume(gd.l15Invoice, 1)} L15)</span>
-          <span class="strip-status ${gd.status}">${gd.settledCount > 0 ? `${statusText(gd.status)}: ${formatSigned(gd.netL15)} L15` : "Chờ nhập số"}</span>
-        </div>`;
-
-      renderDenGroupCard(elCardDenXang, gx, String(kmVal));
-      renderDenGroupCard(elCardDenDau, gd, String(kmVal));
+      renderGroupCardDen(elCardDenXang, gx, String(kmVal));
+      renderGroupCardDen(elCardDenDau, gd, String(kmVal));
+      if (activeTab === "density") updateMobileBottomBar(gx, gd, "L15", true);
       saveDenDraft();
       scheduleDenAutoLog();
     }
 
-    async function logDenTripNow(source) {
-      if (!SHEET_WEBHOOK_URL || isDenSampleTrip) return;
-      const trip = getDenTrip();
-      const summary = computeDensityTripSummary(denState.rows, trip);
-      if (!hasLoggableDensityTripData(summary)) return;
-      const fp = computeDensityLogFingerprint(denState.rows, trip);
-      if (fp === lastLoggedFingerprint) return;
-
-      lastLoggedFingerprint = fp;
-      try { localStorage.setItem(STORAGE_KEY_LAST_FP, fp); } catch {}
-      const payload = buildDensityLogPayload(denState.rows, trip, source, detectDeviceType());
-      const ok = await sendLogPayload(payload);
-      if (!ok) enqueueLog(payload);
+    // === EXPORTS ===
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     }
 
-    function scheduleDenAutoLog() {
-      clearTimeout(denAutoLogTimer);
-      if (!SHEET_WEBHOOK_URL || isDenSampleTrip) return;
-      denAutoLogTimer = setTimeout(() => {
-        logDenTripNow("Tỷ trọng (L15)");
-      }, 6000);
+    function buildZaloReport() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+      const lines = [
+        `BÁO CÁO THỪA / THIẾU GIAO NHẬN XĂNG DẦU`,
+        `Cự ly: ${km} km | Xe: ${state.trip.truckPlate || "---"} | Ngày: ${state.trip.deliveryDate || "---"}`,
+        ""
+      ];
+      for (const gKey of ["XANG", "DAU"]) {
+        const g = summary.groups[gKey];
+        if (g.compartmentCount === 0) continue;
+        lines.push(`* ${g.label} (Tổng LTT: ${formatVolume(g.ltt)} Lít)`);
+        lines.push(`  - CL Nhiệt độ: ${formatSigned(g.tempVol)} L | ĐMHH: ${formatSigned(g.lossVol)} L | CL Cao: ${formatSigned(g.heightVol)} L`);
+        lines.push(`  => KẾT LUẬN: ${statusText(g.status)} ${formatSigned(g.netVol)} Lít`);
+        lines.push("");
+      }
+      lines.push("Chi tiết:");
+      summary.compartments.forEach((c) => {
+        lines.push(`- ${c.label} (${c.product.shortName}, ${formatVolume(c.ltt)} L): NĐ ${formatSigned(c.tempVol)} | HH ${formatSigned(c.lossVol)} | Cao ${formatSigned(c.heightVol)} => ${formatSigned(c.netVol)} L`);
+      });
+      return lines.join("\n");
     }
 
-    function bindDensityEvents() {
-      elTabBtnK.addEventListener("click", () => switchTab("k"));
-      elTabBtnDensity.addEventListener("click", () => switchTab("density"));
-
-      const handleDenInput = (e) => {
-        const target = e.target;
-        const tr = target.closest("tr[data-den-row]");
-        if (!tr) return;
-        const idx = Number(tr.dataset.denRow);
-        const field = target.dataset.field;
-        if (!field || !denState.rows[idx]) return;
-        isDenSampleTrip = false;
-        denState.rows[idx][field] = target.value;
-        if (target.classList.contains("req-input")) {
-          target.classList.toggle("is-empty-req", target.value.trim() === "");
-        }
-        recalculateDensityDisplay();
-      };
-      elTbodyDenMeasure.addEventListener("input", handleDenInput);
-      elTbodyDenVolume.addEventListener("input", handleDenInput);
-
-      elTbodyDenMeasure.addEventListener("change", (e) => {
-        const target = e.target;
-        const tr = target.closest("tr[data-den-row]");
-        if (!tr || target.dataset.field !== "productId") return;
-        const idx = Number(tr.dataset.denRow);
-        const p = getProduct(target.value);
-        isDenSampleTrip = false;
-        denState.rows[idx].productId = p.id;
-        denState.rows[idx].lossRate100km = String(p.lossRate100km);
-        recalculateDensityDisplay();
+    function buildCsvContent() {
+      const summary = computeTripSummary(state.rows, state.trip);
+      const km = Math.max(0, parseFlexNumber(state.trip.distanceKm) ?? 0);
+      const out = [
+        ["BẢNG TÍNH THỪA / THIẾU GIAO NHẬN XĂNG DẦU XE XITEC"],
+        ["Quãng đường (km)", km, "Biển số xe", state.trip.truckPlate || "", "Ngày giao", state.trip.deliveryDate || ""],
+        [],
+        ["Ngăn", "Nhóm", "Mặt hàng", "LTT", "NĐ TT", "NĐ HĐ", "K giãn nở", "Chênh lệch NĐ", "CL NĐ (L)", "Hệ số HH", "ĐMHH (L)", "Xitec (cm)", "TT đo (cm)", "Chênh lệch cao", "Barem dung tích cổ téc", "CL Cao (L)", "Thừa/Thiếu (L)", "Kết luận"]
+      ];
+      state.rows.forEach((row, idx) => {
+        const c = summary.compartments[idx];
+        out.push([c.label, c.product.group === "XANG" ? "Xăng" : "Dầu", c.product.name, c.ltt, row.tempActual, row.tempInvoice, c.kThermal, c.tempDiff === null ? "" : c.tempDiff.toFixed(2), c.tempVol.toFixed(2), c.lossRate100km, c.lossVol.toFixed(2), row.heightSpec, row.heightActual, c.heightDiff === null ? "" : c.heightDiff.toFixed(2), row.barem, c.heightVol.toFixed(2), c.netVol.toFixed(2), statusText(c.status)]);
       });
-
-      elTbodyDenMeasure.addEventListener("click", (e) => {
-        const btn = e.target.closest('button[data-action="del-den"]');
-        if (!btn) return;
-        if (denState.rows.length <= 1) {
-          showToast("Cần giữ lại ít nhất 1 ngăn hàng");
-          return;
-        }
-        const idx = Number(btn.closest("tr[data-den-row]").dataset.denRow);
-        const removed = denState.rows.splice(idx, 1)[0];
-        renderDenTables();
-        showToast(`Đã xóa ngăn ${removed.label}`);
-      });
-
-      document.getElementById("btnDenAddXang").addEventListener("click", () => {
-        isDenSampleTrip = false;
-        denState.rows.push(makeDenRow(nextDenLabelName(), "E10_R95"));
-        renderDenTables();
-      });
-
-      document.getElementById("btnDenAddDau").addEventListener("click", () => {
-        isDenSampleTrip = false;
-        denState.rows.push(makeDenRow(nextDenLabelName(), "DO_005S"));
-        renderDenTables();
-      });
-
-      document.getElementById("btnDenLoadSample").addEventListener("click", () => {
-        isDenSampleTrip = true;
-        clearTimeout(denAutoLogTimer);
-        state.trip.distanceKm = "63";
-        denState.rows = [
-          makeDenRow("N1", "E10_R95", {
-            lttInvoice: "5000", tempInvoice: "31.0", d15Invoice: "0.7400",
-            tempActual: "29.5", dObsActual: "0.7271",
-            heightSpec: "18.5", heightActual: "19.2", barem: "12.5"
-          }),
-          makeDenRow("N2", "DO_005S", {
-            lttInvoice: "4000", tempInvoice: "30.5", d15Invoice: "0.8400",
-            tempActual: "29.0", dObsActual: "0.8303",
-            heightSpec: "16.0", heightActual: "16.3", barem: "11.0"
-          })
-        ];
-        syncTripInputsFromState();
-        renderDenTables();
-        showToast("Đã nạp ví dụ mẫu đo tỷ trọng (63 km)");
-      });
-
-      document.getElementById("btnDenClearInputs").addEventListener("click", () => {
-        isDenSampleTrip = false;
-        clearTimeout(denAutoLogTimer);
-        denState.rows = denState.rows.map((r) => ({
-          ...r,
-          lttInvoice: "", tempInvoice: "", d15Invoice: "",
-          tempActual: "", dObsActual: "",
-          heightSpec: "", heightActual: "", barem: ""
-        }));
-        renderDenTables();
-        showToast("Đã xóa trắng số đo tỷ trọng");
-      });
+      return "\uFEFF" + out.map((r) => r.map(csvEscape).join(",")).join("\r\n");
     }
 
     function buildDenZaloReport() {
@@ -3083,7 +2271,7 @@
         if (g.compartmentCount === 0) continue;
         lines.push(`* ${g.label} (L15 HĐ: ${formatVolume(g.l15Invoice, 2)} | L15 TT: ${formatVolume(g.l15Actual, 2)})`);
         lines.push(`  - ĐMHH (${km} km): ${formatSigned(g.lossL15)} L15`);
-        lines.push(`  => KẾT LUẬN: ${statusText(g.status)} ${formatSigned(g.netL15)} L15 (≈ ${formatSigned(g.netLttEquiv)} Lít thực tế)`);
+        lines.push(`  => KẾT LUẬN: ${statusText(g.status)} ${formatSigned(g.netL15)} L15 (≈ ${formatSigned(g.netLttEquiv)} L thực tế)`);
         if (g.hasDensityMismatch) lines.push(`  ! CẢNH BÁO: Lệch tỷ trọng D15 > 0.0020 kg/L`);
         lines.push("");
       }
@@ -3098,37 +2286,206 @@
         ["BẢNG TÍNH THỪA / THIẾU CHUẨN L15 (ASTM D1250 - ĐO XITEC + TỶ TRỌNG KẾ)"],
         ["Quãng đường (km)", km, "Biển số xe", trip.truckPlate || "", "Ngày giao", trip.deliveryDate || ""],
         [],
-        ["Ngăn", "Nhóm", "Mặt hàng", "LTT HĐ", "NĐ HĐ", "D15 HĐ", "NĐ TT", "Dt đo", "D15 thực đo", "VCF thực", "Xitec (cm)", "TT đo (cm)", "Barem", "L15 HĐ", "L15 Thực nhận", "ĐMHH (L15)", "Thừa/Thiếu (L15)", "Kết luận"]
+        ["Ngăn", "Nhóm", "Mặt hàng", "LTT HĐ", "NĐ HĐ", "D15 HĐ", "NĐ TT", "Dt đo", "D15 thực đo", "VCF thực", "Xitec (cm)", "TT đo (cm)", "Barem dung tích cổ téc", "L15 HĐ", "L15 Thực nhận", "ĐMHH (L15)", "Thừa/Thiếu (L15)", "Kết luận"]
       ];
       denState.rows.forEach((row, idx) => {
         const c = summary.compartments[idx];
-        out.push([
-          c.label, c.product.group === "XANG" ? "Xăng" : "Dầu", c.product.name,
-          c.lttInvoice, row.tempInvoice, row.d15Invoice, row.tempActual,
-          c.dObsActual !== null ? c.dObsActual.toFixed(4) : "",
-          c.d15Actual !== null ? c.d15Actual.toFixed(4) : "",
-          c.vcfActual !== null ? c.vcfActual.toFixed(4) : "",
-          row.heightSpec, row.heightActual, row.barem,
-          c.l15Invoice.toFixed(2), c.l15Actual.toFixed(2), c.lossL15.toFixed(2), c.netL15.toFixed(2),
-          c.canSettle ? statusText(c.status) : ""
-        ]);
+        out.push([c.label, c.product.group === "XANG" ? "Xăng" : "Dầu", c.product.name, c.lttInvoice, row.tempInvoice, row.d15Invoice, row.tempActual, c.dObsActual !== null ? c.dObsActual.toFixed(4) : "", c.d15Actual !== null ? c.d15Actual.toFixed(4) : "", c.vcfActual !== null ? c.vcfActual.toFixed(4) : "", row.heightSpec, row.heightActual, row.barem, c.l15Invoice.toFixed(2), c.l15Actual.toFixed(2), c.lossL15.toFixed(2), c.netL15.toFixed(2), c.canSettle ? statusText(c.status) : ""]);
       });
       return "\uFEFF" + out.map((r) => r.map(csvEscape).join(",")).join("\r\n");
     }
 
-    function bindExportEvents() {
-      document.getElementById("btnCopyZalo").addEventListener("click", async () => {
-        let text;
-        if (activeTab === "density") {
-          logDenTripNow("Tỷ trọng - Zalo");
-          text = buildDenZaloReport();
-        } else {
-          logTripNow("Sao chép Zalo");
-          text = buildZaloReport();
+    // === EVENTS ===
+    function bindEnterJump(containerEl) {
+      containerEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || !e.target.matches("input, select")) return;
+        e.preventDefault();
+        const inputs = Array.from(containerEl.querySelectorAll("input, select")).filter((el) => el.offsetParent !== null);
+        const pos = inputs.indexOf(e.target);
+        if (pos >= 0 && pos + 1 < inputs.length) {
+          inputs[pos + 1].focus();
+          if (inputs[pos + 1].select) inputs[pos + 1].select();
         }
+      });
+    }
+
+    function bindEvents() {
+      const btnGuide = document.getElementById("btnToggleGuide");
+      const guideDrawer = document.getElementById("guideDrawer");
+      btnGuide.addEventListener("click", () => {
+        const open = guideDrawer.classList.toggle("open");
+        btnGuide.setAttribute("aria-expanded", String(open));
+      });
+
+      elTabBtnK.addEventListener("click", () => switchTab("k"));
+      elTabBtnDensity.addEventListener("click", () => switchTab("density"));
+
+      document.getElementById("btnScrollResults").addEventListener("click", () => {
+        document.getElementById("resultsSidebar").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      elDistanceKm.addEventListener("input", () => {
+        isSampleTrip = false;
+        isDenSampleTrip = false;
+        state.trip.distanceKm = elDistanceKm.value;
+        updateTabKCalc();
+        updateDensityCalc();
+      });
+      elTruckPlate.addEventListener("input", () => {
+        isSampleTrip = false;
+        isDenSampleTrip = false;
+        state.trip.truckPlate = elTruckPlate.value;
+        saveDraft();
+        scheduleAutoLog();
+        scheduleDenAutoLog();
+      });
+      elDeliveryDate.addEventListener("change", () => {
+        isSampleTrip = false;
+        isDenSampleTrip = false;
+        state.trip.deliveryDate = elDeliveryDate.value;
+        saveDraft();
+        scheduleAutoLog();
+        scheduleDenAutoLog();
+      });
+
+      // Tab 1 events
+      bindEnterJump(elListTabK);
+      elListTabK.addEventListener("input", (e) => {
+        const card = e.target.closest(".comp-card[data-row]");
+        const field = e.target.dataset.field;
+        if (!card || !field) return;
+        isSampleTrip = false;
+        state.rows[Number(card.dataset.row)][field] = e.target.value;
+        updateTabKCalc();
+      });
+      elListTabK.addEventListener("change", (e) => {
+        const card = e.target.closest(".comp-card[data-row]");
+        if (!card || e.target.dataset.field !== "productId") return;
+        const idx = Number(card.dataset.row);
+        const p = getProduct(e.target.value);
+        isSampleTrip = false;
+        state.rows[idx].productId = p.id;
+        state.rows[idx].kThermal = String(p.kThermal);
+        state.rows[idx].lossRate100km = String(p.lossRate100km);
+        card.querySelector('input[data-field="kThermal"]').value = state.rows[idx].kThermal;
+        card.querySelector('input[data-field="lossRate100km"]').value = state.rows[idx].lossRate100km;
+        updateTabKCalc();
+      });
+      elListTabK.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const card = btn.closest(".comp-card[data-row]");
+        const idx = Number(card.dataset.row);
+        if (btn.dataset.action === "toggle-coeff") {
+          const d = card.querySelector('[data-drawer="coeff"]');
+          const open = d.classList.toggle("open");
+          btn.textContent = open ? "Ẩn K / HH" : "Sửa K / HH";
+        } else if (btn.dataset.action === "del") {
+          if (state.rows.length <= 1) return showToast("Cần giữ lại ít nhất 1 ngăn");
+          const removed = state.rows.splice(idx, 1)[0];
+          renderTabKCards();
+          showToast(`Đã xóa ngăn ${removed.label}`);
+        }
+      });
+
+      document.getElementById("btnAddXang").addEventListener("click", () => {
+        isSampleTrip = false;
+        state.rows.push(makeRow(nextLabel(state.rows), "E10_R95"));
+        renderTabKCards();
+      });
+      document.getElementById("btnAddDau").addEventListener("click", () => {
+        isSampleTrip = false;
+        state.rows.push(makeRow(nextLabel(state.rows), "DO_005S"));
+        renderTabKCards();
+      });
+      document.getElementById("btnLoadSample").addEventListener("click", () => {
+        isSampleTrip = true;
+        clearTimeout(autoLogTimer);
+        state.trip.distanceKm = "63";
+        state.rows = [
+          makeRow("N1", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "18.5", heightActual: "19.2", barem: "12.5" }),
+          makeRow("N2", "E10_R95", { ltt: "5000", tempActual: "29.5", tempInvoice: "31.0", heightSpec: "17.0", heightActual: "17.4", barem: "12.5" }),
+          makeRow("N3", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "16.0", heightActual: "16.3", barem: "11.0" }),
+          makeRow("N4", "DO_005S", { ltt: "4000", tempActual: "29.0", tempInvoice: "30.5", heightSpec: "15.5", heightActual: "15.5", barem: "11.0" })
+        ];
+        syncTripInputs();
+        renderTabKCards();
+        showToast("Đã nạp ví dụ mẫu (63 km)");
+      });
+      document.getElementById("btnClearInputs").addEventListener("click", () => {
+        isSampleTrip = false;
+        clearTimeout(autoLogTimer);
+        state.rows = state.rows.map((r) => ({ ...r, ltt: "", tempActual: "", tempInvoice: "", heightSpec: "", heightActual: "", barem: "" }));
+        renderTabKCards();
+        showToast("Đã xóa trắng số đo");
+      });
+
+      // Tab 2 events
+      bindEnterJump(elListTabDensity);
+      elListTabDensity.addEventListener("input", (e) => {
+        const card = e.target.closest(".comp-card[data-den-row]");
+        const field = e.target.dataset.field;
+        if (!card || !field) return;
+        isDenSampleTrip = false;
+        denState.rows[Number(card.dataset.denRow)][field] = e.target.value;
+        updateDensityCalc();
+      });
+      elListTabDensity.addEventListener("change", (e) => {
+        const card = e.target.closest(".comp-card[data-den-row]");
+        if (!card || e.target.dataset.field !== "productId") return;
+        const idx = Number(card.dataset.denRow);
+        const p = getProduct(e.target.value);
+        isDenSampleTrip = false;
+        denState.rows[idx].productId = p.id;
+        denState.rows[idx].lossRate100km = String(p.lossRate100km);
+        updateDensityCalc();
+      });
+      elListTabDensity.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-action="del-den"]');
+        if (!btn) return;
+        if (denState.rows.length <= 1) return showToast("Cần giữ lại ít nhất 1 ngăn");
+        const idx = Number(btn.closest(".comp-card[data-den-row]").dataset.denRow);
+        const removed = denState.rows.splice(idx, 1)[0];
+        renderTabDenCards();
+        showToast(`Đã xóa ngăn ${removed.label}`);
+      });
+
+      document.getElementById("btnDenAddXang").addEventListener("click", () => {
+        isDenSampleTrip = false;
+        denState.rows.push(makeDenRow(nextLabel(denState.rows), "E10_R95"));
+        renderTabDenCards();
+      });
+      document.getElementById("btnDenAddDau").addEventListener("click", () => {
+        isDenSampleTrip = false;
+        denState.rows.push(makeDenRow(nextLabel(denState.rows), "DO_005S"));
+        renderTabDenCards();
+      });
+      document.getElementById("btnDenLoadSample").addEventListener("click", () => {
+        isDenSampleTrip = true;
+        clearTimeout(denAutoLogTimer);
+        state.trip.distanceKm = "63";
+        denState.rows = [
+          makeDenRow("N1", "E10_R95", { lttInvoice: "5000", tempInvoice: "31.0", d15Invoice: "0.7400", tempActual: "29.5", dObsActual: "0.7271", heightSpec: "18.5", heightActual: "19.2", barem: "12.5" }),
+          makeDenRow("N2", "DO_005S", { lttInvoice: "4000", tempInvoice: "30.5", d15Invoice: "0.8400", tempActual: "29.0", dObsActual: "0.8303", heightSpec: "16.0", heightActual: "16.3", barem: "11.0" })
+        ];
+        syncTripInputs();
+        renderTabDenCards();
+        showToast("Đã nạp ví dụ mẫu tỷ trọng (63 km)");
+      });
+      document.getElementById("btnDenClearInputs").addEventListener("click", () => {
+        isDenSampleTrip = false;
+        clearTimeout(denAutoLogTimer);
+        denState.rows = denState.rows.map((r) => ({ ...r, lttInvoice: "", tempInvoice: "", d15Invoice: "", tempActual: "", dObsActual: "", heightSpec: "", heightActual: "", barem: "" }));
+        renderTabDenCards();
+        showToast("Đã xóa trắng số đo tỷ trọng");
+      });
+
+      // Exports
+      document.getElementById("btnCopyZalo").addEventListener("click", async () => {
+        const text = activeTab === "density" ? (logDenTripNow("Tỷ trọng - Zalo"), buildDenZaloReport()) : (logTripNow("Sao chép Zalo"), buildZaloReport());
         try {
           await navigator.clipboard.writeText(text);
-          showToast("Đã sao chép kết quả — dán trực tiếp vào Zalo!");
+          showToast("Đã sao chép kết quả — dán vào Zalo!");
         } catch {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -3139,18 +2496,10 @@
           showToast("Đã sao chép kết quả!");
         }
       });
-
       document.getElementById("btnExportCsv").addEventListener("click", () => {
-        let csv;
-        let prefix = "ThuaThieu";
-        if (activeTab === "density") {
-          logDenTripNow("Tỷ trọng - CSV");
-          csv = buildDenCsvContent();
-          prefix = "ThuaThieu_TyTrong_L15";
-        } else {
-          logTripNow("Xuất CSV");
-          csv = buildCsvContent();
-        }
+        const isDen = activeTab === "density";
+        const csv = isDen ? (logDenTripNow("Tỷ trọng - CSV"), buildDenCsvContent()) : (logTripNow("Xuất CSV"), buildCsvContent());
+        const prefix = isDen ? "ThuaThieu_TyTrong_L15" : "ThuaThieu";
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -3163,25 +2512,18 @@
         URL.revokeObjectURL(url);
         showToast("Đã tải file CSV mở bằng Excel");
       });
-
       document.getElementById("btnPrint").addEventListener("click", () => {
-        if (activeTab === "density") {
-          logDenTripNow("Tỷ trọng - In phiếu");
-        } else {
-          logTripNow("In phiếu");
-        }
+        if (activeTab === "density") logDenTripNow("Tỷ trọng - In phiếu");
+        else logTripNow("In phiếu");
         window.print();
       });
     }
 
     // === BOOT ===
-    syncTripInputsFromState();
-    bindTripEvents();
-    bindTableEvents();
-    bindDensityEvents();
-    bindExportEvents();
-    renderAllTables();
-    renderDenTables();
+    syncTripInputs();
+    renderTabKCards();
+    renderTabDenCards();
+    bindEvents();
 
     const elLoggingNotice = document.getElementById("loggingNotice");
     if (elLoggingNotice && SHEET_WEBHOOK_URL) {

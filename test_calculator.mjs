@@ -218,9 +218,9 @@ assert.equal(html.includes("đo từ đáy"), false, "bottom-up dip option must 
 assert.ok(html.includes("Barem dung tích cổ téc"), "Barem dung tích cổ téc label must exist");
 
 // 9. Verify 3 tables exist, 100% offline (no external URLs), and full <script> JS syntax is valid
-assert.ok(html.includes('id="tableTemp"'), "tableTemp must exist");
-assert.ok(html.includes('id="tableLoss"'), "tableLoss must exist");
-assert.ok(html.includes('id="tableHeight"'), "tableHeight must exist");
+assert.ok(html.includes('id="listTabK"'), "listTabK must exist");
+assert.ok(html.includes('id="listTabDensity"'), "listTabDensity must exist");
+assert.ok(html.includes('id="mobileBottomBar"'), "mobileBottomBar must exist");
 const externalUrls = html.match(/https?:\/\/[^\s"'<>]+/gi) || [];
 const unexpectedUrls = externalUrls;
 assert.ok(html.includes('const SHEET_WEBHOOK_URL = "";'), "Template SHEET_WEBHOOK_URL must be blank");
@@ -322,7 +322,7 @@ new Function(scriptMatch[1]);
   assert.equal(denPayload.deviceType, "Mobile");
   assert.ok(denPayload.xangLtt > 0 && denPayload.dauLtt > 0);
   assert.ok(denPayload.details.includes("D15:") && denPayload.details.includes("VCF:"));
-  assert.ok(html.includes('id="panelTabDensity"') && html.includes('id="tableDenMeasure"') && html.includes('id="tableDenVolume"'));
+  assert.ok(html.includes('id="panelTabDensity"') && html.includes('id="listTabDensity"') && html.includes('id="cardDenXang"'));
 }
 
 console.log("ALL CALCULATOR TESTS PASSED");
