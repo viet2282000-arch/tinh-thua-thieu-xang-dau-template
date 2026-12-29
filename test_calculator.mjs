@@ -221,6 +221,11 @@ assert.ok(html.includes("Barem dung tích cổ téc"), "Barem dung tích cổ t�
 assert.ok(html.includes('id="listTabK"'), "listTabK must exist");
 assert.ok(html.includes('id="listTabDensity"'), "listTabDensity must exist");
 assert.ok(html.includes('id="mobileBottomBar"'), "mobileBottomBar must exist");
+assert.ok(html.includes('id="tabBtnManual"'), "tabBtnManual must exist");
+assert.ok(html.includes('id="panelTabManual"'), "panelTabManual must exist");
+assert.ok(html.includes("Bảng 53B"), "Bảng 53B reference must exist in Tab 3");
+assert.ok(html.includes("Bảng 54B"), "Bảng 54B reference must exist in Tab 3");
+assert.ok(html.includes("CL Chiều cao"), "CL Chiều cao formula must exist in Tab 3");
 const externalUrls = html.match(/https?:\/\/[^\s"'<>]+/gi) || [];
 const unexpectedUrls = externalUrls;
 assert.ok(html.includes('const SHEET_WEBHOOK_URL = "";'), "Template SHEET_WEBHOOK_URL must be blank");

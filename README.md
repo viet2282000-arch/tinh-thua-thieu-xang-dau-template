@@ -1,11 +1,12 @@
 # Công Cụ Tính Thừa / Thiếu Giao Nhận Xăng Dầu (Xe Xitec)
 
-Bản mẫu công khai (xác rỗng) tối ưu cho cả **điện thoại** (dạng thẻ dọc không cuộn ngang, hỗ trợ cài icon PWA) và **máy tính** (chuẩn 3 bảng dọc kiểu Excel), tách riêng hoàn toàn kết quả **NHÓM XĂNG** và **NHÓM DẦU**.
+Bản mẫu công khai (xác rỗng) tối ưu cho cả **điện thoại** (thẻ gọn từng ngăn không cuộn ngang, thanh tóm tắt ghim đáy, hỗ trợ cài icon PWA) và **máy tính** (bố cục 2 cột với bảng kết quả ghim bên phải), tách riêng hoàn toàn kết quả **NHÓM XĂNG** và **NHÓM DẦU**.
 
 ## Tính năng chính
-- **2 Tab tính độc lập:**
-  - **Tab 1 – Tính theo Hệ số K (LTT):** 3 bảng dọc đồng bộ (Nhiệt độ, Hao hụt vận chuyển ĐMHH theo km, Chiều cao cổ téc × Barem dung tích cổ téc).
-  - **Tab 2 – Đo bằng Tỷ trọng (Chuẩn L15 ASTM D1250 / Bảng 53B, 54B):** Đo Xitec + Tỷ trọng kế, tự quy đổi `Dt -> D15`, `VCF`, chốt thừa/thiếu theo `L15` (kèm quy đổi tương đương LTT) và cảnh báo lệch tỷ trọng `|ΔD15| > 0.0020 kg/L`.
+- **3 Tab độc lập:**
+  - **Tab 1 – Hệ số K (LTT):** Nhập theo từng thẻ ngăn (Nhiệt độ, Hao hụt vận chuyển ĐMHH theo km, Chiều cao cổ téc × Barem dung tích cổ téc), có ngăn mở rộng sửa tay `K / HH`.
+  - **Tab 2 – Tỷ trọng (L15):** Đo Xitec + Tỷ trọng kế theo chuẩn **ASTM D1250 / Bảng 53B, 54B**, tự quy đổi `Dt -> D15`, `VCF`, chốt thừa/thiếu theo `L15` (kèm quy đổi tương đương LTT) và cảnh báo lệch tỷ trọng `|ΔD15| > 0.0020 kg/L`.
+  - **Tab 3 – Tính tay:** Hướng dẫn từng bước bấm máy tính bỏ túi cho cả 2 cách (kèm bảng hằng số, công thức, ví dụ mẫu khớp Tab 1 & Tab 2, dải tỷ trọng tham khảo và nút in A4).
 - **3 mặt hàng chuẩn:** `E10 RON 95-III` (`K=0.0013`, `HH=0.0006`), `DO 0.05S-II` và `DO 0.001S-V` (`K=0.0009`, `HH=0.00035`) — cho phép sửa tay hệ số và thêm/xóa số ngăn tùy ý.
 - **Tách riêng Xăng / Dầu & chia sẻ nhanh:** Kết luận riêng từng nhóm (`THỪA HÀNG` / `THIẾU HÀNG` / `ĐỦ HÀNG`), sao chép báo cáo Zalo, xuất CSV mở Excel (UTF-8 BOM), và in phiếu A4.
 - **Sẵn sàng kết nối Google Sheets riêng:** Để mặc định `SHEET_WEBHOOK_URL = ""` (không lưu dữ liệu đi đâu khi chưa cấu hình).

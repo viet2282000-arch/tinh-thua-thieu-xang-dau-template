@@ -138,40 +138,200 @@
     }
     .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
 
-    /* Guide Drawer */
-    .guide-drawer {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-    .guide-drawer.open { display: block; }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .guide-box-item {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 9px 11px;
-    }
-    .guide-box-item strong { color: var(--text); display: block; margin-bottom: 3px; }
-
     /* Segmented Tabs */
     .tab-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: #e2e8f0;
       padding: 4px;
       border-radius: 11px;
       gap: 4px;
+    }
+
+    body.mode-manual .trip-strip,
+    body.mode-manual #resultsSidebar { display: none; }
+    body.mode-manual .workspace { grid-template-columns: 1fr; }
+    body.mode-manual .mobile-bottom-bar { display: none !important; }
+
+    /* Manual Calculation Guide (Tab 3) */
+    .manual-wrap {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .manual-intro {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .manual-intro strong { color: var(--navy); display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .manual-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .manual-card.k { border-top: 4px solid var(--xang); }
+    .manual-card.den { border-top: 4px solid var(--navy); }
+    .manual-card.tips { border-top: 4px solid var(--accent); }
+    .manual-head {
+      padding: 11px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .manual-card.k .manual-head { background: var(--xang-bg); }
+    .manual-card.den .manual-head { background: #f0f9ff; }
+    .manual-card.tips .manual-head { background: var(--dau-bg); }
+    .manual-head h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .manual-card.tips .manual-head h2 { color: var(--dau); }
+    .manual-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 61, 110, 0.1);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .manual-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .manual-body p { margin: 0; color: var(--text-muted); }
+    .manual-table-wrap { width: 100%; overflow-x: auto; }
+    .manual-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .manual-table th,
+    .manual-table td {
+      border: 1px solid var(--border-light);
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .manual-table th {
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .step-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-title { font-weight: 700; color: var(--text); font-size: 0.9rem; }
+    .step-desc { font-size: 0.84rem; color: var(--text-muted); }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--focus);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    .example-box {
+      background: var(--surplus-bg);
+      border: 1px solid var(--surplus-border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      color: #064e3b;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .example-box strong.ex-title {
+      color: var(--surplus-text);
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+    .example-note {
+      margin-top: 4px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .tips-list strong { color: var(--text); }
+    .btn-ghost-light[aria-pressed="true"] {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
     }
 
     .tab-btn {
@@ -800,7 +960,11 @@
       .brand h1 { font-size: 0.98rem; }
       .brand p { font-size: 0.74rem; }
 
-      .tab-btn { font-size: 0.84rem; min-height: 42px; padding: 8px 6px; }
+      .tab-btn { font-size: 0.78rem; min-height: 42px; padding: 8px 4px; line-height: 1.25; }
+      body.mode-manual .app-shell { padding-bottom: 24px; }
+      .manual-body { padding: 12px; }
+      .manual-head { padding: 10px 12px; }
+      .manual-intro { padding: 10px 12px; }
 
       .trip-strip {
         grid-template-columns: 1fr 1fr;
@@ -856,7 +1020,8 @@
         border-bottom: 2px solid #000;
       }
       .brand p { color: #334155 !important; }
-      .comp-card, .result-card, .trip-strip { box-shadow: none; border-color: #94a3b8; break-inside: avoid; }
+      .comp-card, .result-card, .trip-strip, .manual-card, .manual-intro { box-shadow: none; border-color: #94a3b8; break-inside: avoid; }
+      body.mode-manual .print-signatures { display: none !important; }
       .comp-body { grid-template-columns: repeat(3, 1fr) !important; }
       .comp-body.den-grid { grid-template-columns: repeat(4, 1fr) !important; }
       input, select { border: none !important; background: transparent !important; padding: 0 !important; height: auto !important; }
@@ -887,34 +1052,16 @@
           <p>Đo xe xitec • Tách riêng Xăng và Dầu DO</p>
         </div>
       </div>
-      <button type="button" class="btn-ghost-light no-print" id="btnToggleGuide" aria-expanded="false">
+      <button type="button" class="btn-ghost-light no-print" id="btnToggleGuide" aria-pressed="false">
         Hướng dẫn
       </button>
     </header>
 
-    <!-- Collapsible Guide -->
-    <section class="guide-drawer no-print" id="guideDrawer" aria-label="Hướng dẫn nhanh">
-      <strong style="color:var(--navy);">Hướng dẫn nhanh &amp; Quy ước tính</strong>
-      <div class="guide-grid">
-        <div class="guide-box-item">
-          <strong>Tab 1 – Hệ số K (LTT)</strong>
-          Nhập <code>LTT</code>, <code>NĐ thực tế</code>, <code>NĐ hóa đơn</code>, <code>Xitec chuẩn</code>, <code>TT đo</code>, <code>Barem dung tích cổ téc</code> ngay trên 1 thẻ cho mỗi ngăn. Hệ số mặc định: Xăng <code>K=0.0013</code>, <code>HH=0.0006</code>; Dầu <code>K=0.0009</code>, <code>HH=0.00035</code>.
-        </div>
-        <div class="guide-box-item">
-          <strong>Tab 2 – Tỷ trọng (Chuẩn L15)</strong>
-          Đo Xitec + Tỷ trọng kế theo <strong>ASTM D1250 (Bảng 53B/54B)</strong>. Nhập tỷ trọng dạng <code>0.7425</code> (kg/L) hay <code>742.5</code> (kg/m³) đều tự hiểu; tự cảnh báo nếu lệch <code>|ΔD15| &gt; 0.0020 kg/L</code>.
-        </div>
-        <div class="guide-box-item">
-          <strong>Cách đo &amp; dấu kết luận</strong>
-          Đo khoảng không từ miệng cổ téc xuống mặt hàng: <code>Xitec − TT đo</code>. Kết quả <strong>dương (+)</strong> là <strong>THỪA HÀNG</strong>, <strong>âm (−)</strong> là <strong>THIẾU HÀNG</strong>. Hỗ trợ gõ dấu phẩy (<code>30,5</code>) hoặc dấu chấm (<code>30.5</code>).
-        </div>
-      </div>
-    </section>
-
     <!-- Segmented Tab Bar -->
     <nav class="tab-bar no-print" role="tablist" aria-label="Chọn phương pháp tính">
       <button type="button" class="tab-btn active" id="tabBtnK" role="tab" aria-selected="true" aria-controls="panelTabK">1. Hệ số K (LTT)</button>
-      <button type="button" class="tab-btn" id="tabBtnDensity" role="tab" aria-selected="false" aria-controls="panelTabDensity">2. Tỷ trọng (Chuẩn L15)</button>
+      <button type="button" class="tab-btn" id="tabBtnDensity" role="tab" aria-selected="false" aria-controls="panelTabDensity">2. Tỷ trọng (L15)</button>
+      <button type="button" class="tab-btn" id="tabBtnManual" role="tab" aria-selected="false" aria-controls="panelTabManual">3. Tính tay</button>
     </nav>
 
     <!-- Shared Trip Info Strip -->
@@ -966,6 +1113,207 @@
             <span class="row-count-note" id="denRowCountBadge"></span>
           </div>
           <div class="comp-list" id="listTabDensity"></div>
+        </div>
+
+        <!-- TAB 3 PANEL: MANUAL CALCULATION GUIDE -->
+        <div class="tab-panel" id="panelTabManual" role="tabpanel" aria-labelledby="tabBtnManual">
+          <div class="manual-wrap">
+            <div class="manual-intro">
+              <div>
+                <strong>Hướng dẫn tính tay thừa / thiếu giao nhận xăng dầu</strong>
+                Dành cho người muốn tự bấm máy tính bỏ túi hoặc đối chiếu lại công thức của công cụ.
+              </div>
+              <button type="button" class="btn no-print" id="btnPrintManual">In hướng dẫn (A4)</button>
+            </div>
+
+            <!-- Card 1: Method K (LTT) -->
+            <article class="manual-card k">
+              <div class="manual-head">
+                <h2>Cách 1: Tính tay theo Hệ số K (Chốt theo Lít thực tế – LTT)</h2>
+                <span class="manual-badge">4 bước bấm máy</span>
+              </div>
+              <div class="manual-body">
+                <p><strong>Bảng hằng số mặc định:</strong></p>
+                <div class="manual-table-wrap">
+                  <table class="manual-table">
+                    <thead>
+                      <tr>
+                        <th>Mặt hàng</th>
+                        <th>Nhóm</th>
+                        <th>K giãn nở (/°C)</th>
+                        <th>Hệ số HH (/100 km)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>E10 RON 95-III</strong></td>
+                        <td>Xăng</td>
+                        <td>0,0013</td>
+                        <td>0,0006</td>
+                      </tr>
+                      <tr>
+                        <td><strong>DO 0.05S-II</strong></td>
+                        <td>Dầu</td>
+                        <td>0,0009</td>
+                        <td>0,00035</td>
+                      </tr>
+                      <tr>
+                        <td><strong>DO 0.001S-V</strong></td>
+                        <td>Dầu</td>
+                        <td>0,0009</td>
+                        <td>0,00035</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <ol class="step-list">
+                  <li class="step-item">
+                    <span class="step-num">B1</span>
+                    <div class="step-content">
+                      <span class="step-title">Tính chênh lệch thể tích do nhiệt độ</span>
+                      <div class="formula-box">CL Nhiệt độ = (NĐ hóa đơn − NĐ thực tế) × LTT × K</div>
+                      <span class="step-desc">Nếu hàng nguội hơn lúc xuất kho (NĐ TT &lt; NĐ HĐ), hàng co lại nên kết quả mang dấu <strong>(+)</strong> để cộng bù.</span>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B2</span>
+                    <div class="step-content">
+                      <span class="step-title">Tính định mức hao hụt vận chuyển (ĐMHH)</span>
+                      <div class="formula-box">ĐMHH = (LTT × Hệ số HH × Số km) ÷ 100</div>
+                      <span class="step-desc">Số km là quãng đường vận chuyển từ kho xuất đến điểm giao hàng.</span>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B3</span>
+                    <div class="step-content">
+                      <span class="step-title">Tính chênh lệch chiều cao tại cổ téc</span>
+                      <div class="formula-box">CL Chiều cao = (Xitec chuẩn − TT đo) × Barem dung tích cổ téc</div>
+                      <span class="step-desc">Đo khoảng không từ miệng cổ téc xuống mặt hàng. Đo lớn hơn vạch chuẩn tức là mặt hàng thấp hơn (mang dấu <strong>−</strong>).</span>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B4</span>
+                    <div class="step-content">
+                      <span class="step-title">Tổng hợp thừa / thiếu (tách riêng Xăng và Dầu)</span>
+                      <div class="formula-box">Thừa / Thiếu (L) = CL Chiều cao + ĐMHH + CL Nhiệt độ</div>
+                      <span class="step-desc">Quy ước dấu: <strong>&gt; 0 là THỪA HÀNG</strong>, <strong>&lt; 0 là THIẾU HÀNG</strong>, <strong>= 0 là ĐỦ HÀNG</strong>. Cộng riêng tổng các ngăn Xăng và tổng các ngăn Dầu.</span>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="example-box">
+                  <strong class="ex-title">Ví dụ tính tay (khớp mẫu Tab 1 – Ngăn N1, E10 RON 95-III, 63 km)</strong>
+                  <span>Số liệu: LTT = 5.000 L | NĐ HĐ = 31,0°C | NĐ TT = 29,5°C | Xitec = 18,5 cm | TT đo = 19,2 cm | Barem = 12,5 L/cm</span>
+                  <span>• B1: CL Nhiệt độ = (31,0 − 29,5) × 5.000 × 0,0013 = <strong>+9,75 L</strong></span>
+                  <span>• B2: ĐMHH = (5.000 × 0,0006 × 63) ÷ 100 = <strong>+1,89 L</strong></span>
+                  <span>• B3: CL Chiều cao = (18,5 − 19,2) × 12,5 = <strong>−8,75 L</strong></span>
+                  <span>• B4: Tổng = −8,75 + 1,89 + 9,75 = <strong>+2,89 L → THỪA HÀNG +2,89 Lít</strong></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Method Density (L15) -->
+            <article class="manual-card den">
+              <div class="manual-head">
+                <h2>Cách 2: Tính tay đo bằng Tỷ trọng kế (Chuẩn L15 – TCVN 6594 / ASTM D1250)</h2>
+                <span class="manual-badge">5 bước + Bảng 53B, 54B</span>
+              </div>
+              <div class="manual-body">
+                <p><strong>Chuẩn bị:</strong> Phiếu xuất kho (dòng <code>L15/KG/to/D15/VCF/WCF</code>), tỷ trọng kế thủy tinh + nhiệt kế, và sách tra <strong>Bảng 53B &amp; Bảng 54B</strong>.</p>
+
+                <ol class="step-list">
+                  <li class="step-item">
+                    <span class="step-num">B1</span>
+                    <div class="step-content">
+                      <span class="step-title">Đo tỷ trọng thực tế (Dt) và kiểm tra chất lượng D15</span>
+                      <div class="formula-box">Tra Bảng 53B (Dt, NĐ TT) → D15 thực đo | Kiểm tra: |D15 TT − D15 HĐ| ≤ 0,0020 kg/L</div>
+                      <span class="step-desc">Nếu độ lệch ≤ 0,0020 kg/L là <strong>Đạt</strong>. Nếu vượt 0,0020 kg/L phải dừng kiểm tra nguy cơ lẫn hàng hoặc sai số đo.</span>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B2</span>
+                    <div class="step-content">
+                      <span class="step-title">Tra hệ số VCF ở Bảng 54B và lấy L15 hóa đơn</span>
+                      <div class="formula-box">Tra Bảng 54B (D15 thực đo, NĐ TT) → VCF_TT | L15 HĐ = LTT HĐ × VCF_HĐ</div>
+                      <span class="step-desc">Có thể lấy trực tiếp số <strong>L15</strong> in sẵn trên Phiếu xuất kho (hoặc tra <code>VCF_HĐ</code> theo <code>D15 HĐ</code> và <code>NĐ HĐ</code> rồi nhân).</span>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B3</span>
+                    <div class="step-content">
+                      <span class="step-title">Tính LTT thực nhận và quy đổi về L15 thực nhận</span>
+                      <div class="formula-box">LTT TT = LTT HĐ + (Xitec chuẩn − TT đo) × Barem dung tích cổ téc<br>L15 TT = LTT TT × VCF_TT</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B4</span>
+                    <div class="step-content">
+                      <span class="step-title">Tính định mức hao hụt vận chuyển theo chuẩn L15</span>
+                      <div class="formula-box">ĐMHH (L15) = (L15 HĐ × Hệ số HH × Số km) ÷ 100</div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">B5</span>
+                    <div class="step-content">
+                      <span class="step-title">Chốt kết quả Thừa / Thiếu (L15) và quy đổi tham khảo sang LTT</span>
+                      <div class="formula-box">Thừa / Thiếu (L15) = L15 TT − L15 HĐ + ĐMHH (L15)<br>Quy đổi tham khảo (LTT) = Thừa / Thiếu (L15) ÷ VCF_TT</div>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="example-box">
+                  <strong class="ex-title">Ví dụ tính tay (khớp mẫu Tab 2 – Ngăn N1, E10 RON 95-III, 63 km)</strong>
+                  <span>Số liệu: LTT HĐ = 5.000 L | NĐ HĐ = 31,0°C | D15 HĐ = 0,7400 | NĐ TT = 29,5°C | Dt = 0,7271 | Xitec = 18,5 cm | TT đo = 19,2 cm | Barem = 12,5 L/cm</span>
+                  <span>• B1: Tra Bảng 53B → D15 TT = <strong>0,7401 kg/L</strong> (|ΔD15| = 0,0001 ≤ 0,0020 → Đạt)</span>
+                  <span>• B2: Tra Bảng 54B → VCF_HĐ = <strong>0,9803</strong> | VCF_TT = <strong>0,9821</strong></span>
+                  <span>• B3: LTT TT = 5.000 − 8,75 = <strong>4.991,25 L</strong> | L15 HĐ = 5.000 × 0,9803 = <strong>4.901,50 L15</strong> | L15 TT = 4.991,25 × 0,9821 = <strong>4.901,91 L15</strong></span>
+                  <span>• B4: ĐMHH (L15) = (4.901,50 × 0,0006 × 63) ÷ 100 = <strong>+1,85 L15</strong></span>
+                  <span>• B5: Thừa / Thiếu = 4.901,91 − 4.901,50 + 1,85 = <strong>+2,26 L15</strong> (≈ <strong>+2,30 LTT</strong>)</span>
+                  <span class="example-note">* Lưu ý: Kết quả trên Tab 2 là +2,56 L15 do phần mềm giữ đủ số lẻ của VCF thay vì làm tròn 4 chữ số thập phân khi bấm máy tay (chênh lệch ~0,3 L).</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Density Reference & Common Mistakes -->
+            <article class="manual-card tips">
+              <div class="manual-head">
+                <h2>Dải tỷ trọng tham khảo &amp; 4 lưu ý tránh sai sót</h2>
+              </div>
+              <div class="manual-body">
+                <div class="manual-table-wrap">
+                  <table class="manual-table">
+                    <thead>
+                      <tr>
+                        <th>Nhóm hàng</th>
+                        <th>D15 tham khảo (kg/L)</th>
+                        <th>Tỷ trọng thực tế 25–35°C (kg/L)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>E10 RON 95-III</strong></td>
+                        <td>0,720 – 0,775</td>
+                        <td>≈ 0,710 – 0,760</td>
+                      </tr>
+                      <tr>
+                        <td><strong>DO 0.05S-II / DO 0.001S-V</strong></td>
+                        <td>0,820 – 0,860</td>
+                        <td>≈ 0,810 – 0,850</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <ul class="tips-list">
+                  <li><strong>Đồng bộ đơn vị chiều cao &amp; Barem:</strong> Dùng <code>cm</code> thì Barem phải tính theo <code>L/cm</code>; dùng <code>mm</code> thì Barem phải tính theo <code>L/mm</code> — tuyệt đối không trộn lẫn.</li>
+                  <li><strong>Không đảo dấu công thức cổ téc:</strong> Vì đo khoảng không từ miệng cổ téc xuống mặt hàng, luôn lấy <code>Xitec chuẩn − TT đo</code> (đo lớn hơn chuẩn = mặt hàng tụt xuống = thiếu, dấu <strong>−</strong>).</li>
+                  <li><strong>Tách riêng Xăng và Dầu:</strong> Luôn cộng tổng riêng từng nhóm <strong>NHÓM XĂNG</strong> và <strong>NHÓM DẦU</strong>, không cộng gộp lít xăng với lít dầu.</li>
+                  <li><strong>Căn cứ chọn Cách 1 (LTT) hay Cách 2 (L15):</strong> Áp dụng đúng đơn vị chốt đã ghi trên Hợp đồng mua bán, Biên bản giao nhận và Phiếu xuất kho (nếu giao theo LTT thì dùng Cách 1; nếu quyết toán theo L15 thì dùng Cách 2).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </main>
 
@@ -1886,8 +2234,11 @@
     const elDeliveryDate = document.getElementById("deliveryDate");
     const elTabBtnK = document.getElementById("tabBtnK");
     const elTabBtnDensity = document.getElementById("tabBtnDensity");
+    const elTabBtnManual = document.getElementById("tabBtnManual");
     const elPanelTabK = document.getElementById("panelTabK");
     const elPanelTabDensity = document.getElementById("panelTabDensity");
+    const elPanelTabManual = document.getElementById("panelTabManual");
+    const elBtnToggleGuide = document.getElementById("btnToggleGuide");
     const elListTabK = document.getElementById("listTabK");
     const elListTabDensity = document.getElementById("listTabDensity");
     const elRowCountBadge = document.getElementById("rowCountBadge");
@@ -1917,18 +2268,25 @@
     }
 
     function switchTab(tabKey) {
-      activeTab = tabKey === "density" ? "density" : "k";
+      activeTab = tabKey === "density" ? "density" : tabKey === "manual" ? "manual" : "k";
+      const isK = activeTab === "k";
       const isDen = activeTab === "density";
-      elTabBtnK.classList.toggle("active", !isDen);
-      elTabBtnK.setAttribute("aria-selected", String(!isDen));
+      const isManual = activeTab === "manual";
+      elTabBtnK.classList.toggle("active", isK);
+      elTabBtnK.setAttribute("aria-selected", String(isK));
       elTabBtnDensity.classList.toggle("active", isDen);
       elTabBtnDensity.setAttribute("aria-selected", String(isDen));
-      elPanelTabK.classList.toggle("active", !isDen);
+      elTabBtnManual.classList.toggle("active", isManual);
+      elTabBtnManual.setAttribute("aria-selected", String(isManual));
+      elPanelTabK.classList.toggle("active", isK);
       elPanelTabDensity.classList.toggle("active", isDen);
-      elResultsGroupK.style.display = isDen ? "none" : "flex";
+      elPanelTabManual.classList.toggle("active", isManual);
+      document.body.classList.toggle("mode-manual", isManual);
+      elBtnToggleGuide.setAttribute("aria-pressed", String(isManual));
+      elResultsGroupK.style.display = isK ? "flex" : "none";
       elResultsGroupDen.style.display = isDen ? "flex" : "none";
       if (isDen) updateDensityCalc();
-      else updateTabKCalc();
+      else if (isK) updateTabKCalc();
     }
 
     // === TAB 1 RENDER & UPDATE ===
@@ -2310,15 +2668,16 @@
     }
 
     function bindEvents() {
-      const btnGuide = document.getElementById("btnToggleGuide");
-      const guideDrawer = document.getElementById("guideDrawer");
-      btnGuide.addEventListener("click", () => {
-        const open = guideDrawer.classList.toggle("open");
-        btnGuide.setAttribute("aria-expanded", String(open));
+      elBtnToggleGuide.addEventListener("click", () => {
+        const goManual = activeTab !== "manual";
+        switchTab(goManual ? "manual" : "k");
+        if (goManual) window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       elTabBtnK.addEventListener("click", () => switchTab("k"));
       elTabBtnDensity.addEventListener("click", () => switchTab("density"));
+      elTabBtnManual.addEventListener("click", () => switchTab("manual"));
+      document.getElementById("btnPrintManual").addEventListener("click", () => window.print());
 
       document.getElementById("btnScrollResults").addEventListener("click", () => {
         document.getElementById("resultsSidebar").scrollIntoView({ behavior: "smooth", block: "start" });
