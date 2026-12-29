@@ -897,8 +897,6 @@
       #tableDenVolume td[data-cell="heightSpec"] { order: 3; grid-column: span 6; }
       #tableDenVolume td[data-cell="heightActual"] { order: 4; grid-column: span 6; }
       #tableDenVolume td[data-cell="barem"] { order: 5; grid-column: span 6; }
-      #tableDenVolume td[data-cell="weightKg"] { order: 3; grid-column: span 7; }
-      #tableDenVolume td[data-cell="wcf"] { order: 4; grid-column: span 5; }
       #tableDenVolume td[data-cell="l15Invoice"] { order: 6; grid-column: span 6; }
       #tableDenVolume td[data-cell="l15Actual"] { order: 7; grid-column: span 6; }
       #tableDenVolume td[data-cell="lossL15"] { order: 8; grid-column: span 6; }
@@ -942,8 +940,6 @@
 
       .tab-bar { grid-template-columns: 1fr 1fr; gap: 6px; }
       .tab-btn { font-size: 0.82rem; padding: 10px 8px; min-height: 44px; }
-      .den-mode-bar { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-      .den-mode-btn { font-size: 0.8rem; padding: 8px 6px; }
 
       .results-grid { grid-template-columns: 1fr; }
       .verdict-value { font-size: 1.25rem; }
@@ -976,29 +972,6 @@
 
     .tab-panel { display: none; flex-direction: column; gap: 14px; }
     .tab-panel.active { display: flex; }
-
-    .den-mode-bar {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 4px;
-      gap: 4px;
-    }
-    .den-mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      min-height: 36px;
-      border-radius: 6px;
-    }
-    .den-mode-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
 
     .opt-input {
       text-align: right;
@@ -1253,12 +1226,8 @@
 
     <!-- TAB 2: DENSITY (ASTM D1250 L15) -->
     <div class="tab-panel" id="panelTabDensity" role="tabpanel" aria-labelledby="tabBtnDensity">
-      <section class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px;">
-        <div class="den-mode-bar no-print" role="group" aria-label="Chọn phương pháp xác định thể tích thực nhận">
-          <button type="button" class="den-mode-btn active" id="btnDenModeXitec" data-mode="xitec">Đo Xitec + Tỷ trọng kế</button>
-          <button type="button" class="den-mode-btn" id="btnDenModeWeight" data-mode="weight">Cân xe (kg) + Tỷ trọng kế</button>
-        </div>
-        <span class="section-note">Quy đổi chuẩn <strong>L15 (ASTM D1250 / Bảng 53B, 54B, 56)</strong> • Nhập tỷ trọng dạng <code>0.7425</code> (kg/L) hoặc <code>742.5</code> (kg/m³) đều tự hiểu</span>
+      <section class="card" style="padding:10px 14px;">
+        <span class="section-note"><strong>Đo Xitec + Tỷ trọng kế</strong> • Quy đổi chuẩn <strong>L15 (ASTM D1250 / Bảng 53B, 54B)</strong> • Nhập tỷ trọng dạng <code>0.7425</code> (kg/L) hoặc <code>742.5</code> (kg/m³) đều tự hiểu</span>
       </section>
 
       <section class="action-bar no-print">
@@ -1720,7 +1689,6 @@
 
     function computeDensityCompartment(row, trip = {}) {
       const product = getProduct(row.productId);
-      const densityMode = trip.densityMode === "weight" ? "weight" : "xitec";
       const lttInvoiceRaw = parseFlexNumber(row.lttInvoice);
       const lttInvoice = lttInvoiceRaw ?? 0;
       const tempInvoice = parseFlexNumber(row.tempInvoice);
@@ -1736,8 +1704,6 @@
       const heightSpec = parseFlexNumber(row.heightSpec);
       const heightActual = parseFlexNumber(row.heightActual);
       const barem = parseFlexNumber(row.barem);
-      const weightKgRaw = parseFlexNumber(row.weightKg);
-      const weightKg = weightKgRaw ?? 0;
 
       const warnings = [];
       if (dObsActualRaw && dObsActual === null) warnings.push("invalid_density");
@@ -1771,31 +1737,22 @@
 
       let heightDiff = null;
       let heightVol = 0;
-      let wcfActual = null;
       let lttActual = 0;
       let l15Actual = 0;
 
-      if (densityMode === "xitec") {
-        if (heightSpec !== null && heightActual !== null) {
-          heightDiff = heightSpec - heightActual;
-          if (barem === null) {
-            warnings.push("missing_barem");
-          } else {
-            heightVol = heightDiff * barem;
-          }
-        } else if (heightSpec !== null || heightActual !== null) {
-          warnings.push("incomplete_height");
+      if (heightSpec !== null && heightActual !== null) {
+        heightDiff = heightSpec - heightActual;
+        if (barem === null) {
+          warnings.push("missing_barem");
+        } else {
+          heightVol = heightDiff * barem;
         }
-        if (lttInvoice > 0 && vcfActual !== null) {
-          lttActual = lttInvoice + heightVol;
-          l15Actual = lttActual * vcfActual;
-        }
-      } else {
-        wcfActual = d15Actual !== null ? Math.max(0, d15Actual - 0.0011) : null;
-        if (weightKg > 0 && wcfActual !== null && wcfActual > 0) {
-          l15Actual = weightKg / wcfActual;
-          lttActual = vcfActual ? l15Actual / vcfActual : 0;
-        }
+      } else if (heightSpec !== null || heightActual !== null) {
+        warnings.push("incomplete_height");
+      }
+      if (lttInvoice > 0 && vcfActual !== null) {
+        lttActual = lttInvoice + heightVol;
+        l15Actual = lttActual * vcfActual;
       }
 
       const canSettle = l15Invoice > 0 && l15Actual > 0;
@@ -1806,7 +1763,6 @@
       return {
         label: row.label || "",
         product,
-        densityMode,
         lttInvoice,
         tempInvoice,
         d15Invoice,
@@ -1821,8 +1777,6 @@
         lossRate100km,
         heightDiff,
         heightVol,
-        weightKg,
-        wcfActual,
         lttActual,
         l15Actual,
         canSettle,
@@ -1923,7 +1877,6 @@
       const km = parseFlexNumber(trip.distanceKm);
       const normTrip = [
         "DEN",
-        trip.densityMode === "weight" ? "weight" : "xitec",
         km === null ? "" : String(km),
         String(trip.truckPlate || "").trim().toUpperCase(),
         String(trip.deliveryDate || "").trim()
@@ -1939,8 +1892,7 @@
         String(parseFlexNumber(r.lossRate100km) ?? ""),
         String(parseFlexNumber(r.heightSpec) ?? ""),
         String(parseFlexNumber(r.heightActual) ?? ""),
-        String(parseFlexNumber(r.barem) ?? ""),
-        String(parseFlexNumber(r.weightKg) ?? "")
+        String(parseFlexNumber(r.barem) ?? "")
       ].join(",")).join(";");
       return `${normTrip}::${normRows}`;
     }
@@ -1950,13 +1902,12 @@
       const gx = summary.groups.XANG;
       const gd = summary.groups.DAU;
       const km = Math.max(0, parseFlexNumber(trip.distanceKm) ?? 0);
-      const modeLabel = trip.densityMode === "weight" ? "Cân xe" : "Xitec";
 
       const details = summary.compartments.map((c) => {
         const dtStr = c.dObsActual !== null ? c.dObsActual.toFixed(4) : "-";
         const d15Str = c.d15Actual !== null ? c.d15Actual.toFixed(4) : "-";
         const vcfStr = c.vcfActual !== null ? c.vcfActual.toFixed(4) : "-";
-        return `${c.label}(${c.product.shortName},${modeLabel},Dt:${dtStr},D15:${d15Str},VCF:${vcfStr},L15HĐ:${round2(c.l15Invoice)},L15TT:${round2(c.l15Actual)} => ${formatSigned(c.netL15)}L15)`;
+        return `${c.label}(${c.product.shortName},Xitec,Dt:${dtStr},D15:${d15Str},VCF:${vcfStr},L15HĐ:${round2(c.l15Invoice)},L15TT:${round2(c.l15Actual)} => ${formatSigned(c.netL15)}L15)`;
       }).join(" | ");
 
       return {
@@ -2757,14 +2708,12 @@
         heightSpec: "",
         heightActual: "",
         barem: "",
-        weightKg: "",
         ...overrides
       };
     }
 
     function createDefaultDenState() {
       return {
-        densityMode: "xitec",
         rows: [
           makeDenRow("N1", "E10_R95"),
           makeDenRow("N2", "DO_005S")
@@ -2780,7 +2729,6 @@
         if (!parsed || !Array.isArray(parsed.rows) || !parsed.rows.length) {
           return createDefaultDenState();
         }
-        parsed.densityMode = parsed.densityMode === "weight" ? "weight" : "xitec";
         parsed.rows = parsed.rows.map((r) => ({ ...makeDenRow(r.label || "N1", r.productId), ...r }));
         return parsed;
       } catch {
@@ -2800,10 +2748,6 @@
     const elTabBtnDensity = document.getElementById("tabBtnDensity");
     const elPanelTabK = document.getElementById("panelTabK");
     const elPanelTabDensity = document.getElementById("panelTabDensity");
-    const elBtnDenModeXitec = document.getElementById("btnDenModeXitec");
-    const elBtnDenModeWeight = document.getElementById("btnDenModeWeight");
-    const elDenTableBTitle = document.getElementById("denTableBTitle");
-    const elDenTableBNote = document.getElementById("denTableBNote");
     const elTbodyDenMeasure = document.getElementById("tbodyDenMeasure");
     const elTheadDenVolume = document.getElementById("theadDenVolume");
     const elTbodyDenVolume = document.getElementById("tbodyDenVolume");
@@ -2841,17 +2785,6 @@
     }
 
     function renderDenTables() {
-      const isWeight = denState.densityMode === "weight";
-      elBtnDenModeXitec.classList.toggle("active", !isWeight);
-      elBtnDenModeWeight.classList.toggle("active", isWeight);
-
-      elDenTableBTitle.textContent = isWeight
-        ? "Cân xe (kg) & Chốt Thừa/Thiếu Chuẩn L15 (Bảng 56)"
-        : "Đo Cổ téc & Chốt Thừa/Thiếu Chuẩn L15";
-      elDenTableBNote.innerHTML = isWeight
-        ? `Công thức: <code>L15 Thực cân = Khối lượng (kg) / WCF</code> với <code>WCF = D15 − 0.0011</code>`
-        : `Công thức: <code>Thừa/Thiếu (L15) = L15 Thực nhận − L15 Hóa đơn + ĐMHH (L15)</code>`;
-
       elTbodyDenMeasure.innerHTML = denState.rows.map((row, idx) => `
         <tr data-den-row="${idx}">
           <td data-cell="label" data-label="Ngăn"><input type="text" class="label-in" data-field="label" value="${escapeHtml(row.label)}" aria-label="Ngăn ${idx + 1}" /></td>
@@ -2870,61 +2803,33 @@
         </tr>
       `).join("");
 
-      if (!isWeight) {
-        elTheadDenVolume.innerHTML = `
-          <tr>
-            <th style="width:6%;">Ngăn</th>
-            <th style="width:16%;">Mặt hàng</th>
-            <th class="col-req-head" style="width:11%;">Xitec chuẩn (cm)</th>
-            <th class="col-req-head" style="width:11%;">TT đo (cm)</th>
-            <th class="col-req-head" style="width:13%;">Barem dung tích cổ téc</th>
-            <th style="width:11%;">L15 Hóa đơn</th>
-            <th style="width:11%;">L15 Thực nhận</th>
-            <th style="width:9%;">ĐMHH (L15)</th>
-            <th style="width:12%;">Thừa/Thiếu (L15)</th>
+      elTheadDenVolume.innerHTML = `
+        <tr>
+          <th style="width:6%;">Ngăn</th>
+          <th style="width:16%;">Mặt hàng</th>
+          <th class="col-req-head" style="width:11%;">Xitec chuẩn (cm)</th>
+          <th class="col-req-head" style="width:11%;">TT đo (cm)</th>
+          <th class="col-req-head" style="width:13%;">Barem dung tích cổ téc</th>
+          <th style="width:11%;">L15 Hóa đơn</th>
+          <th style="width:11%;">L15 Thực nhận</th>
+          <th style="width:9%;">ĐMHH (L15)</th>
+          <th style="width:12%;">Thừa/Thiếu (L15)</th>
+        </tr>`;
+      elTbodyDenVolume.innerHTML = denState.rows.map((row, idx) => {
+        const p = getProduct(row.productId);
+        return `
+          <tr data-den-row="${idx}">
+            <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
+            <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
+            <td data-cell="heightSpec" data-label="Xitec chuẩn (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightSpec)}" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="Nhập cm" /></td>
+            <td data-cell="heightActual" data-label="TT đo (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightActual)}" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="Nhập cm" /></td>
+            <td data-cell="barem" data-label="Barem dung tích cổ téc" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.barem)}" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Nhập Barem" /></td>
+            <td data-cell="l15Invoice" data-label="L15 Hóa đơn" class="calc-cell" data-out="l15Invoice">--</td>
+            <td data-cell="l15Actual" data-label="L15 Thực nhận" class="calc-cell" data-out="l15Actual">--</td>
+            <td data-cell="lossL15" data-label="ĐMHH (L15)" class="calc-cell" data-out="lossL15">--</td>
+            <td data-cell="netL15" data-label="Thừa/Thiếu (L15)" class="calc-cell" data-out="netL15">--</td>
           </tr>`;
-        elTbodyDenVolume.innerHTML = denState.rows.map((row, idx) => {
-          const p = getProduct(row.productId);
-          return `
-            <tr data-den-row="${idx}">
-              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
-              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
-              <td data-cell="heightSpec" data-label="Xitec chuẩn (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightSpec)}" data-field="heightSpec" value="${escapeHtml(row.heightSpec)}" placeholder="Nhập cm" /></td>
-              <td data-cell="heightActual" data-label="TT đo (cm)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.heightActual)}" data-field="heightActual" value="${escapeHtml(row.heightActual)}" placeholder="Nhập cm" /></td>
-              <td data-cell="barem" data-label="Barem dung tích cổ téc" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.barem)}" data-field="barem" value="${escapeHtml(row.barem)}" placeholder="Nhập Barem" /></td>
-              <td data-cell="l15Invoice" data-label="L15 Hóa đơn" class="calc-cell" data-out="l15Invoice">--</td>
-              <td data-cell="l15Actual" data-label="L15 Thực nhận" class="calc-cell" data-out="l15Actual">--</td>
-              <td data-cell="lossL15" data-label="ĐMHH (L15)" class="calc-cell" data-out="lossL15">--</td>
-              <td data-cell="netL15" data-label="Thừa/Thiếu (L15)" class="calc-cell" data-out="netL15">--</td>
-            </tr>`;
-        }).join("");
-      } else {
-        elTheadDenVolume.innerHTML = `
-          <tr>
-            <th style="width:7%;">Ngăn</th>
-            <th style="width:19%;">Mặt hàng</th>
-            <th class="col-req-head" style="width:16%;">Khối lượng cân (kg)</th>
-            <th style="width:11%;">WCF (kg/L)</th>
-            <th style="width:12%;">L15 Hóa đơn</th>
-            <th style="width:12%;">L15 Thực cân</th>
-            <th style="width:10%;">ĐMHH (L15)</th>
-            <th style="width:13%;">Thừa/Thiếu (L15)</th>
-          </tr>`;
-        elTbodyDenVolume.innerHTML = denState.rows.map((row, idx) => {
-          const p = getProduct(row.productId);
-          return `
-            <tr data-den-row="${idx}">
-              <td data-cell="label-static" data-label="Ngăn"><strong style="color:var(--primary);" data-sync="label">${escapeHtml(row.label)}</strong></td>
-              <td data-cell="product-static" data-label="Mặt hàng" style="text-align:left; font-weight:600;" data-sync="product">${productBadgeHtml(p)}</td>
-              <td data-cell="weightKg" data-label="Khối lượng cân (kg)" class="td-req"><input type="text" inputmode="decimal" class="${reqClass(row.weightKg)}" data-field="weightKg" value="${escapeHtml(row.weightKg)}" placeholder="Nhập kg" /></td>
-              <td data-cell="wcf" data-label="WCF (kg/L)" class="calc-cell" style="text-align:center;" data-out="wcf">--</td>
-              <td data-cell="l15Invoice" data-label="L15 Hóa đơn" class="calc-cell" data-out="l15Invoice">--</td>
-              <td data-cell="l15Actual" data-label="L15 Thực cân" class="calc-cell" data-out="l15Actual">--</td>
-              <td data-cell="lossL15" data-label="ĐMHH (L15)" class="calc-cell" data-out="lossL15">--</td>
-              <td data-cell="netL15" data-label="Thừa/Thiếu (L15)" class="calc-cell" data-out="netL15">--</td>
-            </tr>`;
-        }).join("");
-      }
+      }).join("");
 
       elDenRowCountBadge.textContent = `Đang có ${denState.rows.length} ngăn hàng`;
       recalculateDensityDisplay();
@@ -2957,7 +2862,7 @@
         <div class="result-body">
           <div class="breakdown-list tabular">
             <div class="breakdown-row"><span>1. L15 Hóa đơn (quy về 15°C)</span><strong>${formatVolume(g.l15Invoice, 2)} L15</strong></div>
-            <div class="breakdown-row"><span>2. L15 Thực nhận (${denState.densityMode === "weight" ? "Cân xe" : "Đo xitec"})</span><strong>${formatVolume(g.l15Actual, 2)} L15</strong></div>
+            <div class="breakdown-row"><span>2. L15 Thực nhận (Đo xitec)</span><strong>${formatVolume(g.l15Actual, 2)} L15</strong></div>
             <div class="breakdown-row"><span>3. Chênh lệch thực (TT − HĐ)</span><strong>${formatSigned(deltaVol)} L15</strong></div>
             <div class="breakdown-row"><span>4. ĐMHH vận chuyển (${escapeHtml(kmText)} km)</span><strong>${formatSigned(g.lossL15)} L15</strong></div>
           </div>
@@ -2975,8 +2880,7 @@
       return {
         distanceKm: state.trip.distanceKm,
         truckPlate: state.trip.truckPlate,
-        deliveryDate: state.trip.deliveryDate,
-        densityMode: denState.densityMode
+        deliveryDate: state.trip.deliveryDate
       };
     }
 
@@ -3007,8 +2911,6 @@
         if (trB) {
           trB.querySelector('[data-sync="label"]').textContent = c.label;
           trB.querySelector('[data-sync="product"]').innerHTML = productBadgeHtml(c.product);
-          const outWcf = trB.querySelector('[data-out="wcf"]');
-          if (outWcf) outWcf.textContent = c.wcfActual !== null ? c.wcfActual.toFixed(4) : "--";
           trB.querySelector('[data-out="l15Invoice"]').textContent = c.l15Invoice > 0 ? formatVolume(c.l15Invoice, 2) : "--";
           trB.querySelector('[data-out="l15Actual"]').textContent = c.l15Actual > 0 ? formatVolume(c.l15Actual, 2) : "--";
           const outLoss = trB.querySelector('[data-out="lossL15"]');
@@ -3027,9 +2929,8 @@
 
       const gx = summary.groups.XANG;
       const gd = summary.groups.DAU;
-      const colSpan = denState.densityMode === "weight" ? 8 : 9;
       elTfootDenVolume.innerHTML = `
-        <tr><td colspan="${colSpan}">
+        <tr><td colspan="9">
           <div class="tfoot-split tabular">
             <span class="tag-xang">Chốt L15 XĂNG: ${gx.settledCount > 0 ? `${statusText(gx.status)} ${formatSigned(gx.netL15)} L15` : "--"}</span>
             <span class="tag-dau">Chốt L15 DẦU: ${gd.settledCount > 0 ? `${statusText(gd.status)} ${formatSigned(gd.netL15)} L15` : "--"}</span>
@@ -3078,13 +2979,6 @@
     function bindDensityEvents() {
       elTabBtnK.addEventListener("click", () => switchTab("k"));
       elTabBtnDensity.addEventListener("click", () => switchTab("density"));
-
-      [elBtnDenModeXitec, elBtnDenModeWeight].forEach((btn) => {
-        btn.addEventListener("click", () => {
-          denState.densityMode = btn.dataset.mode === "weight" ? "weight" : "xitec";
-          renderDenTables();
-        });
-      });
 
       const handleDenInput = (e) => {
         const target = e.target;
@@ -3148,14 +3042,12 @@
           makeDenRow("N1", "E10_R95", {
             lttInvoice: "5000", tempInvoice: "31.0", d15Invoice: "0.7400",
             tempActual: "29.5", dObsActual: "0.7271",
-            heightSpec: "18.5", heightActual: "19.2", barem: "12.5",
-            weightKg: "3630"
+            heightSpec: "18.5", heightActual: "19.2", barem: "12.5"
           }),
           makeDenRow("N2", "DO_005S", {
             lttInvoice: "4000", tempInvoice: "30.5", d15Invoice: "0.8400",
             tempActual: "29.0", dObsActual: "0.8303",
-            heightSpec: "16.0", heightActual: "16.3", barem: "11.0",
-            weightKg: "3312"
+            heightSpec: "16.0", heightActual: "16.3", barem: "11.0"
           })
         ];
         syncTripInputsFromState();
@@ -3170,7 +3062,7 @@
           ...r,
           lttInvoice: "", tempInvoice: "", d15Invoice: "",
           tempActual: "", dObsActual: "",
-          heightSpec: "", heightActual: "", barem: "", weightKg: ""
+          heightSpec: "", heightActual: "", barem: ""
         }));
         renderDenTables();
         showToast("Đã xóa trắng số đo tỷ trọng");
@@ -3181,11 +3073,9 @@
       const trip = getDenTrip();
       const summary = computeDensityTripSummary(denState.rows, trip);
       const km = Math.max(0, parseFlexNumber(trip.distanceKm) ?? 0);
-      const modeText = denState.densityMode === "weight" ? "Cân xe (kg) + Tỷ trọng kế" : "Đo Xitec + Tỷ trọng kế";
       const lines = [
-        `BÁO CÁO THỪA / THIẾU CHUẨN L15 (ĐO TỶ TRỌNG)`,
-        `Chế độ: ${modeText} | Cự ly: ${km} km`,
-        `Xe: ${trip.truckPlate || "---"} | Ngày: ${trip.deliveryDate || "---"}`,
+        `BÁO CÁO THỪA / THIẾU CHUẨN L15 (ĐO XITEC + TỶ TRỌNG KẾ)`,
+        `Cự ly: ${km} km | Xe: ${trip.truckPlate || "---"} | Ngày: ${trip.deliveryDate || "---"}`,
         ""
       ];
       for (const gKey of ["XANG", "DAU"]) {
@@ -3205,10 +3095,10 @@
       const summary = computeDensityTripSummary(denState.rows, trip);
       const km = Math.max(0, parseFlexNumber(trip.distanceKm) ?? 0);
       const out = [
-        ["BẢNG TÍNH THỪA / THIẾU CHUẨN L15 (ASTM D1250 - ĐO TỶ TRỌNG)"],
-        ["Chế độ", denState.densityMode === "weight" ? "Cân xe (kg)" : "Đo cổ téc", "Quãng đường (km)", km, "Biển số xe", trip.truckPlate || "", "Ngày giao", trip.deliveryDate || ""],
+        ["BẢNG TÍNH THỪA / THIẾU CHUẨN L15 (ASTM D1250 - ĐO XITEC + TỶ TRỌNG KẾ)"],
+        ["Quãng đường (km)", km, "Biển số xe", trip.truckPlate || "", "Ngày giao", trip.deliveryDate || ""],
         [],
-        ["Ngăn", "Nhóm", "Mặt hàng", "LTT HĐ", "NĐ HĐ", "D15 HĐ", "NĐ TT", "Dt đo", "D15 thực đo", "VCF thực", "WCF", "Khối lượng cân (kg)", "Xitec (cm)", "TT đo (cm)", "Barem", "L15 HĐ", "L15 Thực nhận", "ĐMHH (L15)", "Thừa/Thiếu (L15)", "Kết luận"]
+        ["Ngăn", "Nhóm", "Mặt hàng", "LTT HĐ", "NĐ HĐ", "D15 HĐ", "NĐ TT", "Dt đo", "D15 thực đo", "VCF thực", "Xitec (cm)", "TT đo (cm)", "Barem", "L15 HĐ", "L15 Thực nhận", "ĐMHH (L15)", "Thừa/Thiếu (L15)", "Kết luận"]
       ];
       denState.rows.forEach((row, idx) => {
         const c = summary.compartments[idx];
@@ -3218,8 +3108,7 @@
           c.dObsActual !== null ? c.dObsActual.toFixed(4) : "",
           c.d15Actual !== null ? c.d15Actual.toFixed(4) : "",
           c.vcfActual !== null ? c.vcfActual.toFixed(4) : "",
-          c.wcfActual !== null ? c.wcfActual.toFixed(4) : "",
-          row.weightKg, row.heightSpec, row.heightActual, row.barem,
+          row.heightSpec, row.heightActual, row.barem,
           c.l15Invoice.toFixed(2), c.l15Actual.toFixed(2), c.lossL15.toFixed(2), c.netL15.toFixed(2),
           c.canSettle ? statusText(c.status) : ""
         ]);

@@ -302,7 +302,7 @@ new Function(scriptMatch[1]);
       heightSpec: "16.0", heightActual: "16.3", barem: "11.0"
     }
   ];
-  const xSummary = computeDensityTripSummary(denRows, { distanceKm: "63", densityMode: "xitec" });
+  const xSummary = computeDensityTripSummary(denRows, { distanceKm: "63" });
   assert.equal(xSummary.groups.XANG.settledCount, 1);
   assert.equal(xSummary.groups.DAU.settledCount, 1);
   assert.equal(xSummary.groups.XANG.hasDensityMismatch, false);
@@ -312,21 +312,12 @@ new Function(scriptMatch[1]);
   assert.ok(xSummary.groups.XANG.lossL15 > 0);
   assert.ok(xSummary.groups.DAU.lossL15 > 0);
 
-  // Weight mode (WCF = D15 - 0.0011)
-  const wRows = [
-    {
-      label: "N1", productId: "E10_R95",
-      lttInvoice: "5000", tempInvoice: "31.0", d15Invoice: "0.7400",
-      tempActual: "29.5", dObsActual: "0.7271",
-      weightKg: "3630"
-    }
-  ];
-  const wComp = computeDensityCompartment(wRows[0], { distanceKm: "63", densityMode: "weight" });
-  assert.ok(wComp.canSettle);
-  approxEqual(wComp.wcfActual, wComp.d15Actual - 0.0011, 1e-6);
-  approxEqual(wComp.l15Actual, 3630 / wComp.wcfActual, 1e-3);
+  // Verify weighbridge mode has been fully removed
+  assert.equal(html.includes("btnDenModeWeight"), false, "btnDenModeWeight must be removed");
+  assert.equal(html.includes("Cân xe"), false, "Cân xe mode must be removed");
+  assert.equal(html.includes("weightKg"), false, "weightKg must be removed");
 
-  const denPayload = buildDensityLogPayload(denRows, { distanceKm: "63", truckPlate: "88C-123.45", deliveryDate: "2026-12-29", densityMode: "xitec" }, "Tỷ trọng (L15)", "Mobile");
+  const denPayload = buildDensityLogPayload(denRows, { distanceKm: "63", truckPlate: "88C-123.45", deliveryDate: "2026-12-29" }, "Tỷ trọng (L15)", "Mobile");
   assert.equal(denPayload.source, "Tỷ trọng (L15)");
   assert.equal(denPayload.deviceType, "Mobile");
   assert.ok(denPayload.xangLtt > 0 && denPayload.dauLtt > 0);
